@@ -1,0 +1,116 @@
+# Samenwerkingscontract Blok 4
+
+## 1. Doelstelling project en code of conduct
+
+**Doelstelling van het project:**  
+Ons doel is om gezamenlijk en professioneel aan het project te werken met als resultaat een kwalitatief hoogwaardig eindproduct dat voldoet aan de gestelde eisen en leerdoelen.
+
+**Gedragscode (Code of Conduct):**  
+Om een productieve en professionele samenwerking te waarborgen, committeren alle teamleden zich aan de volgende gedragsregels.
+
+- **Professionele werkhouding:** Elk teamlid toont een actieve en betrokken werkhouding en streeft naar een wekelijkse studiebelasting van 40 uur.
+- **Gebruik professionele tooling:** Dagelijkse communicatie via de HvA MS Teams omgeving waaruit duidelijke dagelijkse samenwerking blijkt.
+- **Dagelijkse Stand-ups:** Iedere werkdag om 09:00 via MS Teams groepskanaal. Elk teamlid bespreekt:  
+  1. Aan welke User Stories heb ik gisteren gewerkt?  
+  2. Wat ga ik vandaag doen?  
+  3. Wat is het laatste waar ik moeite mee had?
+- **Tijdige oplevering:** Alle opdrachten en activiteiten worden afgerond vóór afgesproken deadlines.
+- **Iteratief werken:** Driewekelijkse Scrum-sprints, dagelijks minimaal één User Story oppakken en afronden.
+- **Game Design en Software Ontwerp:** Ontwerpen en plannen gaan vooraf aan implementatie.
+- **Git versiebeheer:** Feature branches, pull requests en code reviews worden toegepast.
+- **Feedback en samenwerking:** Constructieve feedback geven en ontvangen; Retrospective elke sprint.
+- **Conflictresolutie:**  
+  1. Eerst onderling oplossen binnen één werkdag.  
+  2. Indien nodig bespreken tijdens eerstvolgende teamvergadering.  
+  3. Bij aanhoudende problemen docent inschakelen  
+  4. Structurele problemen kunnen leiden tot herverdeling van taken of uitsluiting.
+- **Afwezigheid en verantwoordelijkheid:** Verwachte afwezigheid vooraf melden in team en Scrum-meetings.
+- **Te laat komen:** Wanneer iemand te laat is mag de groep beginnen aan de opdracht van die dag. Het te laat gekomen teamlid is zelf verantwoordelijk om zelfstandig bij te dragen aan het resultaat van die dag.
+- **Boete bij herhaald te laat komen:** Indien iemand meer dan drie keer te laat is zonder geldige reden, moet je trakteren.
+
+---
+
+## 2. Teamleden en contactinformatie
+
+| Naam    | Email adres                    | Telefoonnummer |
+|---------|--------------------------------|----------------|
+| Jelle   | Jelle.gemert@hva.nl            | 0612584460     |
+| Asia    | Asia.al-darraji@hva.nl         | 0618576013     |
+| Tristan | tristan.laurs@hva.nl           | 0624464257     |
+| Max     | Max.burkhardt.burkhardt@hva.nl | 0657221580     |
+| Jacob   | Jacob.choi@hva.nl              | 0628104387     |
+
+---
+
+## 3. Teamproces
+
+### 3.1 Belbin rollen en sterke en zwakke punten
+
+| Naam    | Rol               | Belbin rol                    | Sterke punten      | Zwakke punten |
+|---------|------------------|-------------------------------|--------------------|----------------|
+| Jelle   | Scrum Master     |     Plant en Vormer        |                    |                |
+| Asia    | Vertrouwenspersoon | Brononderzoeker            | Creatief         | Communicatie   |
+| Tristan | Lead Game Design |    Plant                           |      Creatief            |  Ongeorganiseerd              |
+| Jacob   | Lead Documentatie |    Plant        |      Proactief, flexibel     | Moeite met 'nee' zeggen    |
+| Max     | Art Director     |                               | Vol met ideeën      | Communicatie   |
+
+
+
+---
+
+### 3.2 Proces & communicatie
+
+- **Stand-ups:** Elke schooldag beginnen we met een stand-up.
+- **Weekplanning:** Op woensdagen zijn we beschikbaar voor een stand-up en eventuele samenwerkmomenten.
+- **Communicatie:** Voornamelijk via MS Teams voor dagelijkse samenwerking en directe communicatie op school.
+- **Tijdigheid communicatie:** Er wordt verwacht dat er actief wordt gereageerd op de communicatie in de groep chat.
+- **Verantwoordelijkheid communicatie:** Alle teamleden, Scrum Master organiseert de meetings.
+
+### 3.3 Documentatie
+
+- **Opslag documentatie:** Git, MS Teams en Google Drive  
+- **Formats:** Uniforme templates, geen afwijkende formats  
+- **Structuur:** Overzichtelijke mappenstructuur, duidelijke naamgeving van bestanden en assets
+
+### 3.4 Conflictsignalering en -oplossing
+
+Bij conflicten of signalen van mogelijke conflicten over kwaliteit van het werk, verantwoordelijkheden, planning en deadlines, communicatie of bereikbaarheid worden de volgende stappen gehanteerd:
+
+1. **Eerst onderling bespreken:** Teamleden proberen eerst onderling binnen één werkdag een oplossing te vinden.  
+2. **Teamvergadering:** Als het conflict niet binnen één werkdag kan worden opgelost, wordt het probleem besproken tijdens de eerstvolgende geplande teamvergadering.  
+3. **Inschakelen van docent:** Mocht het conflict na bespreking in de teamvergadering nog steeds niet opgelost zijn, wordt een docent betrokken.  
+4. **Waarschuwingen en gevolgen:** Bij constante problemen of bij herhaaldelijk niet nakomen van afspraken wordt het nog verder geëscaleerd naar een leraar, en kunnen de taken worden herverdeeld en kan het teamlid worden uitgesloten van het groepproject.
+
+---
+
+## 4. Leerdoelen
+
+Elk teamlid formuleert minstens één SMART professioneel leerdoel en optioneel een technisch leerdoel. Teamleden ondersteunen elkaar actief bij het behalen van deze leerdoelen.
+
+### Voornaamste Professionele Leerdoelen (SMART):
+- **Asia:** Hoe zorg ik ervoor dat ik constructieve feedback ontvang en deze toepas, zodat ik mezelf en mijn bijdrage aan het team kan verbeteren?  
+- **Jacob:** Tijdens Blok 4 wil ik mijn tijd beter leren indelen door elke werkdag 15 minuten te besteden aan het maken van een planning voor die dag. Aan het eind van de dag reflecteer ik kort op waar ik voortgang op heb kunnen maken en wat ik beter kon doen. Ik doe dit minstens drie dagen per week tijdens dit blok en bespreek mijn voortgang aan het eind van het blok.
+- **Jelle:** Hoe neem ik verantwoordelijkheid voor mijn rol en mijn bijdragen in het team? 
+- **Max:** Tijdens blok 4 verbeter ik mijn vermogen om ontvangen feedback om te zetten in concrete actiepunten door direct na elke ontvangen feedback minimaal een duidelijk actiepunt neerzetten en dit dezelfde dag te documenteren. Hierdoor kan ik aan het einde van het blok laten zien hoe ik feedback effectief heb toegepast.  
+- **Tristan: In dit blok besteed ik extra aandacht aan communicatie met het team.**
+
+### Voornaamste Technische Leerdoelen (SMART, optioneel):
+
+- **Asia:**
+- **Jacob:** Tijdens blok 4 wil ik beter worden in het gebruik van Git: elke week werk ik via feature branches, voer ik pull requests uit en neem ik deel aan minimaal één expert review per sprint. Hierdoor leer ik samenwerken via Git en voorkom ik merge-conflicten.
+- **Jelle:**
+- **Max:** Tijdens blok 4 verbeter ik mijn kennis van codeconventies en het uitvoeren van code reviews binnen mijn team, door eerst zelf minimaal een tutorial te volgen over C# codeconventies en Git-gebruik. Vervolgens voer ik ten minste een keer per sprint een code review uit waarbij ik controleer of we deze conventies hebben toegepast. Hierdoor kan ik aan het einde van dit blok zelfstandig en professioneel code beheren en beter samenwerken met mijn team.  
+- **Tristan:**  
+
+Afspraken voor ondersteuning bij leerdoelen worden gezamenlijk bepaald.
+
+---
+
+## Handtekeningen van de teamleden
+
+| Naam teamlid | Handtekening teamlid |
+|--------------|----------------------|
+| ............ | .................... |
+| ............ | .................... |
+| ............ | .................... |
+| ............ | .................... |
