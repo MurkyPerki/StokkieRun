@@ -92,7 +92,7 @@ Elk teamlid formuleert minstens één SMART professioneel leerdoel en optioneel 
 - **Jacob:** Tijdens Blok 4 wil ik mijn tijd beter leren indelen door elke werkdag 15 minuten te besteden aan het maken van een planning voor die dag. Aan het eind van de dag reflecteer ik kort op waar ik voortgang op heb kunnen maken en wat ik beter kon doen. Ik doe dit minstens drie dagen per week tijdens dit blok en bespreek mijn voortgang aan het eind van het blok.
 - **Jelle:** Hoe neem ik verantwoordelijkheid voor mijn rol en mijn bijdragen in het team? 
 - **Max:** Tijdens blok 4 verbeter ik mijn vermogen om ontvangen feedback om te zetten in concrete actiepunten door direct na elke ontvangen feedback minimaal een duidelijk actiepunt neerzetten en dit dezelfde dag te documenteren. Hierdoor kan ik aan het einde van het blok laten zien hoe ik feedback effectief heb toegepast.  
-- **Tristan: In dit blok besteed ik extra aandacht aan communicatie met het team.**
+- **Tristan:** In dit blok besteed ik extra aandacht aan communicatie met het team.
 
 ### Voornaamste Technische Leerdoelen (SMART, optioneel):
 
