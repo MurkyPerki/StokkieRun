@@ -5,3 +5,6 @@ Onze game is gebaseerd op de principes van het bordspel Quoridor. Dit houd in da
 
 ## 2. Unieke features
 Op dit moment zitten we te denken aan 2 extra karakters spel speler die bepaalde taken kunnen uitvoeren, zoals het bouwen, slopen of verplaatsen van muren. Ook willen we verschillende speelborden toe voegen, zoals een bord met een meer in het midden waar je niet langs kunt.
+
+## 3. Thema
+Momenteel zitten we nog in een dillema of we gaan voor een Western thema, Fantasy thema, een combinatie of iets totaal anders.
