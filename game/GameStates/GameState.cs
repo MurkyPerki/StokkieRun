@@ -8,43 +8,46 @@ namespace Blok3Game.GameStates
         private Tilemap borders2;
         private Tilemap decor;
         private Tilemap playingField;
+        private int tilesize = 64;
+        private int numTilesPerRow = 12;
+        private int pixelPerTile = 16;
         public GameState() : base()
         {
             //TODO: Start with your game here.
 
             playingField = new Tilemap(
                 "Images/Tilesets/free_pixel_16_woods",
-                "Content/Maps/TestMap/Speelbord_playing_field.csv",
-                64,
-                16,
-                16
+                "../../../Maps/TestMap/Speelbord_playing_field.csv",
+                tilesize,
+                numTilesPerRow,
+                pixelPerTile
             );
             Add(playingField);
 
             borders = new Tilemap(
                 "Images/Tilesets/free_pixel_16_woods", 
-                "Content/Maps/TestMap/Speelbord_borders.csv", 
-                64, 
-                16, 
-                16
+                "../../../Maps/TestMap/Speelbord_borders.csv", 
+                tilesize,
+                numTilesPerRow,
+                pixelPerTile
             );
             Add(borders);
 
             borders2 = new Tilemap(
                 "Images/Tilesets/free_pixel_16_woods", 
-                "Content/Maps/TestMap/Speelbord_borders2.csv", 
-                64, 
-                16, 
-                16
+                "../../../Maps/TestMap/Speelbord_borders2.csv", 
+                tilesize,
+                numTilesPerRow,
+                pixelPerTile
             );
             Add(borders2);
 
             decor = new Tilemap(
                 "Images/Tilesets/free_pixel_16_woods", 
-                "Content/Maps/TestMap/Speelbord_devor.csv", 
-                64, 
-                16, 
-                16
+                "../../../Maps/TestMap/Speelbord_decor.csv", 
+                tilesize,
+                numTilesPerRow,
+                pixelPerTile
             );
             Add(decor);
         }
