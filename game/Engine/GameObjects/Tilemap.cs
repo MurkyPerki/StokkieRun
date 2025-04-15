@@ -10,7 +10,7 @@ namespace Blok3Game.Engine.GameObjects
         private int tilesize;
         private int numTilesPerRow;
         private int pixelPerTile;
-        private int spacing = 4; 
+        private int spacing = 2; 
         
         public Tilemap(string assetName, string mapFilePath, int tilesize, int numTilesPerRow, int pixelPerTile) : base(assetName)
         {
