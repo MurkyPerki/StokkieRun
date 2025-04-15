@@ -22,7 +22,6 @@ namespace Blok3Game.GameStates
                 numTilesPerRow,
                 pixelPerTile
             );
-            Add(playingField);
 
             borders = new Tilemap(
                 "Images/Tilesets/free_pixel_16_woods", 
@@ -31,7 +30,6 @@ namespace Blok3Game.GameStates
                 numTilesPerRow,
                 pixelPerTile
             );
-            Add(borders);
 
             borders2 = new Tilemap(
                 "Images/Tilesets/free_pixel_16_woods", 
@@ -40,7 +38,6 @@ namespace Blok3Game.GameStates
                 numTilesPerRow,
                 pixelPerTile
             );
-            Add(borders2);
 
             decor = new Tilemap(
                 "Images/Tilesets/free_pixel_16_woods", 
@@ -49,7 +46,11 @@ namespace Blok3Game.GameStates
                 numTilesPerRow,
                 pixelPerTile
             );
-            Add(decor);
+
+            Add(playingField);  
+            Add(borders2);        
+            Add(borders);         
+            Add(decor);    
         }
     }
 }
