@@ -1,0 +1,153 @@
+# Game Design Document – Stokrun
+
+**Project**: Stokrun  
+**Team**: Team Stokkie  
+**Status**: WIP | **Versie**: 0.1 | **Laatste update**: 14/04/2025
+
+---
+
+## 1. Game Summary
+
+Stokrun is een strategisch tweespelerbordspel dat geïnspireerd is op het bordspel Quoridor, en zich afspeelt op een grid van 9x9. In dit spel is het 1v1 waarbei het allebei spelers zijn, en het doel is om als eerste de overkant van het speelveld te bereiken.
+
+Spelers kunnen per beurt kiezen om een stap vooruit te zetten of een muur te plaatsen om de tegenstander te vertragen. Wat Stokrun onderscheidt van het orginelen bordspel, is de toevoeging van extra mechanics, unieke abilities en visuele verschillen wat er voor zorgt dat het als een geheel eigen game aanvoelt.
+
+De game introduceert karakters met speciale vaardigheden, meerdere speelborden met obstakels, en variaties in aesthetic, die zorgen voor  herspeelbaarheid en mogelijkheden voor strategy. hierdoor hopen we echt een game te krijgen met een eigen ziel. 
+
+---
+
+## **Key Features**
+
+- **PVP strategy**  
+  Ihet is een echte 1v1 strategy game waar iedere zet er toe doet, denk na over je volgende zet
+  en uit manoeuvreer je tegenstander.
+
+- **Interactive boards**  
+  niet alleen muren, maar ook lava tiles, bergen, water etc.
+
+- **Unique character abilities**  
+  kies characters met unique abilities, e.g; skip wall, teleport, make fire tile etc.
+
+- **Action Point system**  
+  players spenderen AP(action points) aan het plaatsen van muren bewegen etc, maak bewusten keuzens.
+  
+- **Dynamic game elements**  
+  verwacht dingen zoals, item drops, fog of war, rotating tiles/walls
+
+- **Optional multi-character teams**  
+  misschien een mode waar je meerderen characters tegelijker tijd bestuurd
+
+- **Take the Crown**
+  Een mode waar je een kroon draagt en die naar de overkant moet brengen, de tegenstander kan hem afwerpen en dan moet je hem weer oppakken.
+
+
+---
+
+## 3. Core Gameplay Loop
+
+1. Speler A en B wisselen beurten af.
+2. Per beurt mag een speler:
+   - Een stap zetten
+   - Een muur plaatsen
+   - Een vaardigheid gebruiken (nog niet helemaal uitgewerkt hoe dat werkt met AP)
+3. De eerste speler die de overzijde van het bord bereikt, wint.
+
+---
+
+## 4. Characters
+
+| Naam         | Mogelijke Ability                            |
+|--------------|----------------------------------------------|
+| trump        | Mag 2 muren plaatsen, maar slaat beurt over  |
+| Big Brute    | Kan bestaande muren verwijderen              |
+| Wizard harry     | Kan 1 keer per spel door een muur heen lopen |
+| De blind man      | Heeft tijdelijk geen fog of war              |
+
+(nog een werk in progress)
+
+---
+
+## 5. World / Themes
+
+De visuele stijl en sfeer van Stokrun staat nog niet vast, en Momenteel wordt nog onderzocht welk thema het beste aansluit bij de spelervaring. Mogelijkheden zijn:
+
+- **wizard duel** – Een wereld waarin spelers magie gebruiken om muren te creëren, portalen  openen of obstakels manipuleren.
+- **Western** – Een stoffige, woestijnachtige setting met dynamietmuren, houten muren en mijnkarretjes.
+- **Spy vs Spy** – Een moderne spionagewereld waarin spelers gebruikmaken van gadgets, rookgordijnen, en cloaking abilities.
+- **King vs King** - een  middeleeuwse wereld waar je allebei speelt als een koning met een kroon
+stenen muren en kasteel torens, je hebt allebei een kroon die afgepakt kan worden.
+
+Het thema zal invloed hebben op de visuele assets, animaties, geluidseffecten en mogelijk zelfs op gameplaymechanieken zoals abilities of tile types. 
+
+---
+
+## 6. Level Design
+
+- **Standaard Bord**: Symmetrisch grid, met vaste hoeveelheid muren en zonder obstakels.
+- **Speciaal Bord**: Borden met natuurlijke of spelergemaakte obstakels zoals meren, lava of beweegbare elementen.
+- **Variabele Elementen**: Spelcondities zoals AP kosten per tile, objecten die spawnen of verdwijnen, deuren die openen/sluiten op basis van een timer of speleractie.
+
+---
+
+## 7. Rules
+
+- Spelers mogen het pad naar de overzijde niet volledig blokkeren, een doorgang moet altijd mogelijk blijven.
+- Obstakels zijn standaard niet tee slopen of omzeilen, tenzij een vaardigheid dit tijdelijk opheft.
+- Spelers mogen over hun tegenstander heen springen als ze naast elkaar staan.
+- Speciale tegels kunnen de beweging beinvloeden door hogere AP kosten of extra effecten.
+
+---
+
+## 8. User Interface
+
+- Grid met duidelijke aanduiding van muren, spelers en obstakels.
+- Beurtvolgorde en AP meter per speler.
+- Knoppen voor vaardigheden en acties, en timers en cooldowns etc, en ook uitleg.
+- HUD die het gekozen thema past.
+
+---
+
+## 9. Technical Specification
+
+| Aspect       | Specificatie                                   |
+|--------------|-------------------------------------------------|
+| Engine       | Monogame                                        |
+| Platform     | PC                                          |
+| Input        | Muis en toetsenbord                             |
+| Versiebeheer | GitLab Repo                               |
+
+---
+
+## 10. Development Roadmap
+
+
+---
+
+## 11. Team Overview
+
+| Naam     | Verantwoordelijkheid         |
+|----------|------------------------------|
+| Jacob    |       |
+| Asia     |      |
+| Jelle    |     |
+| Tristan  |  |
+| Max      | Concept art, visuele stijl   |
+
+---
+
+## 12. Sketches and Paper Prototype
+
+
+---
+
+## 13. References & Inspiration
+
+- *Quoridor* (bordspel) – basismechaniek
+- *Wesnoth*, *Fire Emblem* – strategische karakterinteractie
+- *Schaken* – voor beweging/logica
+- Online Quoridor – competitief rangsysteem
+- [GTA GDD](https://www.gamedevs.org/uploads/grand-theft-auto.pdf)
+- [Bioshock Pitch Document](https://videogamecreation.fr/wp-content/uploads/2020/02/Irrational_Games_Bioshock_Pitch.pdf)
+- [Diablo Pitch Document](http://www.graybeardgames.com/download/diablo_pitch.pdf)
+
+---

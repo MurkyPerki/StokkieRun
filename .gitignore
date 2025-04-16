@@ -99,3 +99,4 @@ _*
 
 # database config files
 server/config/**
+.qodo

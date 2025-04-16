@@ -13,7 +13,7 @@ namespace BaseProject
         {
             base.LoadContent();
 			
-            screen = new Point(800, 600);
+            screen = new Point(1200, 1200);
             ApplyResolutionSettings();
 			
 			AssetManager.AudioManager.PlaySong("main_menu", true);
@@ -23,7 +23,7 @@ namespace BaseProject
             GameStateManager.AddGameState(GameStateManager.LOBBY_JOIN_GAME_STATE, new LobbyJoinGameState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_WAIT_FOR_PLAYERS_STATE, new LobbyWaitForPlayersState());
             GameStateManager.AddGameState(GameStateManager.GAME_STATE, new GameState());
-            GameStateManager.SwitchTo(GameStateManager.LOBBY_JOIN_OR_CREATE_STATE);
+            GameStateManager.SwitchTo(GameStateManager.GAME_STATE);
         }
 
 		protected override void OnExiting(object sender, EventArgs args)
