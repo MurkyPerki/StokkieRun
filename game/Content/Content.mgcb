@@ -45,6 +45,18 @@
 /processorParam:TextureFormat=Compressed
 /build:Fonts/SpriteFont@20px.spritefont
 
+#begin Images/StartScreen/StartScreenBG.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/StartScreen/StartScreenBG.png
+
 #begin Images/Tilesets/free_pixel_16_woods.png
 /importer:TextureImporter
 /processor:TextureProcessor
