@@ -11,6 +11,8 @@ namespace Blok3Game.GameStates
         private int tilesize = 72;
         private int numTilesPerRow = 12;
         private int pixelPerTile = 16;
+
+        private PlayerInterface playerInterface;
         public GameState() : base()
         {
             //TODO: Start with your game here.
@@ -50,7 +52,9 @@ namespace Blok3Game.GameStates
             Add(playingField);  
             Add(borders2);        
             Add(borders);         
-            Add(decor);    
+            Add(decor);
+            playerInterface = new PlayerInterface();    
+            Add(playerInterface);
         }
     }
 }
