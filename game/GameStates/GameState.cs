@@ -8,7 +8,7 @@ namespace Blok3Game.GameStates
         private Tilemap borders2;
         private Tilemap decor;
         private Tilemap playingField;
-        private int tilesize = 64;
+        private int tilesize = 72;
         private int numTilesPerRow = 12;
         private int pixelPerTile = 16;
         public GameState() : base()

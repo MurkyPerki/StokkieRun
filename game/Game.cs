@@ -13,7 +13,7 @@ namespace BaseProject
         {
             base.LoadContent();
 			
-            screen = new Point(1200, 1200);
+            screen = new Point(1600, 900);
             ApplyResolutionSettings();
 			
 			AssetManager.AudioManager.PlaySong("startscherm 4", true);
