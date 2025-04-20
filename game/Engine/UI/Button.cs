@@ -7,7 +7,7 @@ namespace Blok3Game.Engine.UI
     public class Button : UIElement
     {
         public SpriteSheet Sprite => background.Sprite;
-        private SpriteGameObject background;
+        protected SpriteGameObject background;
         private TextGameObject text;        
 
         public bool Disabled { get; set; }
