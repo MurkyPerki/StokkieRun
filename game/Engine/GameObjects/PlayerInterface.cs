@@ -54,6 +54,15 @@ public class PlayerInterface : GameObjectList
         base.HandleInput(inputHelper);
     }
 
+    public override void Reset()
+    {
+        base.Reset();
+        moveButton.Visible = true;
+        actionButton.Visible = true;
+        backButton.Visible = false;
+
+    }
+
     
 
 }
