@@ -5,8 +5,8 @@ using Microsoft.Xna.Framework;
 
 public class PlayerInterface : GameObjectList
 {
-    public UIButton MoveButton;
-    public UIButton ActionButton;
+    private UIButton MoveButton;
+    private UIButton ActionButton;
 
     public PlayerInterface() : base()
     {
