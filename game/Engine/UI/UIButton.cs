@@ -4,11 +4,13 @@ using Blok3Game.Engine.Helpers;
 using Blok3Game.Engine.UI;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
+using Microsoft.Xna.Framework.Graphics;
 
 public class UIButton : Button
 {
     private string normalSpritePath = "demo button 1";
     private string hoverSpritePath = "demo button 1b";
+    public event EventHandler Clicked;
 
     public UIButton(Vector2 position, float scale) : base( position, scale, "demo button 1")
     {
@@ -17,6 +19,8 @@ public class UIButton : Button
 
     public override void HandleInput(InputHelper inputHelper)
     {
+        if (!Visible) return;
+
         base.HandleInput(inputHelper);
 
         
@@ -39,8 +43,16 @@ public class UIButton : Button
         {
             
             GameEnvironment.AssetManager.AudioManager.PlaySoundEffect("button_agree");
-            Console.WriteLine("click");
+            Clicked?.Invoke(this, EventArgs.Empty);
            
         }
+    }
+    public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
+    {
+        if (!Visible) 
+        {
+            return;
+        }
+        base.Draw(gameTime, spriteBatch);
     }
 }
