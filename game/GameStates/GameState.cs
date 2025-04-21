@@ -1,4 +1,6 @@
-﻿using Blok3Game.Engine.GameObjects;
+﻿using Microsoft.Xna.Framework;
+using Blok3Game.Engine.GameObjects;
+using Blok3Game.GameObjects;
 
 namespace Blok3Game.GameStates
 {
@@ -11,6 +13,9 @@ namespace Blok3Game.GameStates
         private int tilesize = 64;
         private int numTilesPerRow = 12;
         private int pixelPerTile = 16;
+
+    
+        private Player player;
         public GameState() : base()
         {
             //TODO: Start with your game here.
@@ -51,6 +56,16 @@ namespace Blok3Game.GameStates
             Add(borders2);        
             Add(borders);         
             Add(decor);    
+
+            player = new Player
+            (
+                assetName: "Images/Sprites/TestSpeler",
+                field: playingField,
+                startCell: new Point(5, 5),
+                layer: 1
+            );
+
+            Add(player);
         }
     }
 }
