@@ -16,6 +16,8 @@ public class UIButton : Button
     {
         
     }
+    public float Width => background.Width;
+    public float Height => background.Height;
 
     public override void HandleInput(InputHelper inputHelper)
     {
