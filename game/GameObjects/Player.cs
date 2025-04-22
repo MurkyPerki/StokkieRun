@@ -23,8 +23,8 @@ namespace Blok3Game.GameObjects
         {
             base.HandleInput(inputHelper);
 
-            if (!inputHelper.MouseLeftButtonPressed) return;
-
+            if (!inputHelper.MouseLeftButtonPressed) return; 
+  
             Vector2 Mouse = inputHelper.MousePosition;
             float cellWidth = field.TileSize + field.Spacing;
             int x = (int)(Mouse.X / cellWidth);
