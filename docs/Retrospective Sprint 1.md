@@ -1,5 +1,7 @@
 # Sprint 1 – Retrospective Verslag
 
+<img src="Retro_Sprint_1.jpg" alt="retro sprint 1" width="400"/>
+
 ## Datum
 22 april 2025
 
@@ -81,5 +83,7 @@ De retrospective van Sprint 1 gaf ons een helder beeld van waar we als team nu s
 Tegelijkertijd kwamen er ook een aantal duidelijke verbeterpunten naar voren. Vooral op het gebied van communicatie en afstemming willen we stappen zetten — zowel in hoe we de voortgang delen, als in het maken van duidelijke afspraken over documentatie. Ook willen we technische processen zoals commits en comments verbeteren om overzicht en samenwerking te bevorderen.
 
 Wat daarnaast opviel, is dat we meer duidelijkheid willen over het thema van onze game. Door hier vooraf beter over af te stemmen, zorgen we dat alle teamleden dezelfde kant op werken qua stijl, sfeer en inhoud. Dat helpt niet alleen de consistentie, maar zorgt er ook voor dat we meer plezier hebben tijdens het werken.
+
+
 
 
