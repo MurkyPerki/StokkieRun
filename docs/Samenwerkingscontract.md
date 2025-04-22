@@ -27,7 +27,7 @@ Om een productieve en professionele samenwerking te waarborgen, committeren alle
   4. Structurele problemen kunnen leiden tot herverdeling van taken of uitsluiting.
 - **Afwezigheid en verantwoordelijkheid:** Verwachte afwezigheid vooraf melden in team en Scrum-meetings.
 - **Te laat komen:** Wanneer iemand te laat is mag de groep beginnen aan de opdracht van die dag. Het te laat gekomen teamlid is zelf verantwoordelijk om zelfstandig bij te dragen aan het resultaat van die dag.
-- **Boete bij herhaald te laat komen:** Indien iemand meer dan v<span style="color: MediumSeaGreen;"> twee </span>keer te laat is zonder geldige reden, moet je trakteren.
+- **Boete bij herhaald te laat komen:** Indien iemand meer dan <span style="color: MediumSeaGreen;"> twee </span>keer te laat is zonder geldige reden, moet je trakteren. <span style="color: MediumSeaGreen;"> Wanneer iemand daarna te laat blijft komen, zullen er andere consequenties of oplossingen komen om te zorgen dat het leerproces van de rest van de groep niet gehinderd wordt. Afhankelijk van de ernst van de situatie kan dit zijn verplicht langer op campus blijven om iets af te maken of in een ernstig geval uit de groep geplaatst worden. </span>
 
 ---
 
