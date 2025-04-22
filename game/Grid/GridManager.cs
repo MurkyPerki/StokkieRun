@@ -9,6 +9,8 @@ namespace Blok3Game.Grid;
 public class GridManager : GameObject
 {
     private GameObject[,] _gridMatrix;
+
+    public GameObject[,] GridMatrix => _gridMatrix;
     private GridSettings gridSettings = new GridSettings ();
     public GridManager(GameObjectList gameObjectList)
     {
@@ -24,15 +26,17 @@ public class GridManager : GameObject
 
 
         // gameObjectList.Add(new TestCube(
-        //     GetScreenCoord(new Vector2(5,8))
-        // ));
+        //      GetScreenCoord(new Vector2(2,2))
+        //  ));
     }
 
 
     public Vector2 GetScreenCoord(Vector2 GridCoord)
     {
-        return (GridCoord * (gridSettings.TileSize + gridSettings.TileSpacing)) + new Vector2(gridSettings.TileSize/2);
+        return (GridCoord * (gridSettings.TileSize/2 + gridSettings.TileSpacing/2));// + new Vector2(gridSettings.TileSize/2);
     }
+
+
 
 
 
