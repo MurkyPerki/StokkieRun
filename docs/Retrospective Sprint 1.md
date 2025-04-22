@@ -23,7 +23,7 @@ Een mooi voorbeeld dat we graag willen benoemen: een teamlid dat eerder regelmat
 
 ---
 
-## 🧩 Waar hebben we nog vragen?
+## Waar hebben we nog vragen?
 Tijdens de retrospective kwamen er vragen naar voren over hoe we als team beter kunnen communiceren. We merkten dat we soms niet goed van elkaar weten wie waarmee bezig is, of wat de status van een bepaalde taak is. Taken worden vaak opgepakt, maar er is niet altijd een korte update tussendoor, waardoor anderen niet precies weten of iets al in gang is gezet of nog moet gebeuren.
 
 Ook komt het voor dat er besluiten worden genomen of aanpassingen worden gedaan zonder dat die altijd duidelijk gecommuniceerd worden naar de rest van het team. Dat kan zorgen voor verwarring of dubbelwerk.
@@ -48,7 +48,7 @@ Daarnaast willen we kleinere en frequentere commits doen – dat maakt het overz
 
 ---
 
-## ✅ Actiepunten voor Sprint 2
+## Actiepunten voor Sprint 2
 
 Op basis van de retrospective hebben we de volgende actiepunten opgesteld voor de komende sprint:
 
