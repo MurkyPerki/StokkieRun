@@ -6,6 +6,8 @@ namespace Blok3Game.Engine.Helpers
 	public class InputHelper
 	{
 		protected MouseState currentMouseState, previousMouseState;
+		public MouseState CurrentMouseState => currentMouseState;
+        public MouseState PreviousMouseState => previousMouseState;
 		protected KeyboardState currentKeyboardState, previousKeyboardState;
         public KeyboardState CurrentKeyboardState => currentKeyboardState;
         public KeyboardState PreviousKeyboardState => previousKeyboardState;
