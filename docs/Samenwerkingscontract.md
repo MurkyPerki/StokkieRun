@@ -16,6 +16,7 @@ Om een productieve en professionele samenwerking te waarborgen, committeren alle
   3. Wat is het laatste waar ik moeite mee had?
 - **Tijdige oplevering:** Alle opdrachten en activiteiten worden afgerond vóór afgesproken deadlines.
 - **Iteratief werken:** Driewekelijkse Scrum-sprints, dagelijks minimaal één User Story oppakken en afronden.
+- **Codekwaliteit en commit-gedrag:** <span style="color: MediumSeaGreen;">Teamleden streven ernaar om kleinere, regelmatige commits te maken met duidelijke commit messages. Code bevat waar nodig comments, zodat teamgenoten de opbouw en werking kunnen begrijpen. Dit bevordert samenwerking en overdraagbaarheid van het werk.</span>
 - **Game Design en Software Ontwerp:** Ontwerpen en plannen gaan vooraf aan implementatie.
 - **Git versiebeheer:** Feature branches, pull requests en code reviews worden toegepast.
 - **Feedback en samenwerking:** Constructieve feedback geven en ontvangen; Retrospective elke sprint.
@@ -67,7 +68,7 @@ Om een productieve en professionele samenwerking te waarborgen, committeren alle
 - **Tijdigheid communicatie:** Er wordt verwacht dat er actief wordt gereageerd op de communicatie in de groep chat.
 - **Verantwoordelijkheid communicatie:** Alle teamleden, Scrum Master organiseert de meetings.
 - **Kwaliteit werk:** <span style="color: MediumSeaGreen;"> Van ieder teamlid wordt verwacht dat ze de code conventies aanhouden van school, en dat ze comments bijhouden in hun code, zodat wanneer een teamlid dit moet overnemen of kunnen begrijpen dat het dan minder moeite kost. 
-- **Zichtbaarheid werk** Om er voor te zorgen dat de algehele voortgang van de game meetbaar blijft voor alle teamleden moeten er regelmatig nieuwe commits gemaakt worden. Liever aan het einde van de dag een "... - Work In Progress" commit dan niets. Op deze manier kan je zowel aan het team als school aantonen dat je regelmatig en actief bezig bent met het project. Wanneer dit niet mogelijk is doordat je bijvoorbeeld zelfstudie naar een onderwerp, documentatie of een onderzoek hebt gedaan, is het fijn dat te delen via teams.
+- **Zichtbaarheid werk** Om er voor te zorgen dat de algehele voortgang van de game meetbaar blijft voor alle teamleden moeten er regelmatig nieuwe commits gemaakt worden. Liever aan het einde van de dag een "... - Work In Progress" commit dan niets. Op deze manier kan je zowel aan het team als school aantonen dat je regelmatig en actief bezig bent met het project. Wanneer dit niet mogelijk is doordat je bijvoorbeeld zelfstudie naar een onderwerp, documentatie of een onderzoek hebt gedaan, is het fijn dat te delen via teams. 
 
 </span>
 
@@ -77,6 +78,8 @@ Om een productieve en professionele samenwerking te waarborgen, committeren alle
 - **Opslag documentatie:** Git, MS Teams en Google Drive  
 - **Formats:** Uniforme templates, geen afwijkende formats  
 - **Structuur:** Overzichtelijke mappenstructuur, duidelijke naamgeving van bestanden en assets
+- <span style="color: MediumSeaGreen;">Documentatie wordt als integraal onderdeel van elke user story beschouwd. Wanneer je aan een feature werkt, hoort daar ook het up-to-date houden van de relevante documentatie bij. Dit voorkomt vertraging en miscommunicatie binnen het team.</span>
+
 
 ### 3.4 Conflictsignalering en -oplossing
 
