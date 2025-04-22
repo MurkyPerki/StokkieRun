@@ -18,8 +18,9 @@ public class PlayerInterface : GameObjectList
     private UIButton rightButton;
     private TextGameObject currentPlayer;
 
-    public PlayerInterface() : base()
-    {
+   
+    public PlayerInterface() : base() 
+    { //here I create instances of all buttons, will refactor it asap because its a long stretch of code now
         currentPlayer = new TextGameObject("Fonts/Spritefont", 0, "turn");
         currentPlayer.Text = "PLAYER 1";
         currentPlayer.Position = new Vector2(1000, 50);
@@ -67,7 +68,7 @@ public class PlayerInterface : GameObjectList
 
     }
 
-    private void MainClick(object sender, EventArgs e)
+    private void MainClick(object sender, EventArgs e) //When one of the action buttons is clicked
     {
         UIButton clickedButton = sender as UIButton;
 
@@ -82,9 +83,8 @@ public class PlayerInterface : GameObjectList
         rightButton.Visible = true;
     }
 
-    private void BackClick(object sender, EventArgs e)
+    private void BackClick(object sender, EventArgs e) //When you click back
     {
-        Console.WriteLine("backback");
         moveButton.Visible = true;
         actionButton.Visible = true;
         backButton.Visible = false;
@@ -94,7 +94,7 @@ public class PlayerInterface : GameObjectList
         rightButton.Visible = false;
     }
 
-    private void DirectionClick(object sender, EventArgs e)
+    private void DirectionClick(object sender, EventArgs e) //When you choose an action that ends your turn
     {
         moveButton.Visible = true;
         actionButton.Visible = true;
