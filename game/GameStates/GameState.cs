@@ -15,7 +15,9 @@ namespace Blok3Game.GameStates
         private int pixelPerTile = 16;
 
     
-        private Player player;
+        private Player _player1;
+        private Player _player2;
+        private bool _player1Turn = true;
         public GameState() : base()
         {
             //TODO: Start with your game here.
@@ -57,7 +59,7 @@ namespace Blok3Game.GameStates
             Add(borders);         
             Add(decor);    
 
-            player = new Player
+            _player1 = new Player
             (
                 assetName: "Images/Sprites/TestSpeler",
                 field: playingField,
@@ -65,7 +67,16 @@ namespace Blok3Game.GameStates
                 layer: 1
             );
 
-            Add(player);
+              _player2 = new Player
+            (
+                assetName: "Images/Sprites/TestSpeler",
+                field: playingField,
+                startCell: new Point(8, 5),
+                layer: 1
+            );
+
+            Add(_player1);
+            Add(_player2);
         }
     }
 }
