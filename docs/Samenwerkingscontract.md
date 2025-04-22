@@ -66,7 +66,7 @@ Om een productieve en professionele samenwerking te waarborgen, committeren alle
 - **Communicatie:** Voornamelijk via MS Teams voor dagelijkse samenwerking en directe communicatie op school.
 - **Tijdigheid communicatie:** Er wordt verwacht dat er actief wordt gereageerd op de communicatie in de groep chat.
 - **Verantwoordelijkheid communicatie:** Alle teamleden, Scrum Master organiseert de meetings.
-- **kwaliteit werk:** <span style="color: MediumSeaGreen;"> Van ieder teamlid wordt verwacht dat ze de code conventies aanhouden van school, en dat ze comments bijhouden in hun code, zodat wanneer een teamlid dit moet overnemen of kunnen begrijpen dat het dan minder moeite kost.</span>
+- **kwaliteit werk:** <span style="color: MediumSeaGreen;"> Van ieder teamlid wordt verwacht dat ze de code conventies aanhouden van school, en dat ze comments bijhouden in hun code, zodat wanneer een teamlid dit moet overnemen of kunnen begrijpen dat het dan minder moeite kost. </span>
 
 ### 3.3 Documentatie
 
