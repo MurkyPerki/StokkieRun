@@ -10,7 +10,7 @@ Om een productieve en professionele samenwerking te waarborgen, committeren alle
 
 - **Professionele werkhouding:** Elk teamlid toont een actieve en betrokken werkhouding en streeft naar een wekelijkse studiebelasting van 40 uur.
 - **Gebruik professionele tooling:** Dagelijkse communicatie via de HvA MS Teams omgeving waaruit duidelijke dagelijkse samenwerking blijkt.
-- **Dagelijkse Stand-ups:** Iedere werkdag om 09:00 via MS Teams groepskanaal. Elk teamlid bespreekt:  
+- **Dagelijkse Stand-ups:** Iedere werkdag om 10:00 via MS Teams groepskanaal. Elk teamlid bespreekt:  
   1. Aan welke User Stories heb ik gisteren gewerkt?  
   2. Wat ga ik vandaag doen?  
   3. Wat is het laatste waar ik moeite mee had?
@@ -22,11 +22,12 @@ Om een productieve en professionele samenwerking te waarborgen, committeren alle
 - **Conflictresolutie:**  
   1. Eerst onderling oplossen binnen één werkdag.  
   2. Indien nodig bespreken tijdens eerstvolgende teamvergadering.  
-  3. Bij aanhoudende problemen docent inschakelen  
+  3. Bij aanhoudende problemen docent inschakelen, 
+  <span style="color: MediumSeaGreen;"> een probleem is aanhoudend wanneer iemand niet de aanstalten maakt om het aangekaarte probleem op te lossen.</span>
   4. Structurele problemen kunnen leiden tot herverdeling van taken of uitsluiting.
 - **Afwezigheid en verantwoordelijkheid:** Verwachte afwezigheid vooraf melden in team en Scrum-meetings.
 - **Te laat komen:** Wanneer iemand te laat is mag de groep beginnen aan de opdracht van die dag. Het te laat gekomen teamlid is zelf verantwoordelijk om zelfstandig bij te dragen aan het resultaat van die dag.
-- **Boete bij herhaald te laat komen:** Indien iemand meer dan drie keer te laat is zonder geldige reden, moet je trakteren.
+- **Boete bij herhaald te laat komen:** Indien iemand meer dan v<span style="color: MediumSeaGreen;"> twee </span>keer te laat is zonder geldige reden, moet je trakteren.
 
 ---
 
@@ -65,6 +66,7 @@ Om een productieve en professionele samenwerking te waarborgen, committeren alle
 - **Communicatie:** Voornamelijk via MS Teams voor dagelijkse samenwerking en directe communicatie op school.
 - **Tijdigheid communicatie:** Er wordt verwacht dat er actief wordt gereageerd op de communicatie in de groep chat.
 - **Verantwoordelijkheid communicatie:** Alle teamleden, Scrum Master organiseert de meetings.
+- **kwaliteit werk:** <span style="color: MediumSeaGreen;"> Van ieder teamlid wordt verwacht dat ze de code conventies aanhouden van school, en dat ze comments bijhouden in hun code, zodat wanneer een teamlid dit moet overnemen of kunnen begrijpen dat het dan minder moeite kost.</span>
 
 ### 3.3 Documentatie
 
@@ -91,7 +93,7 @@ Elk teamlid formuleert minstens één SMART professioneel leerdoel en optioneel 
 - **Asia:** Hoe zorg ik ervoor dat ik constructieve feedback ontvang en deze toepas, zodat ik mezelf en mijn bijdrage aan het team kan verbeteren?  
 - **Jacob:** Tijdens Blok 4 wil ik mijn tijd beter leren indelen door elke werkdag 15 minuten te besteden aan het maken van een planning voor die dag. Aan het eind van de dag reflecteer ik kort op waar ik voortgang op heb kunnen maken en wat ik beter kon doen. Ik doe dit minstens drie dagen per week tijdens dit blok en bespreek mijn voortgang aan het eind van het blok.
 - **Jelle:** Hoe neem ik verantwoordelijkheid voor mijn rol en mijn bijdragen in het team? 
-- **Max:** Tijdens blok 4 verbeter ik mijn vermogen om ontvangen feedback om te zetten in concrete actiepunten door direct na elke ontvangen feedback minimaal een duidelijk actiepunt neerzetten en dit dezelfde dag te documenteren. Hierdoor kan ik aan het einde van het blok laten zien hoe ik feedback effectief heb toegepast.  
+- **Max:** Tijdens blok 4 verbeter ik mijn vermogen om ontvangen feedback om te zetten in concrete actiepunten door direct na elke ontvangen feedback minimaal een duidelijk actiepunt neer te zetten en dit dezelfde dag te documenteren. Hierdoor kan ik aan het einde van het blok laten zien hoe ik feedback effectief heb toegepast.  
 - **Tristan:** In dit blok besteed ik extra aandacht aan communicatie met het team.
 
 ### Voornaamste Technische Leerdoelen (SMART, optioneel):
