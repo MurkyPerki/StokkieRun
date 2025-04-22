@@ -39,9 +39,6 @@ public class WallManager : GameObject
     private Dictionary<Vector2, wallRotation> _wallNodes = new Dictionary<Vector2, wallRotation> ();
 
     //input
-    private KeyboardState _currentKeyboardState;
-    private KeyboardState _previousKeyboardState;
-
     private MouseState _currentMouseState;
     private MouseState _previousMouseState;
 
@@ -51,7 +48,7 @@ public class WallManager : GameObject
     private bool _playerPlacingWall = false;
 
 
-    public WallManager(Vector2 gridOrigin, int spacing, int tileSize, int gridSize, GameObjectList gameObjectList, int layer, string id) : base(layer, id)
+    public WallManager(Vector2 gridOrigin, int spacing, int tileSize, int gridSize, GameObjectList gameObjectList, int layer = 2, string id = "wallManager") : base(layer, id)
     {
         _wallSpacing = spacing + tileSize;
         _mouseOffSet = new (_wallSpacing/2, _wallSpacing/2);
@@ -89,16 +86,10 @@ public class WallManager : GameObject
         _previousMouseState = inputHelper.PreviousMouseState;
 
         if (_currentMouseState.RightButton == ButtonState.Pressed && _previousMouseState.RightButton == ButtonState.Released)
-        {
             ChangeWallRotation();
-        }
 
         if (_currentMouseState.LeftButton == ButtonState.Pressed && _previousMouseState.LeftButton == ButtonState.Released)
-        {
             PlaceWall();
-        }
-        
-
     }
 
     private void PlaceWall()
@@ -136,20 +127,9 @@ public class WallManager : GameObject
 
     public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
     {
-
         Vector2 centerCorrection = new Vector2(_currentTexture.Width/2, _currentTexture.Height/2);
         spriteBatch.Draw(_currentTexture, _position - centerCorrection, Color.White);
     }
-}
-
-
-public class DirectionIsFree
-{
-    public bool _up = true;
-    public bool _down = true;
-    public bool _right = true;
-    public bool _left = true;
-
 }
 
 
