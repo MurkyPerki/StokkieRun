@@ -95,7 +95,6 @@ namespace Blok3Game.GameStates
 
         public override void HandleInput(InputHelper inputHelper)
         {
-            base.HandleInput(inputHelper);
 
             if (_player1Turn)
             {
