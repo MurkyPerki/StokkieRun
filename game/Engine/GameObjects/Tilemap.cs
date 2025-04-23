@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using System.IO;
+using Blok3Game.playerAbilities.Walls;
 namespace Blok3Game.Engine.GameObjects
 {
     public class Tilemap : SpriteGameObject
@@ -10,13 +11,14 @@ namespace Blok3Game.Engine.GameObjects
         private int tilesize;
         private int numTilesPerRow;
         private int pixelPerTile;
-        private int spacing = 2; 
+        private int spacing; 
         
-        public Tilemap(string assetName, string mapFilePath, int tilesize, int numTilesPerRow, int pixelPerTile) : base(assetName)
+        public Tilemap(string assetName, string mapFilePath, int tilesize, int tileSpacing, int numTilesPerRow, int pixelPerTile) : base(assetName)
         {
             this.tilesize = tilesize;
             this.numTilesPerRow = numTilesPerRow;
             this.pixelPerTile = pixelPerTile;
+            spacing = tileSpacing;
             tiles = LoadMap(mapFilePath);
         }
         
