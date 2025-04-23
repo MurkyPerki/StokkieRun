@@ -6,6 +6,7 @@ using Blok3Game.playerAbilities.Walls;
 using Blok3Game.Engine.GameObjects;
 using System.Data.Common;
 using System;
+using System.Security.Cryptography;
 
 namespace Blok3Game.Grid;
 public class GridManager : GameObject
@@ -15,46 +16,99 @@ public class GridManager : GameObject
     public GridObject[,] GridMap => _gridMap;
     private GridSettings _gridSettings = new();
 
-    private Vector2 _mouseOffSet;
+    private Vector2 _coordinateOffSet;
     public GridManager(GameObjectList gameObjectList)
     {
-        TileMapConstructor.ConstructTileMap(gameObjectList, _gridSettings);
-        _mouseOffSet = new (_gridSettings.TileSize/4 + _gridSettings.TileSpacing/4);
+        //Variables
+        _coordinateOffSet = new (_gridSettings.TileSize/4 + _gridSettings.TileSpacing/4);
+
         //wallManager
-        gameObjectList.Add(new WallManager(
-            new Vector2(0,0), 
-            _gridSettings.TileSpacing, 
-            _gridSettings.TileSize, 
-            _gridSettings.NumTilesPerRow, 
-            gameObjectList));
+        gameObjectList.Add(new WallManager(this, gameObjectList));
+
+        //grid drawing
+        TileMapConstructor.ConstructTileMap(gameObjectList, _gridSettings);
 
         //initializing grid map
-        _gridMap = new GridObject[_gridSettings.NumTilesPerRow - 1,_gridSettings.NumTilesPerRow - 1];
-        foreach(GridObject test in _gridMap)
-        {
-            Console.WriteLine(test);
-        }
+        _gridMap = new GridObject[(_gridSettings.NumTilesPerRow - 1) * 2 + 1 ,(_gridSettings.NumTilesPerRow - 1) * 2 + 1];
 
-
+        //TESTCUBE
         // gameObjectList.Add(new TestCube(
-        //       GetScreenCoord(new Vector2(0,0)),
+        //       GridToScreenCoordinates(new Vector2(0,0)),
         //       this
         //   ));
     }
 
-
-    public Vector2 GetScreenCoords(Vector2 gridCoords)
+    public void AddToGrid(Vector2 GridCoordinates, GridObject gridObject)
     {
-        return gridCoords * (_gridSettings.TileSize/2 + _gridSettings.TileSpacing/2);
+        _gridMap[(int)GridCoordinates.X,(int)GridCoordinates.Y] = gridObject;
     }
 
-    public Vector2 GetGridCoords(Vector2 screenCoords)
+
+    public Vector2 GridToScreenCoordinates(Vector2 gridCoords)
     {
-        screenCoords += _mouseOffSet;
-        screenCoords.X = (int)Math.Floor(screenCoords.X/((_gridSettings.TileSize + _gridSettings.TileSpacing)/2));
-        screenCoords.Y = (int)Math.Floor(screenCoords.Y/((_gridSettings.TileSize + _gridSettings.TileSpacing)/2));
-        return screenCoords;
+        return gridCoords * (_gridSettings.TotalTileSize/2);
     }
+
+    public Vector2 ScreenToGridCoordinates(Vector2 screenCoords)
+    {
+        screenCoords += _coordinateOffSet;
+
+        Vector2 gridCoords = new()
+        {
+            X = (int)Math.Floor(screenCoords.X / (_gridSettings.TotalTileSize / 2)),
+            Y = (int)Math.Floor(screenCoords.Y / (_gridSettings.TotalTileSize / 2))
+        };
+
+        return gridCoords;
+    }
+
+    public Vector2 ClosestIntersection(Vector2 screenCoords)
+    {
+        screenCoords += _coordinateOffSet * 2;
+
+        Vector2 gridCoords = new()
+        {
+            X = (int)Math.Floor(screenCoords.X / _gridSettings.TotalTileSize),
+            Y = (int)Math.Floor(screenCoords.Y / _gridSettings.TotalTileSize)
+        };
+
+        Vector2 IntersectionScreenCoords = gridCoords * _gridSettings.TotalTileSize;
+
+        return ScreenCoordinateCorrection(IntersectionScreenCoords);
+    }
+
+    public Vector2 ClosestTileCenter(Vector2 screenCoords)
+    {
+        Vector2 gridCoords = new()
+        {
+            X = (int)Math.Floor(screenCoords.X / _gridSettings.TotalTileSize),
+            Y = (int)Math.Floor(screenCoords.Y / _gridSettings.TotalTileSize)
+        };
+
+        Vector2 CenterTileScreenCoords = (gridCoords * _gridSettings.TotalTileSize) + new Vector2(_gridSettings.TotalTileSize/2);
+
+        return ScreenCoordinateCorrection(CenterTileScreenCoords);
+    }
+
+    //corrects coordinates to be inside the playable grid
+    private Vector2 ScreenCoordinateCorrection(Vector2 screenCoordinates)
+    {   
+        //X
+        if(screenCoordinates.X > _gridSettings.GridScreenSize)
+        {screenCoordinates.X = _gridSettings.GridScreenSize;}
+        else if(screenCoordinates.X < _gridSettings.GridOrigin.X)
+        {screenCoordinates.X = _gridSettings.TotalTileSize;}
+
+        //Y
+        if(screenCoordinates.Y > _gridSettings.GridScreenSize)
+        {screenCoordinates.Y = _gridSettings.GridScreenSize;}
+        else if(screenCoordinates.Y < _gridSettings.GridOrigin.Y)
+        {screenCoordinates.Y = _gridSettings.TotalTileSize;}
+
+        return screenCoordinates;
+    }
+
+
 
     //kinda useless
     public GridObject OnTile(Vector2 gridCoord)
@@ -65,14 +119,14 @@ public class GridManager : GameObject
         }
         catch
         {
-            return GridObject.EmptyTile;
+            return GridObject.Empty;
         }
     }
 
     public void MoveTo(Vector2 currentGridCoords, Vector2 newGridCoords)
     {
         _gridMap[(int)newGridCoords.X, (int)newGridCoords.Y] = _gridMap[(int)currentGridCoords.X, (int)currentGridCoords.Y];
-        _gridMap[(int)currentGridCoords.X, (int)currentGridCoords.Y] = GridObject.EmptyTile;
+        _gridMap[(int)currentGridCoords.X, (int)currentGridCoords.Y] = GridObject.Empty;
     }
 
 }
