@@ -75,6 +75,11 @@ namespace Blok3Game.Engine.GameObjects
 			get { return sprite; }
 		}
 
+		public void LoadSprite(string assetName, int sheetIndex = 0)
+		{
+			sprite = new SpriteSheet(assetName, sheetIndex);
+		}
+
 		public Vector2 Center
 		{
 			get { return new Vector2(Width, Height) / 2; }

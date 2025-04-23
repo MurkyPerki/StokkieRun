@@ -13,10 +13,10 @@ namespace BaseProject
         {
             base.LoadContent();
 			
-            screen = new Point(1200, 1200);
-            ApplyResolutionSettings();
+            screen = new Point(1600, 900);
+            ApplyResolutionSettings(true);
 			
-			AssetManager.AudioManager.PlaySong("main_menu", true);
+			AssetManager.AudioManager.PlaySong("startscherm 4", true);
 
             GameStateManager.AddGameState(GameStateManager.LOBBY_JOIN_OR_CREATE_STATE, new LobbyJoinOrCreateState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_CREATE_GAME_STATE, new LobbyCreateGameState());

@@ -1,7 +1,10 @@
+
 ﻿using Microsoft.Xna.Framework;
 using Blok3Game.Engine.GameObjects;
 using Blok3Game.GameObjects;
 using Blok3Game.Engine.Helpers;
+using Blok3Game.playerAbilities.Walls;
+
 
 namespace Blok3Game.GameStates
 {
@@ -11,13 +14,17 @@ namespace Blok3Game.GameStates
         private Tilemap borders2;
         private Tilemap decor;
         private Tilemap playingField;
-        private int tilesize = 64;
+
+        private int tileSpacing = 2;
+        private int tileSize = 72;
         private int numTilesPerRow = 12;
         private int pixelPerTile = 16;
 
     
         private Player _player1, _player2;
         private bool _player1Turn = true;
+        private PlayerInterface playerInterface;
+
         public GameState() : base()
         {
             //TODO: Start with your game here.
@@ -25,7 +32,8 @@ namespace Blok3Game.GameStates
             playingField = new Tilemap(
                 "Images/Tilesets/free_pixel_16_woods",
                 "../../../Maps/TestMap/Speelbord_playing_field.csv",
-                tilesize,
+                tileSize,
+                tileSpacing,
                 numTilesPerRow,
                 pixelPerTile
             );
@@ -33,7 +41,8 @@ namespace Blok3Game.GameStates
             borders = new Tilemap(
                 "Images/Tilesets/free_pixel_16_woods", 
                 "../../../Maps/TestMap/Speelbord_borders.csv", 
-                tilesize,
+                tileSize,
+                tileSpacing,
                 numTilesPerRow,
                 pixelPerTile
             );
@@ -41,7 +50,8 @@ namespace Blok3Game.GameStates
             borders2 = new Tilemap(
                 "Images/Tilesets/free_pixel_16_woods", 
                 "../../../Maps/TestMap/Speelbord_borders2.csv", 
-                tilesize,
+                tileSize,
+                tileSpacing,
                 numTilesPerRow,
                 pixelPerTile
             );
@@ -49,7 +59,8 @@ namespace Blok3Game.GameStates
             decor = new Tilemap(
                 "Images/Tilesets/free_pixel_16_woods", 
                 "../../../Maps/TestMap/Speelbord_decor.csv", 
-                tilesize,
+                tileSize,
+                tileSpacing,
                 numTilesPerRow,
                 pixelPerTile
             );
@@ -57,7 +68,9 @@ namespace Blok3Game.GameStates
             Add(playingField);  
             Add(borders2);        
             Add(borders);         
+
             Add(decor);    
+
 
             _player1 = new Player
             (
@@ -81,6 +94,10 @@ namespace Blok3Game.GameStates
             // add players to scene
             Add(_player1);
             Add(_player2);
+
+              Add(new WallManager(new Vector2(0,0), tileSpacing, tileSize, numTilesPerRow, this, 2, "wallManager"));
+              playerInterface = new PlayerInterface();    
+              Add(playerInterface);
         }
 
         private void Player1Moved(Player mover)
@@ -104,6 +121,7 @@ namespace Blok3Game.GameStates
             {
                 _player2.HandleInput(inputHelper);
             }
-        }
+        }     
+        
     }
 }
