@@ -30,46 +30,23 @@ public class PlayerInterface : GameObjectList
         currentPlayer.Position = new Vector2(1000, 50);
         Add(currentPlayer);
 
-        moveButton = new UIButton(new Vector2(1000, 200), 2f);
-        moveButton.Text = "MOVE";
-        moveButton.Clicked += MainClick;
-        Add(moveButton);
+        moveButton = CreateButton("MOVE", new Vector2(1000, 200), MainClick);
+        actionButton = CreateButton("ACTION", new Vector2(1300, 200), ActionClick);
+        backButton = CreateButton("BACK", new Vector2(1000, 600), BackClick, false);
+        upButton = CreateButton("UP", new Vector2(1000, 200 - moveButton.Height), DirectionClick, false);
+        downButton = CreateButton("DOWN", new Vector2(1000, 200 + moveButton.Height), DirectionClick, false);
+        leftButton = CreateButton("LEFT", new Vector2(1000 - moveButton.Width, 200), DirectionClick, false);
+        rightButton = CreateButton("RIGHT", new Vector2(1000 + moveButton.Width, 200), DirectionClick, false);
+    }
 
-        actionButton = new UIButton(new Vector2(1300, 200), 2f);
-        actionButton.Text = "ACTION";
-        actionButton.Clicked += ActionClick;
-        Add(actionButton);
+    private UIButton CreateButton(string text, Vector2 position, EventHandler clickHandler, bool visible = true){
 
-        backButton = new UIButton(new Vector2(1000, 600), 2f);
-        backButton.Text = "BACK";
-        backButton.Visible = false;
-        backButton.Clicked += BackClick;
-        Add(backButton);
-
-        upButton = new UIButton(new Vector2(1000, 200 - moveButton.Height), 2f);
-        upButton.Text = "UP";
-        upButton.Visible = false;
-        upButton.Clicked += DirectionClick;
-        Add(upButton);
-
-        downButton = new UIButton(new Vector2(1000, 200 + moveButton.Height), 2f);
-        downButton.Text = "DOWN";
-        downButton.Visible = false;
-        downButton.Clicked += DirectionClick;
-        Add(downButton);
-
-        leftButton = new UIButton(new Vector2(1000 - moveButton.Width, 200), 2f);
-        leftButton.Text = "LEFT";
-        leftButton.Visible = false;
-        leftButton.Clicked += DirectionClick;
-        Add(leftButton);
-
-        rightButton = new UIButton(new Vector2(1000 + moveButton.Width, 200), 2f);
-        rightButton.Text = "RIGHT";
-        rightButton.Visible = false;
-        rightButton.Clicked += DirectionClick;
-        Add(rightButton);
-
+    var button = new UIButton(position, 2f);
+    button.Text = text;
+    button.Visible = visible;
+    button.Clicked += clickHandler;
+    Add(button);
+    return button;
     }
 
     private void MainClick(object sender, EventArgs e) //When one of the action buttons is clicked
