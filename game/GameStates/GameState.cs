@@ -78,7 +78,7 @@ namespace Blok3Game.GameStates
             (
                 assetName: "Images/Sprites/TestSpeler",
                 field: playingField,
-                startCell: new Point(5, 5),
+                startCell: new Point(5, 9),
                 layer: 1
             );
 
@@ -86,7 +86,7 @@ namespace Blok3Game.GameStates
             (
                 assetName: "Images/Sprites/TestSpeler",
                 field: playingField,
-                startCell: new Point(8, 5),
+                startCell: new Point(5, 1),
                 layer: 1
             );
 
