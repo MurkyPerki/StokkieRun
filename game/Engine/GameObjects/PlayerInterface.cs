@@ -8,6 +8,7 @@ using Microsoft.Xna.Framework.Graphics;
 
 public class PlayerInterface : GameObjectList
 {
+    public bool TurnEnds = false;
     private bool player1Turn = true;
     private UIButton moveButton;
     private UIButton actionButton;
@@ -19,6 +20,7 @@ public class PlayerInterface : GameObjectList
     private UIButton rightButton;
     private TextGameObject currentPlayer;
     private WallManager _wallManager;
+    
 
    
     public PlayerInterface(WallManager wallManager) : base() 
@@ -108,13 +110,25 @@ public class PlayerInterface : GameObjectList
     public void SwitchTurn()
     {
         player1Turn = !player1Turn;
-         currentPlayer.Text = player1Turn ? "PLAYER 1" : "PLAYER 2";
+        currentPlayer.Text = player1Turn ? "PLAYER 1" : "PLAYER 2";
+        
+
 
     }
 
     public override void HandleInput(InputHelper inputHelper)
     {
         base.HandleInput(inputHelper);
+    }
+    public override void Update(GameTime gameTime)
+    {
+    base.Update(gameTime);
+
+    /*if (TurnEnds)
+    {
+        SwitchTurn();
+        TurnEnds = false; // Reset the flag after switching
+    }*/
     }
 
     public override void Reset()

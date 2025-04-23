@@ -98,7 +98,7 @@ namespace Blok3Game.GameStates
             Add(_player2);
 
             // seperated the wall manager instant and adding to scene
-              _wallManager = new WallManager (new Vector2(0,0), tileSpacing, tileSize, numTilesPerRow, this, 2, "wallManager");
+              _wallManager = new WallManager (new Vector2(0,0), tileSpacing, tileSize, numTilesPerRow, this, 2, "wallManager", playerInterface);
               Add(_wallManager);
               playerInterface = new PlayerInterface(_wallManager);    
               Add(playerInterface);

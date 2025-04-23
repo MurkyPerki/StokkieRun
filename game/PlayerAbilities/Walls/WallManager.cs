@@ -49,9 +49,10 @@ public class WallManager : GameObject
     private GameObjectList _gameObjectList;
     
     private bool _playerPlacingWall = false;
+    private PlayerInterface _playerInterface;
 
 
-    public WallManager(Vector2 gridOrigin, int spacing, int tileSize, int gridSize, GameObjectList gameObjectList, int layer, string id) : base(layer, id)
+    public WallManager(Vector2 gridOrigin, int spacing, int tileSize, int gridSize, GameObjectList gameObjectList, int layer, string id, PlayerInterface playerInterface) : base(layer, id)
     {
         _wallSpacing = spacing + tileSize;
         _mouseOffSet = new (_wallSpacing/2, _wallSpacing/2);
@@ -59,14 +60,22 @@ public class WallManager : GameObject
         _gridOrigin = gridOrigin;
         _rotation = wallRotation.Horizontal;
         _gameObjectList = gameObjectList;
+        _playerInterface = playerInterface;
 
         //textures
         _currentTexture = _horizontalTexture;
+        
     }
 
     public void InitiateWallPlacing()
     {
         _playerPlacingWall = true;
+    }
+
+    public void EndWallPlacing()
+    {
+        _playerPlacingWall = false;
+        //_playerInterface.TurnEnds = true;
     }
 
     public override void Update(GameTime gameTime)
@@ -135,8 +144,9 @@ public class WallManager : GameObject
                 _gameObjectList.Add(new VerticalWall(_position, 1, "VerticalWall"));
                 _wallNodes.Add(_position, wallRotation.Horizontal);
             }
-            _playerPlacingWall = false;
+            EndWallPlacing();
         }
+        
     }
 
     private void ChangeWallRotation()
