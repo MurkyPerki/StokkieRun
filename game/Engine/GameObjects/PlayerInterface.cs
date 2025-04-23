@@ -101,8 +101,13 @@ public class PlayerInterface : GameObjectList
         downButton.Visible = false;
         leftButton.Visible = false;
         rightButton.Visible = false;
-        player1Turn = !player1Turn;
+        SwitchTurn();
 
+    }
+
+    public void SwitchTurn()
+    {
+        player1Turn = !player1Turn;
          currentPlayer.Text = player1Turn ? "PLAYER 1" : "PLAYER 2";
 
     }
