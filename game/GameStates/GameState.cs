@@ -1,6 +1,7 @@
 
 ﻿using Microsoft.Xna.Framework;
 using Blok3Game.Engine.GameObjects;
+using Microsoft.Xna.Framework.Graphics;
 using Blok3Game.GameObjects;
 using Blok3Game.Engine.Helpers;
 using Blok3Game.playerAbilities.Walls;
@@ -23,7 +24,8 @@ namespace Blok3Game.GameStates
     
         private Player _player1, _player2;
         private bool _player1Turn = true;
-        private PlayerInterface playerInterface;
+         private WallManager _wallManager;
+         private PlayerInterface playerInterface;
 
         public GameState() : base()
         {
@@ -95,10 +97,13 @@ namespace Blok3Game.GameStates
             Add(_player1);
             Add(_player2);
 
-              Add(new WallManager(new Vector2(0,0), tileSpacing, tileSize, numTilesPerRow, this, 2, "wallManager"));
+            // seperated the wall manager instant and adding to scene
+              _wallManager = new WallManager (new Vector2(0,0), tileSpacing, tileSize, numTilesPerRow, this, 2, "wallManager");
+              Add(_wallManager);
               playerInterface = new PlayerInterface();    
               Add(playerInterface);
         }
+
 
         private void Player1Moved(Player mover)
         {
@@ -113,6 +118,14 @@ namespace Blok3Game.GameStates
         public override void HandleInput(InputHelper inputHelper)
         {
 
+            // not calling base here because otherwise it makes both players move 
+            // at the same time. so input needs to be put in here per class
+    
+            _wallManager.HandleInput(inputHelper);
+            playerInterface.HandleInput(inputHelper);
+
+
+            // current player input
             if (_player1Turn)
             {
                 _player1.HandleInput(inputHelper);
