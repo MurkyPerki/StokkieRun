@@ -10,10 +10,14 @@ namespace Blok3Game.GameStates
         private Tilemap borders2;
         private Tilemap decor;
         private Tilemap playingField;
-        private int tileSize = 64;
+
+        private int tileSpacing = 2;
+        private int tileSize = 72;
         private int numTilesPerRow = 12;
         private int pixelPerTile = 16;
-        private int tileSpacing = 2;
+
+        private PlayerInterface playerInterface;
+
         public GameState() : base()
         {
             //TODO: Start with your game here.
@@ -57,8 +61,13 @@ namespace Blok3Game.GameStates
             Add(playingField);  
             Add(borders2);        
             Add(borders);         
+
             Add(decor);    
             Add(new WallManager(new Vector2(0,0), tileSpacing, tileSize, numTilesPerRow, this, 2, "wallManager"));
+            playerInterface = new PlayerInterface();    
+            Add(playerInterface);
+
         }
+        
     }
 }
