@@ -1,6 +1,11 @@
-﻿using System.Numerics;
+
+﻿using Microsoft.Xna.Framework;
 using Blok3Game.Engine.GameObjects;
+using Microsoft.Xna.Framework.Graphics;
+using Blok3Game.GameObjects;
+using Blok3Game.Engine.Helpers;
 using Blok3Game.playerAbilities.Walls;
+
 
 namespace Blok3Game.GameStates
 {
@@ -16,7 +21,11 @@ namespace Blok3Game.GameStates
         private int numTilesPerRow = 12;
         private int pixelPerTile = 16;
 
-        private PlayerInterface playerInterface;
+    
+        private Player _player1, _player2;
+        private bool _player1Turn = true;
+         private WallManager _wallManager;
+         private PlayerInterface playerInterface;
 
         public GameState() : base()
         {
@@ -63,11 +72,69 @@ namespace Blok3Game.GameStates
             Add(borders);         
 
             Add(decor);    
-            Add(new WallManager(new Vector2(0,0), tileSpacing, tileSize, numTilesPerRow, this, 2, "wallManager"));
-            playerInterface = new PlayerInterface();    
-            Add(playerInterface);
 
+
+            _player1 = new Player
+            (
+                assetName: "Images/Sprites/TestSpeler",
+                field: playingField,
+                startCell: new Point(5, 5),
+                layer: 1
+            );
+
+              _player2 = new Player
+            (
+                assetName: "Images/Sprites/TestSpeler",
+                field: playingField,
+                startCell: new Point(8, 5),
+                layer: 1
+            );
+
+            _player1.OnMoved += Player1Moved;
+            _player2.OnMoved += Player2Moved;
+
+            // add players to scene
+            Add(_player1);
+            Add(_player2);
+
+            // seperated the wall manager instant and adding to scene
+              _wallManager = new WallManager (new Vector2(0,0), tileSpacing, tileSize, numTilesPerRow, this, 2, "wallManager");
+              Add(_wallManager);
+              playerInterface = new PlayerInterface();    
+              Add(playerInterface);
         }
+
+
+        private void Player1Moved(Player mover)
+        {
+            _player1Turn = false;
+        }
+
+        private void Player2Moved(Player mover)
+        {
+            _player1Turn = true;
+        }
+
+        public override void HandleInput(InputHelper inputHelper)
+        {
+
+            // not calling base here because otherwise it makes both players move 
+            // at the same time. so input needs to be put in here per class
+    
+            _wallManager.HandleInput(inputHelper);
+            playerInterface.HandleInput(inputHelper);
+
+
+            // current player input
+            if (_player1Turn)
+            {
+                _player1.HandleInput(inputHelper);
+            }
+            else
+            {
+                _player2.HandleInput(inputHelper);
+            }
+        }     
         
     }
 }
