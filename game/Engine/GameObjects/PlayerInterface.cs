@@ -2,6 +2,7 @@ using System;
 using Blok3Game.Engine.GameObjects;
 using Blok3Game.Engine.Helpers;
 using Blok3Game.Engine.UI;
+using Blok3Game.playerAbilities.Walls;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -17,10 +18,13 @@ public class PlayerInterface : GameObjectList
     private UIButton leftButton;
     private UIButton rightButton;
     private TextGameObject currentPlayer;
+    private WallManager _wallManager;
 
    
-    public PlayerInterface() : base() 
+    public PlayerInterface(WallManager wallManager) : base() 
     { //here I create instances of all buttons, will refactor it asap because its a long stretch of code now
+
+    _wallManager = wallManager;
         currentPlayer = new TextGameObject("Fonts/Spritefont", 0, "turn");
         currentPlayer.Text = "PLAYER 1";
         currentPlayer.Position = new Vector2(1000, 50);
@@ -33,7 +37,7 @@ public class PlayerInterface : GameObjectList
 
         actionButton = new UIButton(new Vector2(1300, 200), 2f);
         actionButton.Text = "ACTION";
-        actionButton.Clicked += MainClick;
+        actionButton.Clicked += ActionClick;
         Add(actionButton);
 
         backButton = new UIButton(new Vector2(1000, 600), 2f);
@@ -81,6 +85,23 @@ public class PlayerInterface : GameObjectList
         downButton.Visible = true;
         leftButton.Visible = true;
         rightButton.Visible = true;
+    }
+
+    private void ActionClick(object sender, EventArgs e) //When one of the action buttons is clicked
+    {
+        UIButton clickedButton = sender as UIButton;
+        _wallManager.InitiateWallPlacing();
+
+        moveButton.Visible = false;
+        actionButton.Visible = false;
+
+        //backButton.Position = clickedButton.Position;
+        backButton.Visible = true;
+        /*upButton.Visible = true;
+        downButton.Visible = true;
+        leftButton.Visible = true;
+        rightButton.Visible = true;*/
+
     }
 
     private void BackClick(object sender, EventArgs e) //When you click back
