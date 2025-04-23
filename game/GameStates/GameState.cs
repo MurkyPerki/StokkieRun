@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Blok3Game.Engine.GameObjects;
 using Blok3Game.GameObjects;
+using Blok3Game.Engine.Helpers;
 
 namespace Blok3Game.GameStates
 {
@@ -15,8 +16,7 @@ namespace Blok3Game.GameStates
         private int pixelPerTile = 16;
 
     
-        private Player _player1;
-        private Player _player2;
+        private Player _player1, _player2;
         private bool _player1Turn = true;
         public GameState() : base()
         {
@@ -75,8 +75,36 @@ namespace Blok3Game.GameStates
                 layer: 1
             );
 
+            _player1.OnMoved += Player1Moved;
+            _player2.OnMoved += Player2Moved;
+
+            // add players to scene
             Add(_player1);
             Add(_player2);
+        }
+
+        private void Player1Moved(Player mover)
+        {
+            _player1Turn = false;
+        }
+
+        private void Player2Moved(Player mover)
+        {
+            _player1Turn = true;
+        }
+
+        public override void HandleInput(InputHelper inputHelper)
+        {
+            base.HandleInput(inputHelper);
+
+            if (_player1Turn)
+            {
+                _player1.HandleInput(inputHelper);
+            }
+            else
+            {
+                _player2.HandleInput(inputHelper);
+            }
         }
     }
 }

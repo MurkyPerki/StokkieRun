@@ -9,8 +9,9 @@ namespace Blok3Game.GameObjects
 
     public class Player : SpriteGameObject
     {
-        private Tilemap field;
         public event Action<Player> OnMoved;
+        private Tilemap field;
+        
 
         public Player(string assetName, Tilemap field, Point startCell, int layer = 1) : base(assetName, layer)
         {
