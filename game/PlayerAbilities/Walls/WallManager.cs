@@ -64,15 +64,24 @@ public class WallManager : GameObject
         _currentTexture = _horizontalTexture;
     }
 
+    public void InitiateWallPlacing()
+    {
+        _playerPlacingWall = true;
+    }
+
     public override void Update(GameTime gameTime)
     {
-        Vector2 holoWallPos = new ((float)Math.Floor(_mousePosition.X/_wallSpacing),(float)Math.Floor(_mousePosition.Y/_wallSpacing));
-        if (holoWallPos.X > _gridSize){holoWallPos.X = _gridSize;}
-        else if (holoWallPos.X < 1){holoWallPos.X = 1;}
-        if (holoWallPos.Y > _gridSize){holoWallPos.Y = _gridSize;}
-        else if (holoWallPos.Y < 1){holoWallPos.Y = 1;}
+        if(_playerPlacingWall)
+        {
+            Vector2 holoWallPos = new ((float)Math.Floor(_mousePosition.X/_wallSpacing),(float)Math.Floor(_mousePosition.Y/_wallSpacing));
+            if (holoWallPos.X > _gridSize){holoWallPos.X = _gridSize;}
+            else if (holoWallPos.X < 1){holoWallPos.X = 1;}
+            if (holoWallPos.Y > _gridSize){holoWallPos.Y = _gridSize;}
+            else if (holoWallPos.Y < 1){holoWallPos.Y = 1;}
         
-        _position = ((_wallSpacing * holoWallPos) + _gridOrigin);
+            _position = (_wallSpacing * holoWallPos) + _gridOrigin;
+        }
+        
     }
 
     // public DirectionIsFree Movementoptions(Vector2 playerPos)
@@ -81,22 +90,32 @@ public class WallManager : GameObject
         
     //     return (directionIsFree);
     // }
-
+    
     public override void HandleInput(InputHelper inputHelper)
     {
         _mousePosition = inputHelper.MousePosition + _mouseOffSet;
         _currentMouseState = inputHelper.CurrentMouseState;
         _previousMouseState = inputHelper.PreviousMouseState;
+        KeyboardState keyboardState = inputHelper.CurrentKeyboardState;
 
-        if (_currentMouseState.RightButton == ButtonState.Pressed && _previousMouseState.RightButton == ButtonState.Released)
+        if(keyboardState.IsKeyDown(Keys.R))
         {
+            _playerPlacingWall = true;
+        }
+
+        if(_playerPlacingWall)
+        {
+            if (_currentMouseState.RightButton == ButtonState.Pressed && _previousMouseState.RightButton == ButtonState.Released)
+            {
             ChangeWallRotation();
-        }
+            }
 
-        if (_currentMouseState.LeftButton == ButtonState.Pressed && _previousMouseState.LeftButton == ButtonState.Released)
-        {
-            PlaceWall();
+            if (_currentMouseState.LeftButton == ButtonState.Pressed && _previousMouseState.LeftButton == ButtonState.Released)
+            {
+                PlaceWall();
+            }
         }
+        
         
 
     }
@@ -111,11 +130,12 @@ public class WallManager : GameObject
                 _wallNodes.Add(_position, wallRotation.Horizontal);
             }
 
-        else if (_rotation == wallRotation.Vertical)
+            else if (_rotation == wallRotation.Vertical)
             {
                 _gameObjectList.Add(new VerticalWall(_position, 1, "VerticalWall"));
                 _wallNodes.Add(_position, wallRotation.Horizontal);
             }
+            _playerPlacingWall = false;
         }
     }
 
@@ -136,9 +156,12 @@ public class WallManager : GameObject
 
     public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
     {
-
-        Vector2 centerCorrection = new Vector2(_currentTexture.Width/2, _currentTexture.Height/2);
-        spriteBatch.Draw(_currentTexture, _position - centerCorrection, Color.White);
+        if(_playerPlacingWall)
+        {
+            Vector2 centerCorrection = new Vector2(_currentTexture.Width/2, _currentTexture.Height/2);
+            spriteBatch.Draw(_currentTexture, _position - centerCorrection, Color.White);
+        }
+        
     }
 }
 
