@@ -1,12 +1,7 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System.Collections.Generic;
-using System.IO;
 using Blok3Game.playerAbilities.Walls;
 using Blok3Game.Engine.GameObjects;
-using System.Data.Common;
 using System;
-using System.Security.Cryptography;
 
 namespace Blok3Game.Grid;
 public class GridManager : GameObject
@@ -23,7 +18,7 @@ public class GridManager : GameObject
         _coordinateOffSet = new (_gridSettings.TileSize/4 + _gridSettings.TileSpacing/4);
 
         //wallManager
-        gameObjectList.Add(new WallManager(this, gameObjectList));
+        gameObjectList.Add(new WallManager(this, gameObjectList, 2));
 
         //grid drawing
         TileMapConstructor.ConstructTileMap(gameObjectList, _gridSettings);
@@ -104,6 +99,25 @@ public class GridManager : GameObject
         {screenCoordinates.Y = _gridSettings.GridScreenSize;}
         else if(screenCoordinates.Y < _gridSettings.GridOrigin.Y)
         {screenCoordinates.Y = _gridSettings.TotalTileSize;}
+
+        return screenCoordinates;
+    }
+
+    public Vector2 ScreenCoordinateCorrection(Vector2 screenCoordinates, int borderSize)
+    {   
+        int availableGridMaxSize = _gridSettings.GridScreenSize - _gridSettings.TotalTileSize * borderSize;
+        int availableGridMinSize = _gridSettings.TotalTileSize * borderSize;
+        //X
+        if(screenCoordinates.X > availableGridMaxSize)
+        {screenCoordinates.X = availableGridMaxSize;}
+        else if(screenCoordinates.X < availableGridMinSize)
+        {screenCoordinates.X = availableGridMinSize;}
+
+        //Y
+        if(screenCoordinates.Y > availableGridMaxSize)
+        {screenCoordinates.Y = availableGridMaxSize;}
+        else if(screenCoordinates.Y < availableGridMinSize)
+        {screenCoordinates.Y = availableGridMinSize;}
 
         return screenCoordinates;
     }
