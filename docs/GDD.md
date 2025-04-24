@@ -2,7 +2,7 @@
 
 **Project**: Stokrun  
 **Team**: Team Stokkie  
-**Status**: WIP | **Versie**: 0.1 | **Laatste update**: 14/04/2025
+**Status**: WIP | **Versie**: 0.1 | **Laatste update**: 20/04/2025
 
 ---
 
