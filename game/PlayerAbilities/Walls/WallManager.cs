@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 using Blok3Game.Engine.GameObjects;
 using Blok3Game.Engine.Helpers;
 using Microsoft.Xna.Framework;
@@ -50,6 +51,8 @@ public class WallManager : GameObject
     
     private bool _playerPlacingWall = false;
 
+    public event Action OnWallPlaced;
+
 
     public WallManager(Vector2 gridOrigin, int spacing, int tileSize, int gridSize, GameObjectList gameObjectList, int layer, string id) : base(layer, id)
     {
@@ -62,6 +65,8 @@ public class WallManager : GameObject
 
         //textures
         _currentTexture = _horizontalTexture;
+
+       
     }
 
     public void InitiateWallPlacing()
@@ -137,6 +142,8 @@ public class WallManager : GameObject
             }
             _playerPlacingWall = false;
         }
+
+        OnWallPlaced?.Invoke();
     }
 
     private void ChangeWallRotation()

@@ -10,11 +10,9 @@ using Blok3Game.playerAbilities.Walls;
 namespace Blok3Game.GameStates
 {
     public class GameState : GameObjectList
+
     {
-        private Tilemap borders;
-        private Tilemap borders2;
-        private Tilemap decor;
-        private Tilemap playingField;
+        private Tilemap borders, borders2, decor, playingField;
 
         private int tileSpacing = 2;
         private int tileSize = 72;
@@ -72,14 +70,13 @@ namespace Blok3Game.GameStates
             Add(playingField);  
             Add(borders2);        
             Add(borders);         
-
             Add(decor);    
 
 
             _player1 = new Player
             (
                 assetName: "Images/Sprites/TestSpeler",
-                field: playingField,
+                _field: playingField,
                 startCell: new Point(5, 5),
                 layer: 1
             );
@@ -87,31 +84,29 @@ namespace Blok3Game.GameStates
               _player2 = new Player
             (
                 assetName: "Images/Sprites/TestSpeler",
-                field: playingField,
+                _field: playingField,
                 startCell: new Point(8, 5),
                 layer: 1
             );
 
-       
+
+            // seperated the wall manager instant and adding to scene
+            playerInterface = new PlayerInterface();  
+            _wallManager = new WallManager (new Vector2(0,0), tileSpacing, tileSize, numTilesPerRow, this, 2, "wallManager");
 
             // add players to scene
             Add(_player1);
             Add(_player2);
+            Add(_wallManager);
+            Add(playerInterface);
 
-            // seperated the wall manager instant and adding to scene
-              _wallManager = new WallManager (new Vector2(0,0), tileSpacing, tileSize, numTilesPerRow, this, 2, "wallManager");
-              Add(_wallManager);
-
-              playerInterface = new PlayerInterface();    
-              Add(playerInterface);
-
-
+            // adding all the turn ending events to the handler
             _player1.OnMoved             += OnAnyPlayerMoved;      
             _player2.OnMoved             += OnAnyPlayerMoved;      
             _wallManager.OnWallPlaced    += OnWallPlacedHandler;   
         }
 
-
+        
 
         private void OnAnyPlayerMoved(Player mover)
         {
@@ -123,7 +118,11 @@ namespace Blok3Game.GameStates
             EndTurn();
         }
 
-        private void EndTurn()
+        /* 
+        Public end turn method, now you can wire this up to any fucntion for example buttons maybe
+        target class needs refrence to Gamestate and you can call gameState.EndTurn();      
+        */  
+        public void EndTurn()
         {
             _player1Turn = !_player1Turn;
         }
