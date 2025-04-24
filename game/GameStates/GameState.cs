@@ -1,4 +1,4 @@
-
+﻿
 ﻿using Microsoft.Xna.Framework;
 using Blok3Game.Engine.GameObjects;
 using Microsoft.Xna.Framework.Graphics;
@@ -24,6 +24,8 @@ namespace Blok3Game.GameStates
     
         private Player _player1, _player2;
         private bool _player1Turn = true;
+
+        //refrence to wallmanager so we can bind events to it.
          private WallManager _wallManager;
          private PlayerInterface playerInterface;
 
@@ -90,8 +92,7 @@ namespace Blok3Game.GameStates
                 layer: 1
             );
 
-            _player1.OnMoved += Player1Moved;
-            _player2.OnMoved += Player2Moved;
+       
 
             // add players to scene
             Add(_player1);
@@ -100,20 +101,33 @@ namespace Blok3Game.GameStates
             // seperated the wall manager instant and adding to scene
               _wallManager = new WallManager (new Vector2(0,0), tileSpacing, tileSize, numTilesPerRow, this, 2, "wallManager");
               Add(_wallManager);
+
               playerInterface = new PlayerInterface();    
               Add(playerInterface);
+
+
+            _player1.OnMoved             += OnAnyPlayerMoved;      
+            _player2.OnMoved             += OnAnyPlayerMoved;      
+            _wallManager.OnWallPlaced    += OnWallPlacedHandler;   
         }
 
 
-        private void Player1Moved(Player mover)
+
+        private void OnAnyPlayerMoved(Player mover)
         {
-            _player1Turn = false;
+            EndTurn();
         }
 
-        private void Player2Moved(Player mover)
+        private void OnWallPlacedHandler()
         {
-            _player1Turn = true;
+            EndTurn();
         }
+
+        private void EndTurn()
+        {
+            _player1Turn = !_player1Turn;
+        }
+
 
         public override void HandleInput(InputHelper inputHelper)
         {
