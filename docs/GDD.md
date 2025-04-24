@@ -1,6 +1,6 @@
 # Game Design Document – Stokrun
 
-**Project**: Stokrun  
+**Project**: Getblocked  
 **Team**: Team Stokkie  
 **Status**: WIP | **Versie**: 0.1 | **Laatste update**: 20/04/2025
 
@@ -19,7 +19,7 @@ De game introduceert karakters met speciale vaardigheden, meerdere speelborden m
 ## **Key Features**
 
 - **PVP strategy**  
-  Ihet is een echte 1v1 strategy game waar iedere zet er toe doet, denk na over je volgende zet
+  het is een echte 1v1 strategy game waar iedere zet er toe doet, denk na over je volgende zet
   en uit manoeuvreer je tegenstander.
 
 - **Interactive boards**  
