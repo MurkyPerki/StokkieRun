@@ -5,10 +5,10 @@ public class GridSettings
 {
     //paths
     public readonly string TilesetPath = "Images/Tilesets/free_pixel_16_woods";
-    public readonly string CSVPathPlayingField = "../../../Maps/TestMap/Speelbord_playing_field.csv";
-    public readonly string CSVPathBorders = "../../../Maps/TestMap/Speelbord_borders.csv";
-    public readonly string CSVPathBorders2 = "../../../Maps/TestMap/Speelbord_borders2.csv";
-    public readonly string CSVPathDecor = "../../../Maps/TestMap/Speelbord_decor.csv";
+    public readonly string CSVPathPlayingField = "../../../Grid/TileMaps/Maps/TestMap/Speelbord_playing_field.csv";
+    public readonly string CSVPathBorders = "../../../Grid/TileMaps/Maps/TestMap/Speelbord_borders.csv";
+    public readonly string CSVPathBorders2 = "../../../Grid/TileMaps/Maps/TestMap/Speelbord_borders2.csv";
+    public readonly string CSVPathDecor = "../../../Grid/TileMaps/Maps/TestMap/Speelbord_decor.csv";
 
     //Grid settings
     public readonly int NumTilesPerRow = 12;

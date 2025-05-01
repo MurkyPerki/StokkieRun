@@ -10,25 +10,18 @@ public class Tilemap : SpriteGameObject
 {
     private Dictionary<Vector2, int> tiles;
 
-    private int tilesize;
-    private int numTilesPerRow;
-    private int pixelPerTile;
-    private int spacing; 
+    private int _tileSize;
+    private int _numTilesPerRow;
+    private int _pixelPerTile;
+    private int _spacing; 
     
-    public Tilemap(string assetName, string mapFilePath, int tilesize, int tileSpacing, int numTilesPerRow, int pixelPerTile) : base(assetName)
+    public Tilemap(string assetName, string mapFilePath, int tileSize, int tileSpacing, int numTilesPerRow, int pixelPerTile) : base(assetName)
     {
-        this.tilesize = tilesize;
-        this.numTilesPerRow = numTilesPerRow;
-        this.pixelPerTile = pixelPerTile;
-        spacing = tileSpacing;
+        _tileSize = tileSize;
+        _numTilesPerRow = numTilesPerRow;
+        _pixelPerTile = pixelPerTile;
+        _spacing = tileSpacing;
         tiles = LoadMap(mapFilePath);
-    }
-
-    public Vector2 GetScreenCoords(Vector2 gridCoords)
-    {
-        Vector2 screenCoords = new ();
-        
-        return screenCoords;
     }
     
     public Dictionary<Vector2, int> Tiles
@@ -61,13 +54,13 @@ public class Tilemap : SpriteGameObject
     
     public int TileSize
     {
-        get { return tilesize; }
+        get { return _tileSize; }
     }
     
     public int Spacing
     {
-        get { return spacing; }
-        set { spacing = value; }
+        get { return _spacing; }
+        set { _spacing = value; }
     }
     
     public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
@@ -75,18 +68,18 @@ public class Tilemap : SpriteGameObject
         foreach (var item in tiles)
         {
             Rectangle drect = new(
-                (int)item.Key.X * (tilesize + spacing),
-                (int)item.Key.Y * (tilesize + spacing),
-                tilesize,
-                tilesize
+                (int)item.Key.X * (_tileSize + _spacing),
+                (int)item.Key.Y * (_tileSize + _spacing),
+                _tileSize,
+                _tileSize
             );
-            int x = item.Value % numTilesPerRow;
-            int y = item.Value / numTilesPerRow;
+            int x = item.Value % _numTilesPerRow;
+            int y = item.Value / _numTilesPerRow;
             Rectangle src = new(
-                x * pixelPerTile,
-                y * pixelPerTile,
-                pixelPerTile,
-                pixelPerTile
+                x * _pixelPerTile,
+                y * _pixelPerTile,
+                _pixelPerTile,
+                _pixelPerTile
             );
             spriteBatch.Draw(sprite.Sprite, drect, src, Color.White);
         }

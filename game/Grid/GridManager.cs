@@ -6,12 +6,13 @@ using System;
 namespace Blok3Game.Grid;
 public class GridManager : GameObject
 {
+    //gridMap
     private GridObject[,] _gridMap;
-
     public GridObject[,] GridMap => _gridMap;
     private GridSettings _gridSettings = new();
 
     private Vector2 _coordinateOffSet;
+
     public GridManager(GameObjectList gameObjectList)
     {
         //Variables
