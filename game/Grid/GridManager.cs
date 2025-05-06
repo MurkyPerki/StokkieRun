@@ -25,9 +25,9 @@ public class GridManager : GameObject
         TileMapConstructor.ConstructTileMap(gameObjectList, _gridSettings);
 
         //initializing grid map
-        _gridMap = new GridObject[(_gridSettings.NumTilesPerRow - 1) * 2 + 1 ,(_gridSettings.NumTilesPerRow - 1) * 2 + 1];
+        _gridMap = new GridObject[_gridSettings.GridSize * 2 + 1 ,_gridSettings.GridSize * 2 + 1];
 
-        //TESTCUBE
+        // // TESTCUBE
         // gameObjectList.Add(new TestCube(
         //       GridToScreenCoordinates(new Vector2(0,0)),
         //       this
@@ -47,7 +47,7 @@ public class GridManager : GameObject
 
     public Vector2 ScreenToGridCoordinates(Vector2 screenCoords)
     {
-        screenCoords += _coordinateOffSet;
+        screenCoords = ScreenCoordinateCorrection(screenCoords + _coordinateOffSet);
 
         Vector2 gridCoords = new()
         {
@@ -93,32 +93,28 @@ public class GridManager : GameObject
         if(screenCoordinates.X > _gridSettings.GridScreenSize)
         {screenCoordinates.X = _gridSettings.GridScreenSize;}
         else if(screenCoordinates.X < _gridSettings.GridOrigin.X)
-        {screenCoordinates.X = _gridSettings.TotalTileSize;}
+        {screenCoordinates.X = _gridSettings.GridOrigin.X;}
 
         //Y
         if(screenCoordinates.Y > _gridSettings.GridScreenSize)
         {screenCoordinates.Y = _gridSettings.GridScreenSize;}
         else if(screenCoordinates.Y < _gridSettings.GridOrigin.Y)
-        {screenCoordinates.Y = _gridSettings.TotalTileSize;}
+        {screenCoordinates.Y = _gridSettings.GridOrigin.Y;}
 
         return screenCoordinates;
     }
 
-    public Vector2 ScreenCoordinateCorrection(Vector2 screenCoordinates, int borderSize)
+    public Vector2 ScreenCoordinateCorrection(Vector2 screenCoordinates, Vector2 borderSize)
     {   
-        int availableGridMaxSize = _gridSettings.GridScreenSize - _gridSettings.TotalTileSize * borderSize;
-        int availableGridMinSize = _gridSettings.TotalTileSize * borderSize;
+        Vector2 availableGridMaxSize = new (_gridSettings.GridScreenSize - _gridSettings.TotalTileSize * borderSize.X, _gridSettings.GridScreenSize - _gridSettings.TotalTileSize * borderSize.Y);
+        Vector2 availableGridMinSize = new (_gridSettings.TotalTileSize * borderSize.X, _gridSettings.TotalTileSize * borderSize.Y);
         //X
-        if(screenCoordinates.X > availableGridMaxSize)
-        {screenCoordinates.X = availableGridMaxSize;}
-        else if(screenCoordinates.X < availableGridMinSize)
-        {screenCoordinates.X = availableGridMinSize;}
+        if(screenCoordinates.X > availableGridMaxSize.X) {screenCoordinates.X = availableGridMaxSize.X;}
+        else if(screenCoordinates.X < availableGridMinSize.X) {screenCoordinates.X = availableGridMinSize.X;}
 
         //Y
-        if(screenCoordinates.Y > availableGridMaxSize)
-        {screenCoordinates.Y = availableGridMaxSize;}
-        else if(screenCoordinates.Y < availableGridMinSize)
-        {screenCoordinates.Y = availableGridMinSize;}
+        if(screenCoordinates.Y > availableGridMaxSize.Y) {screenCoordinates.Y = availableGridMaxSize.Y;}
+        else if(screenCoordinates.Y < availableGridMinSize.Y) {screenCoordinates.Y = availableGridMinSize.Y;}
 
         return screenCoordinates;
     }

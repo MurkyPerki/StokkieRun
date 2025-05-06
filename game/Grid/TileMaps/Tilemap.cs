@@ -12,14 +12,14 @@ public class Tilemap : SpriteGameObject
 
     private int _tileSize;
     private int _numTilesPerRow;
-    private int _pixelPerTile;
+    private int _pixelsPerTile;
     private int _spacing; 
     
-    public Tilemap(string assetName, string mapFilePath, int tileSize, int tileSpacing, int numTilesPerRow, int pixelPerTile) : base(assetName)
+    public Tilemap(string assetName, string mapFilePath, int tileSize, int tileSpacing, int numTilesPerRow, int pixelsPerTile) : base(assetName)
     {
         _tileSize = tileSize;
         _numTilesPerRow = numTilesPerRow;
-        _pixelPerTile = pixelPerTile;
+        _pixelsPerTile = pixelsPerTile;
         _spacing = tileSpacing;
         tiles = LoadMap(mapFilePath);
     }
@@ -52,17 +52,6 @@ public class Tilemap : SpriteGameObject
         return result;
     }
     
-    public int TileSize
-    {
-        get { return _tileSize; }
-    }
-    
-    public int Spacing
-    {
-        get { return _spacing; }
-        set { _spacing = value; }
-    }
-    
     public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
     {
         foreach (var item in tiles)
@@ -76,10 +65,10 @@ public class Tilemap : SpriteGameObject
             int x = item.Value % _numTilesPerRow;
             int y = item.Value / _numTilesPerRow;
             Rectangle src = new(
-                x * _pixelPerTile,
-                y * _pixelPerTile,
-                _pixelPerTile,
-                _pixelPerTile
+                x * _pixelsPerTile,
+                y * _pixelsPerTile,
+                _pixelsPerTile,
+                _pixelsPerTile
             );
             spriteBatch.Draw(sprite.Sprite, drect, src, Color.White);
         }

@@ -32,6 +32,10 @@ public class WallManager : GameObject
     private int _wallCanPlaceAmount;
     private bool _validWallLocation = false;
 
+    private Vector2 _borderParameters;
+    private Vector2 _horizontalWallBorder = new (2,2);
+    private Vector2 _verticalWallBorder = new (2,3);
+
     //input
     private MouseState _currentMouseState;
     private MouseState _previousMouseState;
@@ -53,7 +57,8 @@ public class WallManager : GameObject
 
     public override void Update(GameTime gameTime)
     {
-        _mousePosition = _gridManager.ScreenCoordinateCorrection(_mousePosition, 1);
+        _borderParameters = _rotation == WallRotation.Horizontal ? _horizontalWallBorder : _verticalWallBorder;
+        _mousePosition = _gridManager.ScreenCoordinateCorrection(_mousePosition, _borderParameters);
         _position = _gridManager.ClosestIntersection(_mousePosition);
         _gridPosition = _gridManager.ScreenToGridCoordinates(_position);
 
@@ -127,10 +132,10 @@ public class WallManager : GameObject
             _gridManager.AddToGrid(_gridPosition + new Vector2(0, 1), GridObject.Wall);
         }
 
-        wallManagerManagerLol();
+        WallManagerManagerLol();
     }
 
-    private void wallManagerManagerLol()
+    private void WallManagerManagerLol()
     {
         _wallCanPlaceAmount -= 1;
         if(_wallCanPlaceAmount <= 0)
