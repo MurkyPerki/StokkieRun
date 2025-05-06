@@ -1,5 +1,8 @@
 ﻿using System;
+using System.ComponentModel;
+using System.Runtime.Versioning;
 using Blok3Game.Engine.AssetHandler;
+using Blok3Game.Engine.GameObjects;
 using Blok3Game.Engine.JSON;
 using Blok3Game.Engine.SocketIOClient;
 using Blok3Game.GameStates;
@@ -9,11 +12,9 @@ using Microsoft.Xna.Framework.Graphics;
 namespace BaseProject
 {
     public class Game : GameEnvironment
-    {      
-        private StartScreen startScreen;
-        private bool startScreenActive = true;
+    {   
         private Texture2D texture;
-        private SpriteFont font;
+        private SpriteFont titleFont;
 
         protected override void LoadContent()
         {
@@ -22,51 +23,28 @@ namespace BaseProject
             screen = new Point(1200, 1200);
             ApplyResolutionSettings();
 
-            texture = Content.Load<Texture2D>("Images/StartScreen/StartScreenBG");
-            font = Content.Load<SpriteFont>("Fonts/SpriteFont");
+            texture = Content.Load<Texture2D>("Images/StartScreen/BackgroundImage");
+            titleFont = Content.Load<SpriteFont>("Fonts/TitleFont");
+ 
 
-            startScreen = new StartScreen(texture, font);
+
 		
 			AssetManager.AudioManager.PlaySong("main_menu", true);
 
+            GameStateManager.AddGameState(GameStateManager.START_SCREEN, new StartScreen(texture, titleFont, GraphicsDevice));
+            GameStateManager.AddGameState(GameStateManager.GAME_STATE, new GameState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_JOIN_OR_CREATE_STATE, new LobbyJoinOrCreateState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_CREATE_GAME_STATE, new LobbyCreateGameState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_JOIN_GAME_STATE, new LobbyJoinGameState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_WAIT_FOR_PLAYERS_STATE, new LobbyWaitForPlayersState());
-            GameStateManager.AddGameState(GameStateManager.GAME_STATE, new GameState());
-            GameStateManager.SwitchTo(GameStateManager.GAME_STATE);
-        }
+            GameStateManager.SwitchTo(GameStateManager.START_SCREEN);
+            
 
-        protected override void Update(GameTime gameTime)
-    {
-        if (startScreenActive)
-        {
-            startScreen.Update(gameTime);
-
-            if (startScreen.ShouldStart)
-            {
-                startScreenActive = false;
-                GameStateManager.SwitchTo(GameStateManager.GAME_STATE); // Of GAME_STATE
-            }
         }
-        else
-        {
-            base.Update(gameTime); // Alleen spelupdate uitvoeren als start voorbij is
-        }
-    }
 
     protected override void Draw(GameTime gameTime)
     {
-        GraphicsDevice.Clear(Color.Black);
-
-        if (startScreenActive)
-        {
-            startScreen.Draw(spriteBatch);
-        }
-        else
-        {
-            base.Draw(gameTime); // Teken game state schermen
-        }
+        base.Draw(gameTime); 
     }
 
 		protected override void OnExiting(object sender, EventArgs args)

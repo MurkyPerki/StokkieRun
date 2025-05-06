@@ -1,51 +1,60 @@
-
 using System;
+using System.ComponentModel;
 using System.Net.Mime;
+using Blok3Game.Engine.GameObjects;
+using Blok3Game.Engine.UI;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
-public class StartScreen
+public class StartScreen : GameObjectList
 {
 
     private Texture2D BGtexture;
-    private SpriteFont font;
-    private SpriteFont title;
+    private SpriteFont titleFont;
     private bool buttonPressed;
     private bool toLobby;
     private bool isStarting;
-    public bool ShouldStart => isStarting;
+    private GraphicsDevice graphicsDevice;
+    private SpriteFont inputFont;
 
-
-
-    public StartScreen(Texture2D texture, SpriteFont font)
+    public StartScreen(Texture2D texture, SpriteFont font, GraphicsDevice graphicsDevice) : base()
     {
 
-        this.BGtexture = texture;
-        this.font = font;
-        isStarting = false;
+        BGtexture = texture;
+        this.titleFont = font;
+        this.graphicsDevice = graphicsDevice;
+        Button button = new Button(new Vector2(1175 / 2, 950 / 2), 3f, "Button@1x2");
+        button.Text = "";
+
+
+        button.Clicked += OnButtonClicked;
+        
+        Add(button);
 
 
     }
-
-    public void Update(GameTime gameTime)
+    
+    public void OnButtonClicked(UIElement element)
     {
-        MouseState mouseState = Mouse.GetState();
-       
-        if (mouseState.LeftButton == ButtonState.Pressed)
-        {
-            isStarting = true;
-        }
+      // GameEnvironment.GameStateManager.SwitchToState(GameStateManager.GAME_STATE);
+      toLobby = true;
 
     }
 
-    public void Draw(SpriteBatch spriteBatch)
-    {
-        spriteBatch.Begin();
-        spriteBatch.Draw(BGtexture, new Vector2(0, 100), Color.White);
-        spriteBatch.DrawString(font, "Stokkie Run", new Vector2(540, 400), Color.Black, 0f, Vector2.Zero, 3f, SpriteEffects.None, 0f);
-        spriteBatch.DrawString(font, "Click the screen to begin!", new Vector2(500, 500), Color.Black, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
-        spriteBatch.End();
+    public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
+    {   
+        int windowWidth = graphicsDevice.Viewport.Width;
+        int windowHeight = graphicsDevice.Viewport.Height;
+
+
+        spriteBatch.Draw(BGtexture, new Rectangle(0, 0, windowWidth, windowHeight), Color.White);
+        spriteBatch.DrawString(titleFont, "STOKKIE RUN", new Vector2(425, 205), Color.Black, 0f, Vector2.Zero, 1.25f, SpriteEffects.None, 0f);
+        spriteBatch.DrawString(titleFont, "STOKKIE RUN", new Vector2(420, 200), Color.LightGoldenrodYellow, 0f, Vector2.Zero, 1.25f, SpriteEffects.None, 0f);
+        
+        base.Draw(gameTime, spriteBatch);
+
+        
     }
 
 }
