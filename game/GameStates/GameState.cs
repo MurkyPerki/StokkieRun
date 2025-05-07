@@ -80,8 +80,9 @@ public class GameState : GameObjectList
 
         // not calling base here because otherwise it makes both players move 
         // at the same time. so input needs to be put in here per class
-
+     
         _playerInterface.HandleInput(inputHelper);
+        _wallManager.HandleInput(inputHelper);
 
         // current player input
         if (_player1Turn)

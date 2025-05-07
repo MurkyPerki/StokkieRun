@@ -14,7 +14,7 @@ public enum TurnUser
     // add more when we think of more.
 }
 
-public enum ActionUser
+public enum ActionType
 {
     Move,
     PlaceWall
@@ -23,43 +23,76 @@ public enum ActionUser
 public class TurnManager
 {
 
-    private TurnUser _current;
+    private TurnUser _currentUser;
     private readonly Dictionary<TurnUser,int> _maxAp;
-    private readonly Dictionary<ActionUser,int> _costs;
+    private readonly Dictionary<ActionType,int> _actionCosts;
     private int _currentAp;
-  
 
-    public TurnManager(int p1MaxAp, int p2MaxAp)
-    {
-           _maxAp = new Dictionary<TurnUser, int> 
-        {
-            {TurnUser.Player1, p1MaxAp},
-            {TurnUser.Player2, p2MaxAp }
-        };
-        _costs = new Dictionary<ActionUser, int>();
-
-    }
-
+    // player whos turn it is atm and how much AP the player has left
     public TurnUser CurrentUser
     {
         get
         {
-            return _current;
+            return _currentUser;
         }
     }
-    
-    public void HandleInput(InputHelper input)
+    public int CurrentAp
     {
-     
+        get
+        {
+            return _currentAp;
+        }
+    }
+  
+    //* Constructor Starts here
+    public TurnManager(int p1MaxAp, int p2MaxAp)
+    {
+
+        // cost and How many ap points
+           _maxAp = new Dictionary<TurnUser, int> 
+        {
+            {TurnUser.Player1, p1MaxAp},
+            {TurnUser.Player2, p2MaxAp}
+        };
+
+        _actionCosts = new Dictionary<ActionType, int>()
+
+        {
+            {ActionType.Move, 1},
+            {ActionType.PlaceWall, 1}
+        };
+
+        Start();
 
     }
 
+    public void Start()
+    {
+        _currentUser = TurnUser.Player1;
+        BeginTurn();
+    }
 
+
+    private void BeginTurn()
+    {
+        _currentAp = _maxAp[_currentUser];
+        // TODO maybe an event for ui etc
+    }
 
     public void EndTurn()
     {
-
+        if (CurrentUser == TurnUser.Player1)
+        {
+            _currentUser = TurnUser.Player2;
+        } 
+        else
+        {
+            _currentUser = TurnUser.Player1;
+        }
+    
+        BeginTurn();
     }
 
+    
 
 }
