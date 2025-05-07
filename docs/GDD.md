@@ -76,8 +76,14 @@ De visuele stijl en sfeer van Stokrun staat nog niet vast, en Momenteel wordt no
 - **Spy vs Spy** – Een moderne spionagewereld waarin spelers gebruikmaken van gadgets, rookgordijnen, en cloaking abilities.
 - **King vs King** - een  middeleeuwse wereld waar je allebei speelt als een koning met een kroon
 stenen muren en kasteel torens, je hebt allebei een kroon die afgepakt kan worden.
+- **Sprookjes, Wolf en Biggetjes** - Een schattige wereld waar gevaar op de loer ligt. De biggen of schaapjes moeten zich beschermen tegen de wolf door middel van het bouwen van muren. De niet alle muren zijn even sterk, sommige zijn gebouwd van hooi en de andere van boomstammen.
 
 Het thema zal invloed hebben op de visuele assets, animaties, geluidseffecten en mogelijk zelfs op gameplaymechanieken zoals abilities of tile types. 
+
+- Zie hieronder het moodboard voor het wizard thema en voor het sprookjes thema:
+![Main Thema](moodboard.png)
+
+![SprookjesThema](altmoodboard.png)
 
 ---
 
