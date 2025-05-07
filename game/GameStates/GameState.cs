@@ -5,136 +5,82 @@ using Microsoft.Xna.Framework.Graphics;
 using Blok3Game.GameObjects;
 using Blok3Game.Engine.Helpers;
 using Blok3Game.playerAbilities.Walls;
+using Blok3Game.Grid;
 
 
-namespace Blok3Game.GameStates
+namespace Blok3Game.GameStates;
+
+public class GameState : GameObjectList
 {
-    public class GameState : GameObjectList
+    private Player _player1, _player2;
+    private bool _player1Turn = true;
+    private PlayerInterface playerInterface;
+
+    public GameState() : base()
     {
-        private Tilemap borders;
-        private Tilemap borders2;
-        private Tilemap decor;
-        private Tilemap playingField;
+        //TODO: Start with your game here.
+        Add(new GridManager(this));
 
-        private int tileSpacing = 2;
-        private int tileSize = 72;
-        private int numTilesPerRow = 12;
-        private int pixelPerTile = 16;
+        _player1 = new Player
+        (
+            assetName: "Images/Sprites/TestSpeler",
+            field: new GridSettings(),
+            startCell: new Point(5, 5),
+            layer: 1
+        );
 
-    
-        private Player _player1, _player2;
-        private bool _player1Turn = true;
-         private WallManager _wallManager;
-         private PlayerInterface playerInterface;
+          _player2 = new Player
+        (
+            assetName: "Images/Sprites/TestSpeler",
+            field: new GridSettings(),
+            startCell: new Point(8, 5),
+            layer: 1
+        );
 
-        public GameState() : base()
-        {
-            //TODO: Start with your game here.
+        _player1.OnMoved += Player1Moved;
+        _player2.OnMoved += Player2Moved;
 
-            playingField = new Tilemap(
-                "Images/Tilesets/free_pixel_16_woods",
-                "../../../Maps/TestMap/Speelbord_playing_field.csv",
-                tileSize,
-                tileSpacing,
-                numTilesPerRow,
-                pixelPerTile
-            );
+        // add players to scene
+        Add(_player1);
+        Add(_player2);
 
-            borders = new Tilemap(
-                "Images/Tilesets/free_pixel_16_woods", 
-                "../../../Maps/TestMap/Speelbord_borders.csv", 
-                tileSize,
-                tileSpacing,
-                numTilesPerRow,
-                pixelPerTile
-            );
-
-            borders2 = new Tilemap(
-                "Images/Tilesets/free_pixel_16_woods", 
-                "../../../Maps/TestMap/Speelbord_borders2.csv", 
-                tileSize,
-                tileSpacing,
-                numTilesPerRow,
-                pixelPerTile
-            );
-
-            decor = new Tilemap(
-                "Images/Tilesets/free_pixel_16_woods", 
-                "../../../Maps/TestMap/Speelbord_decor.csv", 
-                tileSize,
-                tileSpacing,
-                numTilesPerRow,
-                pixelPerTile
-            );
-
-            Add(playingField);  
-            Add(borders2);        
-            Add(borders);         
-
-            Add(decor);    
-
-
-            _player1 = new Player
-            (
-                assetName: "Images/Sprites/TestSpeler",
-                field: playingField,
-                startCell: new Point(5, 5),
-                layer: 1
-            );
-
-              _player2 = new Player
-            (
-                assetName: "Images/Sprites/TestSpeler",
-                field: playingField,
-                startCell: new Point(8, 5),
-                layer: 1
-            );
-
-            _player1.OnMoved += Player1Moved;
-            _player2.OnMoved += Player2Moved;
-
-            // add players to scene
-            Add(_player1);
-            Add(_player2);
-
-            // seperated the wall manager instant and adding to scene
-              _wallManager = new WallManager (new Vector2(0,0), tileSpacing, tileSize, numTilesPerRow, this, 2, "wallManager");
-              Add(_wallManager);
-              playerInterface = new PlayerInterface();    
-              Add(playerInterface);
-        }
-
-
-        private void Player1Moved(Player mover)
-        {
-            _player1Turn = false;
-        }
-
-        private void Player2Moved(Player mover)
-        {
-            _player1Turn = true;
-        }
-
-        public override void HandleInput(InputHelper inputHelper)
-        {
-
-            // not calling base here because otherwise it makes both players move 
-            // at the same time. so input needs to be put in here per class
-    
-            _wallManager.HandleInput(inputHelper);
-            playerInterface.HandleInput(inputHelper);
-
-
-            // current player input
-            if (_player1Turn)
-            {
-                _player1.HandleInput(inputHelper);
-            }
-            else
-            {
-                _player2.HandleInput(inputHelper);
-            }
-        }     
         
+        playerInterface = new PlayerInterface();    
+        Add(playerInterface);
     }
+
+
+    private void Player1Moved(Player mover)
+    {
+        _player1Turn = false;
+    }
+
+    private void Player2Moved(Player mover)
+    {
+        _player1Turn = true;
+    }
+
+
+    // if you want walls to work comment this block
+    public override void HandleInput(InputHelper inputHelper)
+    {
+        //base.HandleInput(inputHelper);
+
+        // not calling base here because otherwise it makes both players move 
+        // at the same time. so input needs to be put in here per class
+
+        playerInterface.HandleInput(inputHelper);
+
+        // current player input
+        if (_player1Turn)
+        {
+            _player1.HandleInput(inputHelper);
+        }
+        else
+        {
+            _player2.HandleInput(inputHelper);
+        }
+    }   
+    
 }
+

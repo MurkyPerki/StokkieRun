@@ -11,6 +11,7 @@ public class HorizontalWall : GameObject
 {
     private Vector2 _position;
     private Texture2D _texture = GameEnvironment.AssetManager.GetSprite("Images/PlayerAbilities/Walls/HorizontalWall");
+    
     public HorizontalWall(Vector2 position, int layer, string id) : base(layer, id)
     {
         _position = position;
