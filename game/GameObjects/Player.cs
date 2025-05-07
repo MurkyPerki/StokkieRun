@@ -38,6 +38,16 @@ namespace Blok3Game.GameObjects
             int x = (int)(Mouse.X / cellWidth);
             int y = (int)(Mouse.Y / cellWidth);
 
+            //speler kan max 1 tile ver bewegen en alleen orthogonaal
+            int currentX = (int)(Position.X / cellWidth);
+            int currentY = (int)(Position.Y / cellWidth);
+
+            int deltaX = Math.Abs(x - currentX);
+            int deltaY = Math.Abs(y - currentY);
+
+            bool isOneStep = (deltaX == 1 && deltaY == 0) || (deltaX == 0 && deltaY == 1);
+            if (!isOneStep) return;
+
             // makes sure mouse input outside the play area doesnt work
             //if (!field.Tiles.ContainsKey(new Vector2(x, y))) return;
 
