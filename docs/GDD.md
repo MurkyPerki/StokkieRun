@@ -97,8 +97,10 @@ Het thema zal invloed hebben op de visuele assets, animaties, geluidseffecten en
 
 ## 7. Rules
 
+- Je hebt gewonnen wanneer je eerste als aan de andere kant van het het speelveld bent gekomen.
+- Je kunt niet diagonaal bewegen, dus alleen naar voor, achter, links of rechts. Ook verplaatst je maar 1 stap op de grid.
 - Spelers mogen het pad naar de overzijde niet volledig blokkeren, een doorgang moet altijd mogelijk blijven.
-- Obstakels zijn standaard niet tee slopen of omzeilen, tenzij een vaardigheid dit tijdelijk opheft.
+- Obstakels zijn standaard niet te slopen of omzeilen, tenzij een vaardigheid dit tijdelijk opheft.
 - Spelers mogen over hun tegenstander heen springen als ze naast elkaar staan.
 - Speciale tegels kunnen de beweging beinvloeden door hogere AP kosten of extra effecten.
 
@@ -134,9 +136,9 @@ Het thema zal invloed hebben op de visuele assets, animaties, geluidseffecten en
 | Naam     | Verantwoordelijkheid         |
 |----------|------------------------------|
 | Jacob    |       |
-| Asia     |      |
-| Jelle    |     |
-| Tristan  |  |
+| Asia     | Start en Eindscherm
+| Jelle    | UI, Scrum Master
+| Tristan  | Grid
 | Max      | Concept art, visuele stijl   |
 
 ---
