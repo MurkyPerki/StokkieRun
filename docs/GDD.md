@@ -141,6 +141,7 @@ Het thema zal invloed hebben op de visuele assets, animaties, geluidseffecten en
 ![Paper Prototype](paper prototype b4.jpeg)
 
 - Concept Art: Dit is een impressie van de sfeer van de game. Het thema is duidelijk vormgegeven en verschillende ideeën komen terug in de concept art, zoals het plaatsen van de muren en de verschillende natuurlijke obstakels.
+![wizardgame.png](wizardgame.png)
 
 
 
