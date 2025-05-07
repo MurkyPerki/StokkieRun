@@ -5,121 +5,127 @@ using System.Collections.Generic;
 using Blok3Game.Engine.Helpers;
 
 
+namespace Stokkies.TurnSystem
+{
 // this class will only manage who's turn it is and how many ap points are left in that turn.
 // separate two enums to prevent mistakes. actions and whos turn it is.
-public enum TurnUser
-{
-    Player1,
-    Player2
-    // add more when we think of more.
-}
-
-public enum ActionType
-{
-    Move,
-    PlaceWall
-}
-
-public class TurnManager
-{
-
-    private TurnUser _currentUser;
-    private readonly Dictionary<TurnUser,int> _maxAp;
-    private readonly Dictionary<ActionType,int> _actionCosts;
-    private int _currentAp;
-
-    // player whos turn it is atm and how much AP the player has left
-    public TurnUser CurrentUser
+    public enum TurnUser
     {
-        get
+        Player1,
+        Player2
+        // add more when we think of more.
+    }
+
+    public enum ActionType
+    {
+        Move,
+        PlaceWall
+    }
+
+    public class TurnManager
+    {
+
+        private TurnUser _currentUser;
+        private readonly Dictionary<TurnUser,int> _maxAp;
+        private readonly Dictionary<ActionType,int> _actionCosts;
+        private int _currentAp;
+
+        // player whos turn it is atm and how much AP the player has left
+        public TurnUser CurrentUser
         {
-            return _currentUser;
+            get
+            {
+                return _currentUser;
+            }
         }
-    }
-    public int CurrentAp
-    {
-        get
+        public int CurrentAp
         {
-            return _currentAp;
+            get
+            {
+                return _currentAp;
+            }
         }
-    }
-  
-    //* Constructor Starts here
-    public TurnManager(int p1MaxAp, int p2MaxAp)
-    {
-
-        // cost and How many ap points
-           _maxAp = new Dictionary<TurnUser, int> 
+    
+        //* Constructor Starts here
+        public TurnManager(int p1MaxAp, int p2MaxAp)
         {
-            {TurnUser.Player1, p1MaxAp},
-            {TurnUser.Player2, p2MaxAp}
-        };
 
-        _actionCosts = new Dictionary<ActionType, int>()
+            // cost and How many ap points
+            _maxAp = new Dictionary<TurnUser, int> 
+            {
+                {TurnUser.Player1, p1MaxAp},
+                {TurnUser.Player2, p2MaxAp}
+            };
 
-        {
-            {ActionType.Move, 1},
-            {ActionType.PlaceWall, 1}
-        };
+            _actionCosts = new Dictionary<ActionType, int>()
 
-        Start();
+            {
+                {ActionType.Move, 1},
+                {ActionType.PlaceWall, 1}
+            };
 
-    }
+            Start();
 
-    public void Start()
-    {
-        _currentUser = TurnUser.Player1;
-        BeginTurn();
-    }
-
-    public bool CanPerform(ActionType action)
-    {
-       int cost = _actionCosts[action];
-
-       return _currentAp >= cost;
-    }
-
-    public bool TrySpendAp(ActionType action)
-    {   
-        
-        int cost = _actionCosts[action];
-
-        // enough ap check
-        if (cost > _currentAp){
-            return false;
         }
 
-        //use and if we dont have nay left end turn
-        _currentAp -= cost;
-
-        if (_currentAp <= 0){
-            EndTurn();
-        }
-        
-        return true;
-    }
-
-
-    private void BeginTurn()
-    {
-        _currentAp = _maxAp[_currentUser];
-        // TODO maybe an event for ui etc
-    }
-
-    public void EndTurn()
-    {
-        if (CurrentUser == TurnUser.Player1)
-        {
-            _currentUser = TurnUser.Player2;
-        } 
-        else
+        public void Start()
         {
             _currentUser = TurnUser.Player1;
+            BeginTurn();
         }
+
+        public bool CanPerform(ActionType action)
+        {
+        int cost = _actionCosts[action];
+
+        return _currentAp >= cost;
+        }
+
+        public bool TrySpendAp(ActionType action)
+        {   
+            
+            int cost = _actionCosts[action];
+
+            // enough ap check
+            if (cost > _currentAp){
+                return false;
+            }
+
+            //use and if we dont have nay left end turn
+            //TODO link the end turn to the ui 
+            _currentAp -= cost;
+
+            if (_currentAp <= 0){
+                EndTurn();
+            }
+            
+            return true;
+        }
+
+
+        private void BeginTurn()
+        {
+            _currentAp = _maxAp[_currentUser];
+            // TODO maybe an event for ui etc
+        }
+
+        public void EndTurn()
+        {
+            if (CurrentUser == TurnUser.Player1)
+            {
+                _currentUser = TurnUser.Player2;
+            } 
+            else
+            {
+                _currentUser = TurnUser.Player1;
+            }
+        
+            BeginTurn();
+        }
+
     
-        BeginTurn();
+
+   
     }
-
-    
-
 }
+    
