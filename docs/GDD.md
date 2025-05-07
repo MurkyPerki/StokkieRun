@@ -138,6 +138,7 @@ Het thema zal invloed hebben op de visuele assets, animaties, geluidseffecten en
 ## 12. Sketches and Paper Prototype
 
 ![Paper Prototype](paper prototype b4.jpeg)
+- Paper Protype, 10 April 2025
 ---
 
 ## 13. References & Inspiration
