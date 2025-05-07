@@ -72,6 +72,33 @@ public class TurnManager
         BeginTurn();
     }
 
+    public bool CanPerform(ActionType action)
+    {
+       int cost = _actionCosts[action];
+
+       return _currentAp >= cost;
+    }
+
+    public bool TrySpendAp(ActionType action)
+    {   
+        
+        int cost = _actionCosts[action];
+
+        // enough ap check
+        if (cost > _currentAp){
+            return false;
+        }
+
+        //use and if we dont have nay left end turn
+        _currentAp -= cost;
+
+        if (_currentAp <= 0){
+            EndTurn();
+        }
+        
+        return true;
+    }
+
 
     private void BeginTurn()
     {
