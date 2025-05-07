@@ -37,8 +37,8 @@ public class StartScreen : GameObjectList
     
     public void OnButtonClicked(UIElement element)
     {
-      // GameEnvironment.GameStateManager.SwitchToState(GameStateManager.GAME_STATE);
-      toLobby = true;
+      GameEnvironment.GameStateManager.SwitchToState(GameStateManager.GAME_STATE);
+     
 
     }
 
