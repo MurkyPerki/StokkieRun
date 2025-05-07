@@ -1,11 +1,12 @@
 ﻿
 ﻿using Microsoft.Xna.Framework;
 using Blok3Game.Engine.GameObjects;
-using Microsoft.Xna.Framework.Graphics;
 using Blok3Game.GameObjects;
 using Blok3Game.Engine.Helpers;
 using Blok3Game.playerAbilities.Walls;
 using Blok3Game.Grid;
+using Stokkies.TurnSystem;
+using System;
 
 
 namespace Blok3Game.GameStates;
@@ -13,17 +14,16 @@ namespace Blok3Game.GameStates;
 public class GameState : GameObjectList
 {
     private Player _player1, _player2;
-    private bool _player1Turn = true;
+    private TurnManager _turnManager;
     private GridManager _gridManager;
     private WallManager _wallManager;
     private PlayerInterface _playerInterface;
+    private InputHandler    _inputHandler;  
 
     public GameState() : base()
     {
         //TODO: Start with your game here.
         _gridManager = new GridManager(this);
-        Add(_gridManager);
-
 
         _player1 = new Player
         (
@@ -43,34 +43,37 @@ public class GameState : GameObjectList
 
          _wallManager = new WallManager(_gridManager, this, amountOfwallsCanPlace: 2);
          _playerInterface = new PlayerInterface();    
+        
+         // adjust int for amount of ap points
+         _turnManager = new TurnManager(p1MaxAp: 2, p2MaxAp: 2);
 
-        _player1.OnMoved += OnAnyPlayerAction;
-        _player2.OnMoved += OnAnyPlayerAction;
-        _wallManager.OnWallPlaced += OnAnyWallAction;
 
-        // add players to scene
+        _player1.OnMoved += OnPlayerMoved;
+        _player2.OnMoved += OnPlayerMoved;
+        _wallManager.OnWallPlaced += OnWallPlaced;
+
+
+        _inputHandler = new InputHandler(_turnManager, _player1, _player2, _wallManager, _playerInterface);
+
+        // add everything to scene
+        Add(_gridManager);
         Add(_player1);
         Add(_player2);
-
         Add(_wallManager);
         Add(_playerInterface);
     }
 
 
-    private void OnAnyPlayerAction(Player mover)
+    private void OnPlayerMoved(Player mover)
     {
-        ToggleTurn();
+        _turnManager.TrySpendAp(ActionType.Move);
     }
 
-    private void OnAnyWallAction()
+    private void OnWallPlaced()
     {
-        ToggleTurn();
+       _turnManager.TrySpendAp(ActionType.PlaceWall);
     }
 
-    private void ToggleTurn()
-    {
-        _player1Turn = !_player1Turn;
-    }
 
 
     // if you want walls to work comment this block
@@ -81,18 +84,10 @@ public class GameState : GameObjectList
         // not calling base here because otherwise it makes both players move 
         // at the same time. so input needs to be put in here per class
      
-        _playerInterface.HandleInput(inputHelper);
-        _wallManager.HandleInput(inputHelper);
+        _inputHandler.HandleAll(inputHelper);
+        
 
-        // current player input
-        if (_player1Turn)
-        {
-            _player1.HandleInput(inputHelper);
-        }
-        else
-        {
-            _player2.HandleInput(inputHelper);
-        }
+    
     }   
     
 }
