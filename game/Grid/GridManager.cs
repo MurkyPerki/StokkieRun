@@ -24,7 +24,14 @@ public class GridManager : GameObject
         Console.WriteLine($"checking if path is blocked: {from} -> {to}");
         Console.WriteLine($"blockedPaths count: {blockedPaths.Count}");
         
-        
+        // blocked paths for debugging
+        int i = 0;
+        foreach (var path in blockedPaths)
+        {
+            Console.WriteLine($"blocked path {i}: {path}");
+            i++;
+            if (i >= 5) break; 
+        }
         
         bool isBlocked = blockedPaths.Contains(a) || blockedPaths.Contains(b);
         Console.WriteLine($"path blocked result: {isBlocked}");
