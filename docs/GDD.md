@@ -137,8 +137,15 @@ Het thema zal invloed hebben op de visuele assets, animaties, geluidseffecten en
 
 ## 12. Sketches and Paper Prototype
 
+- Paper Protype: Op het veld is de grid te zien met daarop 2 spelers, muren die geplaatst kunnen worden en een meer in het midden van het veld. Het meer is een van de geplande variaties voor het speelveld.
 ![Paper Prototype](paper prototype b4.jpeg)
-Paper Protype, 10 April 2025. Op het veld is de grid te zien met daarop 2 spelers, muren die geplaatst kunnen worden en een meer in het midden van het veld. Het meer is een van de geplande variaties voor het speelveld.
+
+- Concept Art: Dit is een impressie van de sfeer van de game. Het thema is duidelijk vormgegeven en verschillende ideeën komen terug in de concept art, zoals het plaatsen van de muren en de verschillende natuurlijke obstakels.
+
+
+
+
+
 ---
 
 ## 13. References & Inspiration
