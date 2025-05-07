@@ -137,7 +137,7 @@ Het thema zal invloed hebben op de visuele assets, animaties, geluidseffecten en
 
 ## 12. Sketches and Paper Prototype
 
-
+![Paper Prototype](paper prototype b4.jpeg)
 ---
 
 ## 13. References & Inspiration
