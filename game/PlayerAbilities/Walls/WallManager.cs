@@ -1,6 +1,7 @@
 using Blok3Game.Engine.GameObjects;
 using Blok3Game.Engine.Helpers;
 using Blok3Game.Grid;
+using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -43,7 +44,6 @@ public class WallManager : GameObject
     //references
     private GameObjectList _gameObjectList;
     private GridManager _gridManager;
-
 
     public WallManager(GridManager gridManager, GameObjectList gameObjectList, int amountOfwallsCanPlace, int layer = 2, string id = "wallManager") : base(layer, id)
     {   
@@ -115,6 +115,11 @@ public class WallManager : GameObject
 
     private void PlaceWall()
     {
+        int x = (int)_gridPosition.X;
+        int y = (int)_gridPosition.Y;
+
+        Console.WriteLine($"wall placed: Wall at grid position ({x}, {y})");
+
         if (_rotation == WallRotation.Horizontal)
         {
             _gameObjectList.Add(new HorizontalWall(_position, 1, "HorizontalWall"));
@@ -122,6 +127,9 @@ public class WallManager : GameObject
             _gridManager.AddToGrid(_gridPosition + new Vector2(-1, 0), GridObject.Wall);
             _gridManager.AddToGrid(_gridPosition + new Vector2(1, 0), GridObject.Wall);
             
+            Console.WriteLine($"wall blocks: Paths ({x-1},{y})->({x},{y}) and ({x},{y})->({x+1},{y})");
+            _gridManager.BlockPath(new Point(x - 1, y), new Point(x, y));
+            _gridManager.BlockPath(new Point(x, y), new Point(x + 1, y));
         }
 
         else if (_rotation == WallRotation.Vertical)
@@ -130,6 +138,10 @@ public class WallManager : GameObject
             _gridManager.AddToGrid(_gridPosition, GridObject.Wall);
             _gridManager.AddToGrid(_gridPosition + new Vector2(0, -1), GridObject.Wall);
             _gridManager.AddToGrid(_gridPosition + new Vector2(0, 1), GridObject.Wall);
+
+            Console.WriteLine($"wall blocks: Paths ({x},{y-1})->({x},{y}) and ({x},{y})->({x},{y+1})");
+            _gridManager.BlockPath(new Point(x, y - 1), new Point(x, y));
+            _gridManager.BlockPath(new Point(x, y), new Point(x, y + 1));
         }
 
         WallManagerManagerLol();

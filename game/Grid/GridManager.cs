@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Blok3Game.playerAbilities.Walls;
 using Blok3Game.Engine.GameObjects;
+using System.Collections.Generic;
 using System;
 
 namespace Blok3Game.Grid;
@@ -13,6 +14,34 @@ public class GridManager : GameObject
 
     private Vector2 _coordinateOffSet;
 
+    private HashSet<((int x1, int y1), (int x2, int y2))> blockedPaths = new();
+
+    public bool IsMoveBlocked(Point from, Point to)
+    {
+        var a = ((from.X, from.Y), (to.X, to.Y));
+        var b = ((to.X, to.Y), (from.X, from.Y));
+
+        Console.WriteLine($"checking if path is blocked: {from} -> {to}");
+        Console.WriteLine($"blockedPaths count: {blockedPaths.Count}");
+        
+        // Log a few blocked paths for debugging
+        int i = 0;
+        foreach (var path in blockedPaths)
+        {
+            Console.WriteLine($"blocked path {i}: {path}");
+            i++;
+            if (i >= 5) break; // Just show first 5 to avoid flooding
+        }
+        
+        bool isBlocked = blockedPaths.Contains(a) || blockedPaths.Contains(b);
+        Console.WriteLine($"path blocked result: {isBlocked}");
+        return isBlocked;
+    }
+
+    public void BlockPath(Point from, Point to)
+    {
+        blockedPaths.Add(((from.X, from.Y), (to.X, to.Y)));
+    }
     public GridManager(GameObjectList gameObjectList)
     {
         //Variables

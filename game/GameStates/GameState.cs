@@ -19,20 +19,25 @@ public class GameState : GameObjectList
     public GameState() : base()
     {
         //TODO: Start with your game here.
-        Add(new GridManager(this));
+        GridManager gridManager = new GridManager(this);
+        Add(gridManager);
+
+        //Add(new GridManager(this));
 
         _player1 = new Player
         (
             assetName: "Images/Sprites/TestSpeler",
             field: new GridSettings(),
+            gridManager,
             startCell: new Point(5, 5),
             layer: 1
         );
 
-          _player2 = new Player
+        _player2 = new Player
         (
             assetName: "Images/Sprites/TestSpeler",
             field: new GridSettings(),
+            gridManager,
             startCell: new Point(8, 5),
             layer: 1
         );
