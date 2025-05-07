@@ -27,11 +27,11 @@ public class GridManager : GameObject
         //initializing grid map
         _gridMap = new GridObject[_gridSettings.GridSize * 2 + 1 ,_gridSettings.GridSize * 2 + 1];
 
-        // // TESTCUBE
-        // gameObjectList.Add(new TestCube(
-        //       GridToScreenCoordinates(new Vector2(0,0)),
-        //       this
-        //   ));
+        // TESTCUBE
+        gameObjectList.Add(new TestCube(
+              GridToScreenCoordinates(new Vector2(0,0)),
+              this
+          ));
     }
 
     public void AddToGrid(Vector2 GridCoordinates, GridObject gridObject)
@@ -117,6 +117,18 @@ public class GridManager : GameObject
         else if(screenCoordinates.Y < availableGridMinSize.Y) {screenCoordinates.Y = availableGridMinSize.Y;}
 
         return screenCoordinates;
+    }
+
+    public bool IsOnGrid(Vector2 screenCoordinates)
+    {
+        bool IsOnGrid = true;
+        if (screenCoordinates.X > _gridSettings.GridScreenSize + _gridSettings.GridOrigin.X || 
+            screenCoordinates.X < _gridSettings.GridOrigin.X) 
+            {IsOnGrid = false;}
+        else if (screenCoordinates.Y > _gridSettings.GridScreenSize + _gridSettings.GridOrigin.Y || 
+            screenCoordinates.Y < _gridSettings.GridOrigin.Y) 
+            {IsOnGrid = false;}
+        return IsOnGrid;
     }
 
 
