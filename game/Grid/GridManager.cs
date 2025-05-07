@@ -122,12 +122,15 @@ public class GridManager : GameObject
     public bool IsOnGrid(Vector2 screenCoordinates)
     {
         bool IsOnGrid = true;
+        //X
         if (screenCoordinates.X > _gridSettings.GridScreenSize + _gridSettings.GridOrigin.X || 
             screenCoordinates.X < _gridSettings.GridOrigin.X) 
             {IsOnGrid = false;}
+        //Y
         else if (screenCoordinates.Y > _gridSettings.GridScreenSize + _gridSettings.GridOrigin.Y || 
             screenCoordinates.Y < _gridSettings.GridOrigin.Y) 
             {IsOnGrid = false;}
+            
         return IsOnGrid;
     }
 
