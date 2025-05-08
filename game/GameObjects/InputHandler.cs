@@ -50,7 +50,7 @@ namespace Blok3Game.GameStates
             _playerInterface.HandleInput(inputHelper);
 
 
-            //! quick little key test switching modes 
+            //! quick little key test switching modes REMOVE LATER
 
             if (inputHelper.KeyPressed(Microsoft.Xna.Framework.Input.Keys.M))
                  ActivateMoveMode();
