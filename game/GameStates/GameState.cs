@@ -6,7 +6,7 @@ using Blok3Game.Engine.Helpers;
 using Blok3Game.playerAbilities.Walls;
 using Blok3Game.Grid;
 using Stokkies.TurnSystem;
-using System;
+
 
 
 namespace Blok3Game.GameStates;
@@ -18,7 +18,6 @@ public class GameState : GameObjectList
     private GridManager _gridManager;
     private WallManager _wallManager;
     private PlayerInterface _playerInterface;
-    private InputHandler    _inputHandler;  
 
     public GameState() : base()
     {
@@ -51,9 +50,6 @@ public class GameState : GameObjectList
         _player1.OnMoved += OnPlayerMoved;
         _player2.OnMoved += OnPlayerMoved;
         _wallManager.OnWallPlaced += OnWallPlaced;
-
-
-        _inputHandler = new InputHandler(_turnManager, _player1, _player2, _wallManager, _playerInterface);
 
         // add everything to scene
         Add(_gridManager);

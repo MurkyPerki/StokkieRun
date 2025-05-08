@@ -13,6 +13,7 @@ namespace Stokkies.TurnSystem
     {
         Player1,
         Player2
+
         // add more when we think of more.
     }
 
@@ -20,6 +21,8 @@ namespace Stokkies.TurnSystem
     {
         Move,
         PlaceWall
+
+        // add more when we think of more.
     }
 
     public class TurnManager
@@ -31,20 +34,10 @@ namespace Stokkies.TurnSystem
         private int _currentAp;
 
         // player whos turn it is atm and how much AP the player has left
-        public TurnUser CurrentUser
-        {
-            get
-            {
-                return _currentUser;
-            }
-        }
-        public int CurrentAp
-        {
-            get
-            {
-                return _currentAp;
-            }
-        }
+        public TurnUser CurrentUser{ get{return _currentUser; }}
+        public int CurrentAp{get{return _currentAp; }}
+
+
     
         //* Constructor Starts here
         public TurnManager(int p1MaxAp, int p2MaxAp)
@@ -57,28 +50,36 @@ namespace Stokkies.TurnSystem
                 {TurnUser.Player2, p2MaxAp}
             };
 
-            _actionCosts = new Dictionary<ActionType, int>()
-
+            _actionCosts = new Dictionary<ActionType, int>
             {
                 {ActionType.Move, 1},
                 {ActionType.PlaceWall, 1}
             };
 
-            Start();
+            Start(); // starts off with player1
 
         }
 
-        public void Start()
+
+        //! ends the current turn (you can link this to ui)
+        public void EndTurn()
         {
-            _currentUser = TurnUser.Player1;
+            if (CurrentUser == TurnUser.Player1)
+            {
+                _currentUser = TurnUser.Player2;
+            } 
+            else
+            {
+                _currentUser = TurnUser.Player1;
+            }
+        
             BeginTurn();
         }
 
+
         public bool CanPerform(ActionType action)
         {
-        int cost = _actionCosts[action];
-
-        return _currentAp >= cost;
+        return _currentAp >= _actionCosts[action];
         }
 
         public bool TrySpendAp(ActionType action)
@@ -102,6 +103,13 @@ namespace Stokkies.TurnSystem
             return true;
         }
 
+        
+        public void Start()
+        {
+            _currentUser = TurnUser.Player1;
+            BeginTurn();
+        }
+
 
         private void BeginTurn()
         {
@@ -109,21 +117,6 @@ namespace Stokkies.TurnSystem
             // TODO maybe an event for ui etc
         }
 
-        public void EndTurn()
-        {
-            if (CurrentUser == TurnUser.Player1)
-            {
-                _currentUser = TurnUser.Player2;
-            } 
-            else
-            {
-                _currentUser = TurnUser.Player1;
-            }
-        
-            BeginTurn();
-        }
-
-    
 
    
     }
