@@ -1,6 +1,4 @@
-
 #----------------------------- Global Properties ----------------------------#
-
 /outputDir:bin/$(Platform)
 /intermediateDir:obj/$(Platform)
 /platform:DesktopGL
@@ -9,7 +7,6 @@
 /compress:False
 
 #-------------------------------- References --------------------------------#
-
 
 #---------------------------------- Content ---------------------------------#
 
@@ -37,6 +34,11 @@
 /processorParam:PremultiplyAlpha=True
 /processorParam:TextureFormat=Compressed
 /build:Fonts/File.spritefont;Fonts/TitleFont.spritefont
+#begin Audio/Music/startscherm 4.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/build:Audio/Music/startscherm 4.mp3
 
 #begin Fonts/SpriteFont.spritefont
 /importer:FontDescriptionImporter
@@ -53,6 +55,7 @@
 /build:Fonts/SpriteFont@20px.spritefont
 
 #begin Images/StartScreen/BackgroundImage.png
+#begin Images/Sprites/TestSpeler.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -65,6 +68,9 @@
 /build:Images/StartScreen/BackgroundImage.png
 
 #begin Images/StartScreen/StartScreenBG.png
+/build:Images/Sprites/TestSpeler.png
+
+#begin Images/PlayerAbilities/Walls/HorizontalWall.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -75,6 +81,107 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:Images/StartScreen/StartScreenBG.png
+/build:Images/PlayerAbilities/Walls/HorizontalWall.png
+
+#begin Images/PlayerAbilities/Walls/HorizontalWallHolo.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/PlayerAbilities/Walls/HorizontalWallHolo.png
+
+#begin Images/PlayerAbilities/Walls/HorizontalWallHolo(old).png
+#begin Images/PlayerAbilities/Walls/VerticalWall.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/PlayerAbilities/Walls/HorizontalWallHolo(old).png
+
+#begin Images/PlayerAbilities/Walls/HorizontalWallHoloInvalid.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/PlayerAbilities/Walls/HorizontalWallHoloInvalid.png
+
+#begin Images/PlayerAbilities/Walls/VerticalWall.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/PlayerAbilities/Walls/VerticalWall.png
+
+#begin Images/PlayerAbilities/Walls/VerticalWallHolo.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/PlayerAbilities/Walls/VerticalWallHolo.png
+
+#begin Images/PlayerAbilities/Walls/VerticalWallHolo(old).png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/PlayerAbilities/Walls/VerticalWallHolo(old).png
+
+#begin Images/PlayerAbilities/Walls/VerticalWallHoloInvalid.png
+/build:Images/PlayerAbilities/Walls/VerticalWall.png
+
+#begin Images/PlayerAbilities/Walls/VerticalWallHolo.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/PlayerAbilities/Walls/VerticalWallHoloInvalid.png
+
+#begin Images/TestCube.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/TestCube.png
 
 #begin Images/Tilesets/free_pixel_16_woods.png
 /importer:TextureImporter
@@ -87,6 +194,42 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:Images/Tilesets/free_pixel_16_woods.png
+
+#begin Images/Tilesets/free_pixel_16_woods.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/Tilesets/free_pixel_16_woods.png
+
+#begin Images/Tilesets/TileSetsTestMap2/TX Tileset Grass.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/Tilesets/TileSetsTestMap2/TX Tileset Grass.png
+
+#begin Images/Tilesets/TileSetsTestMap2/TX Tileset Wall.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/Tilesets/TileSetsTestMap2/TX Tileset Wall.png
 
 #begin Images/UI/Button_Big@1x4.png
 /importer:TextureImporter
@@ -124,6 +267,30 @@
 /processorParam:TextureFormat=Color
 /build:Images/UI/Button@1x4.png
 
+#begin Images/UI/demo button 1.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/UI/demo button 1.png
+
+#begin Images/UI/demo button 1b.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/UI/demo button 1b.png
+
 #begin Images/UI/Frame.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -159,4 +326,3 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:Images/UI/TextInput@1x2.png
-

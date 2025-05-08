@@ -21,15 +21,13 @@ namespace BaseProject
             base.LoadContent();
 			
             screen = new Point(1600, 900);
-            ApplyResolutionSettings();
-
+            ApplyResolutionSettings(true);
             texture = Content.Load<Texture2D>("Images/StartScreen/BackgroundImage");
             titleFont = Content.Load<SpriteFont>("Fonts/TitleFont");
- 
 
-
-		
-			AssetManager.AudioManager.PlaySong("main_menu", true);
+    
+			
+			AssetManager.AudioManager.PlaySong("startscherm 4", true);
 
             GameStateManager.AddGameState(GameStateManager.START_SCREEN, new StartScreen(texture, titleFont, GraphicsDevice));
             GameStateManager.AddGameState(GameStateManager.GAME_STATE, new GameState());
