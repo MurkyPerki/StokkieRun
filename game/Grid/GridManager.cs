@@ -27,11 +27,11 @@ public class GridManager : GameObject
         //initializing grid map
         _gridMap = new GridObject[_gridSettings.GridSize * 2 + 1 ,_gridSettings.GridSize * 2 + 1];
 
-        // TESTCUBE
-        gameObjectList.Add(new TestCube(
-              GridToScreenCoordinates(new Vector2(0,0)),
-              this
-          ));
+        // // TESTCUBE
+        // gameObjectList.Add(new TestCube(
+        //       GridToScreenCoordinates(new Vector2(0,0)),
+        //       this
+        //   ));
     }
 
     public void AddToGrid(Vector2 GridCoordinates, GridObject gridObject)
