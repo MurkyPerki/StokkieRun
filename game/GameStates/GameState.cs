@@ -27,12 +27,12 @@ public class GameState : GameObjectList
         (
             assetName: "Images/Sprites/TestSpeler",
             field: new GridSettings(),
-            startCell: new Point(5, 5),
+            startCell: new Point(50, 5),
             gridManager: gridManager,
             layer: 1
         );
 
-          _player2 = new Player
+        _player2 = new Player
         (
             assetName: "Images/Sprites/TestSpeler",
             field: new GridSettings(),

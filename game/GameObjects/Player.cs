@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Blok3Game.Engine.Helpers;
 using Blok3Game.Engine.GameObjects;
 using Blok3Game.Grid;
+using Microsoft.Xna.Framework.Input;
 
 
 namespace Blok3Game.GameObjects
@@ -13,6 +14,7 @@ namespace Blok3Game.GameObjects
         public event Action<Player> OnMoved;
         private GridSettings field;
         private GridManager gridManager;
+        private KeyboardState previousKeyboardState;
 
         public Player(string assetName, GridSettings field, Point startCell, GridManager gridManager, int layer = 1) : base(assetName, layer)
         {
@@ -30,6 +32,8 @@ namespace Blok3Game.GameObjects
             // using gridmanager methods to calculate position so the player is centered on each tile
             Vector2 gridCoords = new Vector2(startCell.X, startCell.Y);
             Position = gridManager.ClosestTileCenter(gridManager.GridToScreenCoordinates(gridCoords)); //convert grid coordinates to screen coordinates to find center of the tile
+        
+            previousKeyboardState = Keyboard.GetState();
         }
 
        /* public override void HandleInput(InputHelper inputHelper)
@@ -65,37 +69,71 @@ namespace Blok3Game.GameObjects
         public override void HandleInput(InputHelper inputHelper)
         {
             base.HandleInput(inputHelper);
-
-            // only work on a new mouse click/input
-            if (!inputHelper.MouseLeftButtonPressed) return; 
- 
-            // ClosestTileCenter to move to tile player clicked on
-            Vector2 targetPosition = gridManager.ClosestTileCenter(inputHelper.MousePosition);
             
-            // only move if the target position is on the grid
-            if (gridManager.IsOnGrid(targetPosition))
+            KeyboardState currentKeyboardState = Keyboard.GetState();
+            
+            // track movement
+            Vector2 movement = Vector2.Zero;
+            bool tryMove = false;
+            
+            // detect arrow key presses 
+            if (currentKeyboardState.IsKeyDown(Keys.Up) && !previousKeyboardState.IsKeyDown(Keys.Up))
             {
-                // track the current grid position before moving
-                Vector2 oldGridPos = gridManager.ScreenToGridCoordinates(Position);
+                movement = new Vector2(0, -1);
+                tryMove = true;
+            }
+            else if (currentKeyboardState.IsKeyDown(Keys.Down) && !previousKeyboardState.IsKeyDown(Keys.Down))
+            {
+                movement = new Vector2(0, 1);
+                tryMove = true;
+            }
+            else if (currentKeyboardState.IsKeyDown(Keys.Left) && !previousKeyboardState.IsKeyDown(Keys.Left))
+            {
+                movement = new Vector2(-1, 0);
+                tryMove = true;
+            }
+            else if (currentKeyboardState.IsKeyDown(Keys.Right) && !previousKeyboardState.IsKeyDown(Keys.Right))
+            {
+                movement = new Vector2(1, 0);
+                tryMove = true;
+            }
+            
+            // move if arrow key was pressed
+            if (tryMove)
+            {
+                // get current grid position
+                Vector2 currentGridPos = gridManager.ScreenToGridCoordinates(Position);
                 
-                // move to target position
+                // calculate new grid position
+                Vector2 newGridPos = currentGridPos + movement;
+                
+                // calculate the screen position for the new grid position
+                Vector2 newScreenPos = gridManager.GridToScreenCoordinates(newGridPos);
+                Vector2 targetPosition = gridManager.ClosestTileCenter(newScreenPos);
+                
                 Position = targetPosition;
                 
-                // fet the new grid position after moving
-                Vector2 newGridPos = gridManager.ScreenToGridCoordinates(Position);
+                // update the grid
+                GridObject playerType = (this.Id != null && this.Id.Contains("1")) ? 
+                    GridObject.Player1 : GridObject.Player2;
                 
-                if (oldGridPos != newGridPos) 
-                {
-                    GridObject playerType = (this.Id.Contains("1")) ? 
-                        GridObject.Player1 : GridObject.Player2;
-                    
-                    gridManager.AddToGrid(newGridPos, playerType);
-                    gridManager.AddToGrid(oldGridPos, GridObject.Empty);
-                    
-                    OnMoved?.Invoke(this);
-                }
+                gridManager.AddToGrid(newGridPos, playerType);
+                gridManager.AddToGrid(currentGridPos, GridObject.Empty);
+               
+                OnMoved?.Invoke(this);
             }
+            
+            // update the previous keyboard state
+            previousKeyboardState = currentKeyboardState;
         }
+        
+        // Helper method to detect when a key is first pressed
+        private bool IsKeyPressed(Keys key, KeyboardState currentKeyboardState)
+        {
+            return currentKeyboardState.IsKeyDown(key) && 
+                   !previousKeyboardState.IsKeyDown(key);
+        }
+    
 
         private Vector2 CellToWorld(Point cell)
         {
