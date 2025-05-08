@@ -20,7 +20,7 @@ namespace BaseProject
         {
             base.LoadContent();
 			
-            screen = new Point(1200, 1200);
+            screen = new Point(1600, 900);
             ApplyResolutionSettings();
 
             texture = Content.Load<Texture2D>("Images/StartScreen/BackgroundImage");

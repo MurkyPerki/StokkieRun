@@ -24,7 +24,7 @@ public class StartScreen : GameObjectList
         BGtexture = texture;
         this.titleFont = font;
         this.graphicsDevice = graphicsDevice;
-        Button button = new Button(new Vector2(1175 / 2, 950 / 2), 3f, "Button@1x2");
+        Button button = new Button(new Vector2(1500 / 2, 900 / 2), 3f, "Button@1x2");
         button.Text = "";
 
 
@@ -44,13 +44,11 @@ public class StartScreen : GameObjectList
 
     public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
     {   
-        int windowWidth = graphicsDevice.Viewport.Width;
-        int windowHeight = graphicsDevice.Viewport.Height;
 
 
-        spriteBatch.Draw(BGtexture, new Rectangle(0, 0, windowWidth, windowHeight), Color.White);
-        spriteBatch.DrawString(titleFont, "STOKKIE RUN", new Vector2(425, 205), Color.Black, 0f, Vector2.Zero, 1.25f, SpriteEffects.None, 0f);
-        spriteBatch.DrawString(titleFont, "STOKKIE RUN", new Vector2(420, 200), Color.LightGoldenrodYellow, 0f, Vector2.Zero, 1.25f, SpriteEffects.None, 0f);
+        spriteBatch.Draw(BGtexture, new Rectangle(0, 0, 1600, 900), Color.White);
+        spriteBatch.DrawString(titleFont, "STOKKIE RUN", new Vector2(605, 230), Color.Black, 0f, Vector2.Zero, 1.25f, SpriteEffects.None, 0f);
+        spriteBatch.DrawString(titleFont, "STOKKIE RUN", new Vector2(600, 225), Color.LightGoldenrodYellow, 0f, Vector2.Zero, 1.25f, SpriteEffects.None, 0f);
         
         base.Draw(gameTime, spriteBatch);
 
