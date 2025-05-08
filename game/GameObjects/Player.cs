@@ -30,8 +30,7 @@ namespace Blok3Game.GameObjects
 
         public override void HandleInput(InputHelper inputHelper)
         {
-            base.HandleInput(inputHelper);
-
+            
             // only work on a new mouse click/input
             if (!inputHelper.MouseLeftButtonPressed) 
             {
@@ -54,15 +53,15 @@ namespace Blok3Game.GameObjects
 
         }
 
-        private Vector2 CellToWorld(Point cell)
-        {
-            //helper function the converts cell cords into screen/world pixels
-            // including TileSpacing and size
-            return new Vector2(
-                cell.X * (_field.TileSize + _field.TileSpacing),
-                cell.Y * (_field.TileSize + _field.TileSpacing)
-            );
-        }
+        // private Vector2 CellToWorld(Point cell)
+        // {
+        //     //helper function the converts cell cords into screen/world pixels
+        //     // including TileSpacing and size
+        //     return new Vector2(
+        //         cell.X * (_field.TileSize + _field.TileSpacing),
+        //         cell.Y * (_field.TileSize + _field.TileSpacing)
+        //     );
+        // }
     }
 }
 
