@@ -35,7 +35,7 @@ namespace Blok3Game.GameStates
             _playerInterface = playerInterface;
         }
 
-        public void ActiveMoveMode()
+        public void  ActivateMoveMode()
         {
             _currentMode  = InputMode.Move;
         }
@@ -48,6 +48,14 @@ namespace Blok3Game.GameStates
         public void HandleAll(InputHelper inputHelper)
         {
             _playerInterface.HandleInput(inputHelper);
+
+
+            //! quick little key test switching modes 
+
+            if (inputHelper.KeyPressed(Microsoft.Xna.Framework.Input.Keys.M))
+                 ActivateMoveMode();
+            if (inputHelper.KeyPressed(Microsoft.Xna.Framework.Input.Keys.R))
+                ActivateWallMode();
 
             if (_currentMode == InputMode.Move)
             {
