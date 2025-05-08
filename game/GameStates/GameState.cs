@@ -14,10 +14,14 @@ namespace Blok3Game.GameStates;
 public class GameState : GameObjectList
 {
     private Player _player1, _player2;
-    private TurnManager _turnManager;
     private GridManager _gridManager;
     private WallManager _wallManager;
     private PlayerInterface _playerInterface;
+    private InputHandler _inputHandler;
+    private TurnManager _turnManager;
+    
+    public InputHandler InputHandler {get{return _inputHandler;}}
+    public  TurnManager TurnManager {get{return _turnManager;}}
 
     public GameState() : base()
     {
@@ -46,10 +50,18 @@ public class GameState : GameObjectList
          // adjust int for amount of ap points
          _turnManager = new TurnManager(p1MaxAp: 2, p2MaxAp: 2);
 
-
+        // AP events
         _player1.OnMoved += OnPlayerMoved;
         _player2.OnMoved += OnPlayerMoved;
         _wallManager.OnWallPlaced += OnWallPlaced;
+
+        _inputHandler = new InputHandler(
+             _turnManager,
+             _player1,
+             _player2,
+             _wallManager,
+             _playerInterface);
+
 
         // add everything to scene
         Add(_gridManager);
@@ -71,18 +83,10 @@ public class GameState : GameObjectList
     }
 
 
-
-    // if you want walls to work comment this block
     public override void HandleInput(InputHelper inputHelper)
     {
-        //base.HandleInput(inputHelper);
-
-        // not calling base here because otherwise it makes both players move 
-        // at the same time. so input needs to be put in here per class
      
         _inputHandler.HandleAll(inputHelper);
-        
-
     
     }   
     
