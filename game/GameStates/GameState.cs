@@ -31,16 +31,16 @@ public class GameState : GameObjectList
         _player1 = new Player
         (
             assetName: "Images/Sprites/TestSpeler",
-            field: new GridSettings(),
-            startCell: new Point(5, 5),
+            _gridManager,
+            new Point(5, 5),
             layer: 1
         );
 
           _player2 = new Player
         (
             assetName: "Images/Sprites/TestSpeler",
-            field: new GridSettings(),
-            startCell: new Point(8, 5),
+            _gridManager,
+            new Point(8, 5),
             layer: 1
         );
 
