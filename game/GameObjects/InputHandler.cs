@@ -13,6 +13,12 @@ namespace Blok3Game.GameStates
 
     public class InputHandler
     {
+        
+        //different modes
+        private enum InputMode { Move, PlaceWall}
+        private InputMode _currentMode = InputMode.Move;
+
+
         private readonly TurnManager _turnManager;
         private readonly Player _player1, _player2;
         private readonly WallManager _wallManager;
@@ -29,6 +35,32 @@ namespace Blok3Game.GameStates
             _playerInterface = playerInterface;
         }
 
+        public void ActiveMoveMode()
+        {
+            _currentMode  = InputMode.Move;
+        }
+
+        public void ActivateWallMode() 
+        {
+            _currentMode = InputMode.PlaceWall;
+        }
+
+        public void HandleAll(InputHelper inputHelper)
+        {
+            _playerInterface.HandleInput(inputHelper);
+
+            if (_currentMode == InputMode.Move)
+            {
+                handleMovement(inputHelper);
+            }
+            else
+            {
+                HandleWallPlacement(inputHelper);
+            }
+            
+            //place later things like dash etc..
+        }
+
         //* helper methods
         private void handleMovement(InputHelper inputHelper)
         {
@@ -41,6 +73,14 @@ namespace Blok3Game.GameStates
             _turnManager.CanPerform(ActionType.Move))
             {
                 _player2.HandleInput(inputHelper);
+            }
+        }
+
+        private void HandleWallPlacement(InputHelper inputHelper)
+        {
+            if(_turnManager.CanPerform(ActionType.PlaceWall))
+            {
+                _wallManager.HandleInput(inputHelper);
             }
         }
 
