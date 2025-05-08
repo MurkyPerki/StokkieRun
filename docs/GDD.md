@@ -157,7 +157,15 @@ Het thema zal invloed hebben op de visuele assets, animaties, geluidseffecten en
 
 ---
 
-## 13. References & Inspiration
+## 13. Design Pillars
+
+- Strategy
+Als speler maak je keuzes die zowel jouw eigen als de komende beurten van de tegenstander zullen beinvloeden. Hierdoor blijft de game altijd spannend en is elke game net anders. Door dat er wel bepaalde regels zijn geeft het spelers ook de ruimte om beter te worden of nieuwe strategien te ontdekken.
+- Toegankelijkheid
+De game is op verschillende manieren toegankelijk. We kiezen ervoor om alles met de muis, waardoor je geen extra controller nodig hebt of moet weten wat welke knop op het toetsenbord doet. Hierdoor is het makkelijk speelbaar, ook voor casual gamers. Ook geeft de UI duidelijk aan welke opties je hebt voor je volgende actie. De basisregels van de game zijn erg makkelijk om te begrijpen, maar bieden wel genoeg ruimte voor experimentatie en nieuwe strategieen. Ten slotte zijn de games niet erg lang en zit je niet voor een langere periode vast aan het spel.
+
+
+## 14. References & Inspiration
 
 - *Quoridor* (bordspel) – basismechaniek
 - *Wesnoth*, *Fire Emblem* – strategische karakterinteractie
