@@ -138,8 +138,6 @@ public class GridManager : GameObject
         return IsOnGrid;
     }
 
-
-
     //kinda useless
     public GridObject OnTile(Vector2 gridCoord)
     {
@@ -157,6 +155,44 @@ public class GridManager : GameObject
     {
         _gridMap[(int)newGridCoords.X, (int)newGridCoords.Y] = _gridMap[(int)currentGridCoords.X, (int)currentGridCoords.Y];
         _gridMap[(int)currentGridCoords.X, (int)currentGridCoords.Y] = GridObject.Empty;
+    }
+
+    public bool IsWallBetween(Vector2 fromGridPos, Vector2 toGridPos)
+    {
+        // make sure positions are adjacent
+        Vector2 diff = toGridPos - fromGridPos;
+        
+        // positions are not adjacent, return false
+        if (Math.Abs(diff.X) + Math.Abs(diff.Y) != 1)
+            return false;
+        
+        // horizontal movement
+        if (diff.X != 0)
+        {
+            // check if theres a wall at target position
+            if (OnTile(toGridPos) == GridObject.Wall)
+                return true;
+                
+            // check if walls are placed between tiles
+            Vector2 intersectionPos = fromGridPos + (diff * 0.5f);
+            if (OnTile(intersectionPos) == GridObject.Wall)
+                return true;
+        }
+
+        // vertical movement 
+        else if (diff.Y != 0)
+        {
+            // check if thers a wall at target position
+            if (OnTile(toGridPos) == GridObject.Wall)
+                return true;
+                
+            // check for walls between tiles
+            Vector2 intersectionPos = fromGridPos + (diff * 0.5f);
+            if (OnTile(intersectionPos) == GridObject.Wall)
+                return true;
+        }
+        
+        return false;
     }
 
 }

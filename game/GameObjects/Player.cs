@@ -107,20 +107,28 @@ namespace Blok3Game.GameObjects
                 // calculate new grid position
                 Vector2 newGridPos = currentGridPos + movement;
                 
-                // calculate the screen position for the new grid position
-                Vector2 newScreenPos = gridManager.GridToScreenCoordinates(newGridPos);
-                Vector2 targetPosition = gridManager.ClosestTileCenter(newScreenPos);
+                // only move if theres no wall between positions 
+                bool targetIsPlayer = (gridManager.OnTile(newGridPos) == GridObject.Player1 || 
+                                    gridManager.OnTile(newGridPos) == GridObject.Player2);
                 
-                Position = targetPosition;
+                if (!gridManager.IsWallBetween(currentGridPos, newGridPos) && 
+                    !targetIsPlayer)
+                {
+                    // calculate the screen position for the new grid position
+                    Vector2 newScreenPos = gridManager.GridToScreenCoordinates(newGridPos);
+                    Vector2 targetPosition = gridManager.ClosestTileCenter(newScreenPos);
+                    
+                    Position = targetPosition;
+                    
+                    // update the grid
+                    GridObject playerType = (this.Id != null && this.Id.Contains("1")) ? 
+                        GridObject.Player1 : GridObject.Player2;
+                    
+                    gridManager.AddToGrid(newGridPos, playerType);
+                    gridManager.AddToGrid(currentGridPos, GridObject.Empty);
                 
-                // update the grid
-                GridObject playerType = (this.Id != null && this.Id.Contains("1")) ? 
-                    GridObject.Player1 : GridObject.Player2;
-                
-                gridManager.AddToGrid(newGridPos, playerType);
-                gridManager.AddToGrid(currentGridPos, GridObject.Empty);
-               
-                OnMoved?.Invoke(this);
+                    OnMoved?.Invoke(this);
+                }
             }
             
             // update the previous keyboard state
