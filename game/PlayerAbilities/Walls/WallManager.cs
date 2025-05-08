@@ -30,7 +30,7 @@ public class WallManager : GameObject
 
     //Wall placing
     private WallRotation _rotation = WallRotation.Horizontal;
-    private int _wallCanPlaceAmount;
+    // private int _wallCanPlaceAmount;
     private bool _validWallLocation = false;
 
     private Vector2 _borderParameters;
@@ -48,10 +48,10 @@ public class WallManager : GameObject
     public event Action OnWallPlaced;
 
 
-    public WallManager(GridManager gridManager, GameObjectList gameObjectList, int amountOfwallsCanPlace, int layer = 2, string id = "wallManager") : base(layer, id)
+    public WallManager(GridManager gridManager, GameObjectList gameObjectList,int layer = 2, string id = "wallManager") : base(layer, id)
     {   
         _currentTexture = _horizontalTexture;
-        _wallCanPlaceAmount = amountOfwallsCanPlace;
+        // _wallCanPlaceAmount = amountOfwallsCanPlace;
 
         //references 
         _gridManager = gridManager;
@@ -137,15 +137,15 @@ public class WallManager : GameObject
 
         OnWallPlaced?.Invoke();
 
-        WallManagerManagerLol();
+        // WallManagerManagerLol();
     }
 
-    private void WallManagerManagerLol()
-    {
-        _wallCanPlaceAmount -= 1;
-        if(_wallCanPlaceAmount <= 0)
-            _gameObjectList.Remove(this);
-    }
+    // private void WallManagerManagerLol()
+    // {
+    //     _wallCanPlaceAmount -= 1;
+    //     if(_wallCanPlaceAmount <= 0)
+    //         _gameObjectList.Remove(this);
+    // }
 
     private void ChangeWallRotation()
     {

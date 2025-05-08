@@ -44,7 +44,7 @@ public class GameState : GameObjectList
             layer: 1
         );
 
-         _wallManager = new WallManager(_gridManager, this, amountOfwallsCanPlace: 2);
+         _wallManager = new WallManager(_gridManager, this);
          _playerInterface = new PlayerInterface();    
         
          // adjust int for amount of ap points
@@ -80,6 +80,11 @@ public class GameState : GameObjectList
     private void OnWallPlaced()
     {
        _turnManager.TrySpendAp(ActionType.PlaceWall);
+
+        // reset move mode for next playa
+       _inputHandler.ActivateMoveMode();
+
+       //! maybe force end turn??
     }
 
 
