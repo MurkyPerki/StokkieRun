@@ -1,6 +1,6 @@
 
 
-
+using System;
 using System.Collections.Generic;
 using Blok3Game.Engine.Helpers;
 
@@ -52,8 +52,8 @@ namespace Stokkies.TurnSystem
 
             _actionCosts = new Dictionary<ActionType, int>
             {
-                {ActionType.Move, 1},
-                {ActionType.PlaceWall, 1}
+                {ActionType.Move, 2},
+                {ActionType.PlaceWall, 2}
             };
 
             Start(); // starts off with player1
@@ -64,6 +64,7 @@ namespace Stokkies.TurnSystem
         //! ends the current turn (you can link this to ui)
         public void EndTurn()
         {
+            Console.WriteLine($"turnManager: ending turn for {_currentUser}");
             if (CurrentUser == TurnUser.Player1)
             {
                 _currentUser = TurnUser.Player2;
@@ -86,9 +87,11 @@ namespace Stokkies.TurnSystem
         {   
             
             int cost = _actionCosts[action];
+            Console.WriteLine($"TurnManager trying to buy {action}");
 
             // enough ap check
             if (cost > _currentAp){
+                Console.WriteLine($"TurnManager: Not enugh Ap points for {action}");
                 return false;
             }
 
@@ -115,6 +118,8 @@ namespace Stokkies.TurnSystem
         {
             _currentAp = _maxAp[_currentUser];
             // TODO maybe an event for ui etc
+
+            Console.WriteLine($"TurnManager: Starting turn for {_currentUser}");
         }
 
 
