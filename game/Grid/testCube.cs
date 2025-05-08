@@ -19,8 +19,8 @@ public class TestCube : GameObject
 
     public override void Update(GameTime gameTime)
     {
-        _position = _gridManager.GridToScreenCoordinates(_gridManager.ScreenToGridCoordinates(_mousePosition));
-        //_position = _gridManager.ClosestTileCenter(_mousePosition);
+        //_position = _gridManager.GridToScreenCoordinates(_gridManager.ScreenToGridCoordinates(_mousePosition));
+        _position = _gridManager.ClosestTileCenter(_mousePosition);
     }
 
     public override void HandleInput(InputHelper inputHelper)
