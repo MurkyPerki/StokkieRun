@@ -1,30 +1,51 @@
 ﻿using System;
+using System.ComponentModel;
+using System.Runtime.Versioning;
 using Blok3Game.Engine.AssetHandler;
+using Blok3Game.Engine.GameObjects;
 using Blok3Game.Engine.JSON;
 using Blok3Game.Engine.SocketIOClient;
 using Blok3Game.GameStates;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 
 namespace BaseProject
 {
     public class Game : GameEnvironment
-    {      
+    {   
+        private Texture2D texture;
+        private SpriteFont titleFont;
+
         protected override void LoadContent()
         {
             base.LoadContent();
 			
-            screen = new Point(1200, 1200);
+            screen = new Point(1600, 900);
             ApplyResolutionSettings();
-			
+
+            texture = Content.Load<Texture2D>("Images/StartScreen/BackgroundImage");
+            titleFont = Content.Load<SpriteFont>("Fonts/TitleFont");
+ 
+
+
+		
 			AssetManager.AudioManager.PlaySong("main_menu", true);
 
+            GameStateManager.AddGameState(GameStateManager.START_SCREEN, new StartScreen(texture, titleFont, GraphicsDevice));
+            GameStateManager.AddGameState(GameStateManager.GAME_STATE, new GameState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_JOIN_OR_CREATE_STATE, new LobbyJoinOrCreateState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_CREATE_GAME_STATE, new LobbyCreateGameState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_JOIN_GAME_STATE, new LobbyJoinGameState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_WAIT_FOR_PLAYERS_STATE, new LobbyWaitForPlayersState());
-            GameStateManager.AddGameState(GameStateManager.GAME_STATE, new GameState());
-            GameStateManager.SwitchTo(GameStateManager.GAME_STATE);
+            GameStateManager.SwitchTo(GameStateManager.START_SCREEN);
+            
+
         }
+
+    protected override void Draw(GameTime gameTime)
+    {
+        base.Draw(gameTime); 
+    }
 
 		protected override void OnExiting(object sender, EventArgs args)
 		{
