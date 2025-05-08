@@ -10,6 +10,7 @@ public class Tilemap : SpriteGameObject
 {
     private Dictionary<Vector2, int> tiles;
 
+    private GridSettings _gridSettings = new ();
     private int _tileSize;
     private int _numTilesPerRow;
     private int _pixelsPerTile;
@@ -57,8 +58,8 @@ public class Tilemap : SpriteGameObject
         foreach (var item in tiles)
         {
             Rectangle drect = new(
-                (int)item.Key.X * (_tileSize + _spacing),
-                (int)item.Key.Y * (_tileSize + _spacing),
+                ((int)item.Key.X * (_tileSize + _spacing)) + (int)_gridSettings.GridOrigin.X,
+                (int)item.Key.Y * (_tileSize + _spacing) + (int)_gridSettings.GridOrigin.Y,
                 _tileSize,
                 _tileSize
             );
