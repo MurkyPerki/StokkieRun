@@ -126,13 +126,6 @@ namespace Blok3Game.GameObjects
             // update the previous keyboard state
             previousKeyboardState = currentKeyboardState;
         }
-        
-        // Helper method to detect when a key is first pressed
-        private bool IsKeyPressed(Keys key, KeyboardState currentKeyboardState)
-        {
-            return currentKeyboardState.IsKeyDown(key) && 
-                   !previousKeyboardState.IsKeyDown(key);
-        }
     
 
         private Vector2 CellToWorld(Point cell)
