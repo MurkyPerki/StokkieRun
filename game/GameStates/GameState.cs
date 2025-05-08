@@ -61,26 +61,26 @@ public class GameState : GameObjectList
     }
 
 
-    // // if you want walls to work comment this block
-    // public override void HandleInput(InputHelper inputHelper)
-    // {
-    //     //base.HandleInput(inputHelper);
+    // if you want walls to work comment this block
+    public override void HandleInput(InputHelper inputHelper)
+    {
+        //base.HandleInput(inputHelper);
 
-    //     // not calling base here because otherwise it makes both players move 
-    //     // at the same time. so input needs to be put in here per class
+        // not calling base here because otherwise it makes both players move 
+        // at the same time. so input needs to be put in here per class
 
-    //     playerInterface.HandleInput(inputHelper);
+        playerInterface.HandleInput(inputHelper);
 
-    //     // current player input
-    //     if (_player1Turn)
-    //     {
-    //         _player1.HandleInput(inputHelper);
-    //     }
-    //     else
-    //     {
-    //         _player2.HandleInput(inputHelper);
-    //     }
-    // }   
+        // current player input
+        if (_player1Turn)
+        {
+            _player1.HandleInput(inputHelper);
+        }
+        else
+        {
+            _player2.HandleInput(inputHelper);
+        }
+    }   
     
 }
 
