@@ -86,7 +86,13 @@ namespace Blok3Game.GameStates
 
         private void HandleWallPlacement(InputHelper inputHelper)
         {
-            if(_turnManager.CanPerform(ActionType.PlaceWall))
+            if (_turnManager.CurrentUser == TurnUser.Player1 && 
+            _turnManager.CanPerform(ActionType.PlaceWall))
+            {
+                _wallManager.HandleInput(inputHelper);
+            }
+            else if (_turnManager.CurrentUser == TurnUser.Player2 && 
+            _turnManager.CanPerform(ActionType.PlaceWall))
             {
                 _wallManager.HandleInput(inputHelper);
             }
