@@ -1,3 +1,4 @@
+using System;
 using Blok3Game.Engine.GameObjects;
 using Blok3Game.Engine.Helpers;
 using Blok3Game.Grid;
@@ -12,8 +13,6 @@ public enum WallRotation {Horizontal, Vertical}
 
 public class WallManager : GameObject
 {
-    
-
     // pos
     private Vector2 _position;
     private Vector2 _gridPosition;
@@ -32,6 +31,8 @@ public class WallManager : GameObject
     private WallRotation _rotation = WallRotation.Horizontal;
     private int _wallCanPlaceAmount;
     private bool _validWallLocation = false;
+    
+    public event Action OnWallPlaced;
 
     private Vector2 _borderParameters;
     private Vector2 _horizontalWallBorder = new (2,2);
@@ -131,6 +132,7 @@ public class WallManager : GameObject
             _gridManager.AddToGrid(_gridPosition + new Vector2(0, 1), GridObject.Wall);
         }
 
+        OnWallPlaced?.Invoke();
         WallManagerManagerLol();
     }
 
