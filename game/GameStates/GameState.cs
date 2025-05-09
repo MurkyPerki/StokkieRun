@@ -17,34 +17,34 @@ public class GameState : GameObjectList
     private GridManager _gridManager;
     private WallManager _wallManager;
     private PlayerInterface _playerInterface;
+
+    // turn and input
     private InputHandler _inputHandler;
     private TurnManager _turnManager;
     
+
+    // these are so you have a refrence for ui 
     public InputHandler InputHandler {get{return _inputHandler;}}
     public  TurnManager TurnManager {get{return _turnManager;}}
 
     public GameState() : base()
     {
         //TODO: Start with your game here.
+
         _gridManager = new GridManager(this);
 
-        _player1 = new Player
-        (
-            assetName: "Images/Sprites/TestSpeler",
-            _gridManager,
-            new Point(5, 5),
-            layer: 1
-        );
+        _player1 = new Player(assetName: "Images/Sprites/TestSpeler",
+        _gridManager,
+        new Point(5, 5),
+        layer: 1);
 
-          _player2 = new Player
-        (
-            assetName: "Images/Sprites/TestSpeler",
-            _gridManager,
-            new Point(8, 5),
-            layer: 1
-        );
+        _player2 = new Player(assetName: "Images/Sprites/TestSpeler",
+        _gridManager,
+        new Point(8, 5), 
+        layer: 1);
 
          _wallManager = new WallManager(_gridManager, this);
+         
          _playerInterface = new PlayerInterface();    
         
          // adjust int for amount of ap points

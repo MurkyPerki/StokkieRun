@@ -100,6 +100,7 @@ namespace Stokkies.TurnSystem
             _currentAp -= cost;
 
             if (_currentAp <= 0){
+                Console.WriteLine($"{_currentAp}: bought {action}");
                 EndTurn();
             }
             
