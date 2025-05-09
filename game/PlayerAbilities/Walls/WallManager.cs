@@ -8,10 +8,11 @@ using Microsoft.Xna.Framework.Input;
 
 namespace Blok3Game.playerAbilities.Walls;
 
+public enum WallRotation {Horizontal, Vertical}
 
 public class WallManager : GameObject
 {
-    private enum WallRotation {Horizontal, Vertical}
+    
 
     // pos
     private Vector2 _position;
@@ -115,19 +116,17 @@ public class WallManager : GameObject
 
     private void PlaceWall()
     {
+        _gameObjectList.Add(new WallSprite(_position, _rotation, 1, "VerticalWall"));
+        _gridManager.AddToGrid(_gridPosition, GridObject.Wall);
+
         if (_rotation == WallRotation.Horizontal)
         {
-            _gameObjectList.Add(new HorizontalWall(_position, 1, "HorizontalWall"));
-            _gridManager.AddToGrid(_gridPosition, GridObject.Wall);
             _gridManager.AddToGrid(_gridPosition + new Vector2(-1, 0), GridObject.Wall);
-            _gridManager.AddToGrid(_gridPosition + new Vector2(1, 0), GridObject.Wall);
-            
+            _gridManager.AddToGrid(_gridPosition + new Vector2(1, 0), GridObject.Wall);  
         }
 
         else if (_rotation == WallRotation.Vertical)
         {
-            _gameObjectList.Add(new VerticalWall(_position, 1, "VerticalWall"));
-            _gridManager.AddToGrid(_gridPosition, GridObject.Wall);
             _gridManager.AddToGrid(_gridPosition + new Vector2(0, -1), GridObject.Wall);
             _gridManager.AddToGrid(_gridPosition + new Vector2(0, 1), GridObject.Wall);
         }
