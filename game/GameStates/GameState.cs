@@ -36,7 +36,7 @@ public class GameState : GameObjectList
         (
             assetName: "Images/Sprites/TestSpeler",
             field: new GridSettings(),
-            startCell: new Point(8, 5),
+            startCell: new Point(40, 40),
             gridManager: gridManager,
             layer: 1
         );

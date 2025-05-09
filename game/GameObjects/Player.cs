@@ -105,7 +105,11 @@ namespace Blok3Game.GameObjects
                 Vector2 currentGridPos = gridManager.ScreenToGridCoordinates(Position);
                 
                 // calculate new grid position
-                Vector2 newGridPos = currentGridPos + movement;
+                Vector2 newGridPos = currentGridPos + movement * 2;
+
+                // makes sure there is no out of bounds crash
+                if (!IsWithinGridBounds(newGridPos))
+                    return;
                 
                 // only move if theres no wall between positions 
                 bool targetIsPlayer = (gridManager.OnTile(newGridPos) == GridObject.Player1 || 
@@ -134,7 +138,17 @@ namespace Blok3Game.GameObjects
             // update the previous keyboard state
             previousKeyboardState = currentKeyboardState;
         }
-    
+
+        // preven IndexOutOfRangeException when moving to the edge of the grid
+        private bool IsWithinGridBounds(Vector2 gridCoord)
+        {
+            int x = (int)gridCoord.X;
+            int y = (int)gridCoord.Y;
+
+            return x >= 0 && y >= 0 &&
+                x < gridManager.GridMap.GetLength(0) &&
+                y < gridManager.GridMap.GetLength(1);
+        }
 
         private Vector2 CellToWorld(Point cell)
         {
