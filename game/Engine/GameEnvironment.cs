@@ -72,13 +72,13 @@ public class GameEnvironment : Game
         }
     }
 
-    public void ApplyResolutionSettings(bool fullScreen = true)
+    public void ApplyResolutionSettings(bool fullScreen = false)
     {
-        if (fullScreen)
+        if (!fullScreen)
         {
             graphics.PreferredBackBufferWidth = screen.X;
             graphics.PreferredBackBufferHeight = screen.Y;
-            graphics.IsFullScreen = true;
+            graphics.IsFullScreen = false;
             graphics.ApplyChanges();
         }
         else
@@ -141,8 +141,7 @@ public class GameEnvironment : Game
     protected override void Draw(GameTime gameTime)
     {
         GraphicsDevice.Clear(Color.Black);
-
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend,SamplerState.PointClamp, null, null, null, spriteScale);
+        spriteBatch.Begin(SpriteSortMode.Deferred, null, null, null, null, null, spriteScale);
         gameStateManager.Draw(gameTime, spriteBatch);
         spriteBatch.End();
     }
