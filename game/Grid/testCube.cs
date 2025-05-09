@@ -24,6 +24,10 @@ public class TestCube : GameObject
     {
         //_position = _gridManager.GridToScreenCoordinates(_gridManager.ScreenToGridCoordinates(_mousePosition));
         _position = _gridManager.ClosestTileCenter(_mousePosition);
+        if(_gridManager.IsOnGrid(_mousePosition))
+        {
+            Console.WriteLine("Is on the grid!");
+        }
 
     }
 

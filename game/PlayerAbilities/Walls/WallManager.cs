@@ -31,7 +31,7 @@ public class WallManager : GameObject
     private WallRotation _rotation = WallRotation.Horizontal;
     private int _wallCanPlaceAmount;
     private bool _validWallLocation = false;
-    
+
     public event Action OnWallPlaced;
 
     private Vector2 _borderParameters;
@@ -60,8 +60,8 @@ public class WallManager : GameObject
     public override void Update(GameTime gameTime)
     {
         _borderParameters = _rotation == WallRotation.Horizontal ? _horizontalWallBorder : _verticalWallBorder;
-        _mousePosition = _gridManager.ScreenCoordinateCorrection(_mousePosition, _borderParameters);
-        _position = _gridManager.ClosestIntersection(_mousePosition);
+        _position = _gridManager.ScreenCoordinateCorrection(_mousePosition, _borderParameters);
+        _position = _gridManager.ClosestIntersection(_position);
         _gridPosition = _gridManager.ScreenToGridCoordinates(_position);
 
         CheckIfValidWallLocation();
@@ -97,6 +97,7 @@ public class WallManager : GameObject
     {
         _validWallLocation = false;
 
+        //Check if grid nodes are free
         if(_gridManager.OnTile(_gridPosition) == GridObject.Empty)
         {
             if (_rotation == WallRotation.Horizontal)
@@ -113,6 +114,9 @@ public class WallManager : GameObject
                    _validWallLocation = true;
             }
         }
+
+        //Check if inside The grid
+        _validWallLocation = _gridManager.IsOnGrid(_mousePosition);
     }
 
     private void PlaceWall()
