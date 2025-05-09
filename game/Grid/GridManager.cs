@@ -13,8 +13,6 @@ public class GridManager : GameObject
 
     private Vector2 _coordinateOffSet;
 
-    public GridSettings Settings {get{return _gridSettings;}}
-
     public GridManager(GameObjectList gameObjectList)
     {
         //Variables
