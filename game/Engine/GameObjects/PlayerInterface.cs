@@ -22,7 +22,7 @@ public class PlayerInterface : GameObjectList
     public PlayerInterface() : base() 
     { //here I create instances of all buttons, will refactor it asap because its a long stretch of code now
         currentPlayer = new TextGameObject("Fonts/Spritefont", 0, "turn");
-        currentPlayer.Text = "PLAYER 1";
+        currentPlayer.Text = NameInputInscreen.playerName;
         currentPlayer.Position = new Vector2(1000, 50);
         Add(currentPlayer);
 
@@ -111,6 +111,7 @@ public class PlayerInterface : GameObjectList
 
     public override void HandleInput(InputHelper inputHelper)
     {
+        currentPlayer.Text = NameInputInscreen.playerName;
         base.HandleInput(inputHelper);
     }
 

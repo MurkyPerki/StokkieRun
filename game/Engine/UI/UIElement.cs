@@ -6,9 +6,9 @@ namespace Blok3Game.Engine.UI
     public enum UIElementMouseState
     {
         Disabled    = 0,
-        Normal      = 0,
-        Hover       = 1,
-        Pressed     = 1
+        Normal      = 1,
+        Hover       = 2,
+        Pressed     = 3
     }
 
     public class UIElement : GameObjectList

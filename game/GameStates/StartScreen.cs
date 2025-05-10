@@ -12,19 +12,13 @@ public class StartScreen : GameObjectList
 
     private Texture2D BGtexture;
     private SpriteFont titleFont;
-    private bool buttonPressed;
-    private bool toLobby;
-    private bool isStarting;
-    private GraphicsDevice graphicsDevice;
-    private SpriteFont inputFont;
 
-    public StartScreen(Texture2D texture, SpriteFont font, GraphicsDevice graphicsDevice) : base()
+    public StartScreen(Texture2D texture, SpriteFont font) : base()
     {
 
         BGtexture = texture;
         this.titleFont = font;
-        this.graphicsDevice = graphicsDevice;
-        Button button = new Button(new Vector2(1500 / 2, 900 / 2), 3f, "Button@1x2");
+        Button button = new Button(new Vector2(1500 / 2, 900 / 2), 3f, "PlayButton@1x4");
         button.Text = "";
 
 
@@ -37,7 +31,7 @@ public class StartScreen : GameObjectList
     
     public void OnButtonClicked(UIElement element)
     {
-      GameEnvironment.GameStateManager.SwitchToState(GameStateManager.GAME_STATE);
+      GameEnvironment.GameStateManager.SwitchToState(GameStateManager.NAME_INPUT_SCREEN);
      
 
     }
