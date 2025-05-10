@@ -11,21 +11,21 @@ namespace Blok3Game.GameObjects
     public class Player : SpriteGameObject
     {
         public event Action<Player> OnMoved;
-        private readonly GridSettings _field;
-        private readonly GridManager _grid; 
+        private readonly GridSettings _gridsettings;
+        private readonly GridManager _gridManager; 
         
 
-        public Player(string assetName, GridManager grid,  Point startCell, int layer = 1) : base(assetName, layer)
+        public Player(string assetName, GridManager gridManager,  Point startCell, int layer = 1) : base(assetName, layer)
         {
-            _field = grid.Settings;
-            _grid  = grid;
+            _gridsettings = gridManager.GridSettings;
+            _gridManager  = gridManager;
 
             // start position and scaling etc.
             Origin = new Vector2(Sprite.Width, Sprite.Height) * 0.5f;
-            Scale = (float)_field.TileSize / Sprite.Width;
+            Scale = (float)_gridsettings.TileSize / Sprite.Width;
 
-            Vector2 startScreen = _grid.GridToScreenCoordinates(startCell.ToVector2());
-            Position = _grid.ClosestTileCenter(startScreen);
+            Vector2 startScreen = _gridManager.GridToScreenCoordinates(startCell.ToVector2());
+            Position = _gridManager.ClosestTileCenter(startScreen);
         }
 
         public override void HandleInput(InputHelper inputHelper)
@@ -38,17 +38,17 @@ namespace Blok3Game.GameObjects
             }
                 
   
-            // calculates wich grid cell the mouse was on
+            // calculates wich gridManager cell the mouse was on
             Vector2 mouse = inputHelper.MousePosition;
 
-            if (!_grid.IsOnGrid(mouse))
+            if (!_gridManager.IsOnGrid(mouse))
             {
                  return;
             }
            
-             Position = _grid.ClosestTileCenter(mouse);
+             Position = _gridManager.ClosestTileCenter(mouse);
 
-            // signal that the player has moved.
+            //* signal that the player has moved.
              OnMoved?.Invoke(this);
 
         }
@@ -58,8 +58,8 @@ namespace Blok3Game.GameObjects
         //     //helper function the converts cell cords into screen/world pixels
         //     // including TileSpacing and size
         //     return new Vector2(
-        //         cell.X * (_field.TileSize + _field.TileSpacing),
-        //         cell.Y * (_field.TileSize + _field.TileSpacing)
+        //         cell.X * (_gridsettings.TileSize + _gridsettings.TileSpacing),
+        //         cell.Y * (_gridsettings.TileSize + _gridsettings.TileSpacing)
         //     );
         // }
     }
