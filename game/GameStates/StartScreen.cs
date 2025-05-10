@@ -37,7 +37,7 @@ public class StartScreen : GameObjectList
     
     public void OnButtonClicked(UIElement element)
     {
-      GameEnvironment.GameStateManager.SwitchToState(GameStateManager.GAME_STATE);
+      GameEnvironment.GameStateManager.SwitchToState(GameStateManager.NAME_INPUT_SCREEN);
      
 
     }

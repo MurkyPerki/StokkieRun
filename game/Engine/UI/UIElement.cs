@@ -8,7 +8,7 @@ namespace Blok3Game.Engine.UI
         Disabled    = 0,
         Normal      = 0,
         Hover       = 1,
-        Pressed     = 1
+        Pressed     = 2
     }
 
     public class UIElement : GameObjectList
