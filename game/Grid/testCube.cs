@@ -13,9 +13,9 @@ public class TestCube : GameObject
     private Texture2D _texture = GameEnvironment.AssetManager.GetSprite("Images/TestCube");
     private Vector2 _mousePosition;
     private GridManager _gridManager;
-    public TestCube(Vector2 Position, GridManager gridManager, WallManager wallManager, int layer = 10, string id = "THE. TEST. CUUUUUUUUUUUUUUUUUUUBE!") : base(layer, id)
+    public TestCube(Vector2 Position, GridManager gridManager, WallPlacer wallPlacer, int layer = 10, string id = "THE. TEST. CUUUUUUUUUUUUUUUUUUUBE!") : base(layer, id)
     {
-        wallManager.OnWallPlaced += PrintConfirmation;
+        wallPlacer.OnWallPlaced += PrintConfirmation;
         _position = Position;
         _gridManager = gridManager;
     }

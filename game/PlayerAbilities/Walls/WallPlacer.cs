@@ -11,7 +11,7 @@ namespace Blok3Game.playerAbilities.Walls;
 
 public enum WallRotation {Horizontal, Vertical}
 
-public class WallManager : GameObject
+public class WallPlacer : GameObject
 {
     // pos
     private Vector2 _position;
@@ -47,7 +47,7 @@ public class WallManager : GameObject
     private GridManager _gridManager;
 
 
-    public WallManager(GridManager gridManager, GameObjectList gameObjectList, int amountOfwallsCanPlace, int layer = 2, string id = "wallManager") : base(layer, id)
+    public WallPlacer(GridManager gridManager, GameObjectList gameObjectList, int amountOfwallsCanPlace, int layer = 2, string id = "wallPlacer") : base(layer, id)
     {   
         _currentTexture = _horizontalTexture;
         _wallCanPlaceAmount = amountOfwallsCanPlace;
@@ -137,10 +137,10 @@ public class WallManager : GameObject
         }
 
         OnWallPlaced?.Invoke();
-        WallManagerManagerLol();
+        WallPlacerManager();
     }
 
-    private void WallManagerManagerLol()
+    private void WallPlacerManager()
     {
         _wallCanPlaceAmount -= 1;
         if(_wallCanPlaceAmount <= 0)
