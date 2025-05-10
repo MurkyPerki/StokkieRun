@@ -30,7 +30,6 @@ namespace BaseProject
 			AssetManager.AudioManager.PlaySong("startscherm 4", true);
 
             GameStateManager.AddGameState(GameStateManager.START_SCREEN, new StartScreen(texture, titleFont, GraphicsDevice));
-            GameStateManager.AddGameState(GameStateManager.NAME_INPUT_SCREEN, new NameInputInscreen(texture, titleFont, GraphicsDevice));
             GameStateManager.AddGameState(GameStateManager.GAME_STATE, new GameState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_JOIN_OR_CREATE_STATE, new LobbyJoinOrCreateState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_CREATE_GAME_STATE, new LobbyCreateGameState());
