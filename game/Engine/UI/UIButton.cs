@@ -8,11 +8,11 @@ using Microsoft.Xna.Framework.Graphics;
 
 public class UIButton : Button
 {
-    private string normalSpritePath = "demo button 1";
-    private string hoverSpritePath = "demo button 1b";
+    private string normalSpritePath = "demo button 2";
+    private string hoverSpritePath = "demo button 2b";
     public event EventHandler Clicked;
 
-    public UIButton(Vector2 position, float scale) : base( position, scale, "demo button 1")
+    public UIButton(Vector2 position, float scale) : base( position, scale, "demo button 2")
     {
         
     }

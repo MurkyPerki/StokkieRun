@@ -32,7 +32,7 @@ public class PlayerInterface : GameObjectList
         Add(moveButton);
 
         actionButton = new UIButton(new Vector2(1300, 200), 2f);
-        actionButton.Text = "ACTION";
+        actionButton.Text = "PLACE WALLS";
         actionButton.Clicked += MainClick;
         Add(actionButton);
 
