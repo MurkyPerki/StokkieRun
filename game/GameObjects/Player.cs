@@ -68,7 +68,13 @@ namespace Blok3Game.GameObjects
 
         public override void HandleInput(InputHelper inputHelper)
         {
+
+             if (_turnManager.CurrentPlayer != this)
+                return;
+                
             base.HandleInput(inputHelper);
+
+           
             
             KeyboardState currentKeyboardState = Keyboard.GetState();
             
