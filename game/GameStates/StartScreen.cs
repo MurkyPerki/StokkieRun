@@ -3,11 +3,12 @@ using System.ComponentModel;
 using System.Net.Mime;
 using Blok3Game.Engine.GameObjects;
 using Blok3Game.Engine.UI;
+using Blok3Game.GameStates;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
-public class StartScreen : GameObjectList
+public class StartScreen : MovableMenuItem
 {
 
     private Texture2D BGtexture;
@@ -31,7 +32,7 @@ public class StartScreen : GameObjectList
     
     public void OnButtonClicked(UIElement element)
     {
-      GameEnvironment.GameStateManager.SwitchToState(GameStateManager.NAME_INPUT_SCREEN);
+      GameEnvironment.GameStateManager.SwitchTo(GameStateManager.NAME_INPUT_SCREEN);
      
 
     }
