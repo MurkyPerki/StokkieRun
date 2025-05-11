@@ -31,8 +31,8 @@ public class GameState : GameObjectList
         _turnManager = new TurnManager(startingAp: 2);
 
         _gridManager = new GridManager(this);
-        _wallManager = new WallManager(_gridManager, this, _turnManager);
-        _playerInterface = new PlayerInterface(_turnManager);
+        _wallManager = new WallManager(_gridManager, this);
+        _playerInterface = new PlayerInterface();
 
         _player1 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
