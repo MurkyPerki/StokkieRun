@@ -37,6 +37,13 @@
 /processorParam:Quality=Best
 /build:Audio/Music/startscherm 4.mp3
 
+#begin Fonts/File.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:Fonts/File.spritefont;Fonts/TitleFont.spritefont
+
 #begin Fonts/SpriteFont.spritefont
 /importer:FontDescriptionImporter
 /processor:FontDescriptionProcessor
@@ -50,23 +57,6 @@
 /processorParam:PremultiplyAlpha=True
 /processorParam:TextureFormat=Compressed
 /build:Fonts/SpriteFont@20px.spritefont
-
-#begin Fonts/TitleFont.spritefont
-/importer:FontDescriptionImporter
-/processor:FontDescriptionProcessor
-#begin Images/Sprites/TestSpeler.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:TextureFormat=Compressed
-/build:Fonts/TitleFont.spritefont
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:Images/Sprites/TestSpeler.png
 
 #begin Images/PlayerAbilities/Walls/HorizontalWall.png
 /importer:TextureImporter
@@ -188,7 +178,7 @@
 /processorParam:TextureFormat=Color
 /build:Images/StartScreen/BackgroundImage.png
 
-#begin Images/StartScreen/StartScreenBG.png
+#begin Images/StartScreen/BackgroundImage.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -198,7 +188,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:Images/StartScreen/StartScreenBG.png
+/build:Images/StartScreen/BackgroundImage.png
 
 #begin Images/TestCube.png
 /importer:TextureImporter
