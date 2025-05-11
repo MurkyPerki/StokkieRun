@@ -4,6 +4,7 @@ using Blok3Game.Engine.Helpers;
 using Blok3Game.Engine.GameObjects;
 using Blok3Game.GameObjects;
 using Blok3Game.Grid;
+using Blok3Game.playerAbilities.Walls;
 
 
 namespace Blok3Game.GameObjects
@@ -11,8 +12,12 @@ namespace Blok3Game.GameObjects
 
     public class Player : SpriteGameObject
     {
-        public event Action OnMoved;
 
+        // Ap left in current player turn get and set
+        public int ActionPoints { get; private set;}
+
+        // this is for whenever the ap changes, you can use this for ui for example
+        public event Action<int> OnApChanged;
 
         private readonly TurnManager _turnManager;
         private readonly GridManager _gridManager; 
@@ -25,44 +30,67 @@ namespace Blok3Game.GameObjects
             _gridManager  = gridManager;
             _turnManager = turnManager;
 
+            // assign this instance to the turn manager 
+            _turnManager.RegisterPlayer(this);
+
             // start position and scaling etc.
             Origin = new Vector2(Sprite.Width, Sprite.Height) * 0.5f;
             Scale = (float)_gridManager.GridSettings.TileSize / Sprite.Width;
 
-            Vector2 startScreen = _gridManager.GridToScreenCoordinates(startCell.ToVector2());
-            Position = _gridManager.ClosestTileCenter(startScreen);
+            Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(startCell.ToVector2()));
         }
 
 
-        private bool IsMyTurn()
+        public void StartTurn(int ap)
         {
-            return _turnManager.GetCurrentPlayer() == this;
+            ActionPoints = ap;
+            OnApChanged?.Invoke(ActionPoints);
         }
 
+
+
+        // just helper, checks cost, removes and acts ap event, also ends turn on zero ap 
+        private bool TrySpendAp(int cost)
+        {
+            if (ActionPoints < cost)
+                return false;
+            
+            ActionPoints -= cost;
+            OnApChanged?.Invoke(ActionPoints);
+
+            if(ActionPoints == 0)
+                _turnManager.EndTurn();
+
+            return true;
+        }
 
         public bool TryMoveTo(Vector2 gridCell)
         {
-            /* only allow when its the players turn and when he has enough AP,
-            also checks if the Cell is empty. and then moves the player. finally spends the AP*/
-            if (_turnManager.GetCurrentPlayer() != this)
+            if(_turnManager.CurrentPlayer != this)
                 return false;
 
-           
-            if (!_turnManager.CanPerform(ActionType.Move))
+            if (!_gridManager.OnTile(gridCell).Equals(GridObject.Empty))
+                return false;
+
+            if (!TrySpendAp(1))
+                return false;
+
+            Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(gridCell));
+                return true;
+        }
+
+        public bool TryPlaceWall(Vector2 gridCell, WallRotation rotation)
+        {
+            if (_turnManager.CurrentPlayer != this)
                 return false;
             
-            if (_gridManager.OnTile(gridCell) != GridObject.Empty)
+            if (!TrySpendAp(1))
                 return false;
 
-          
-            Position = _gridManager.ClosestTileCenter(
-                _gridManager.GridToScreenCoordinates(gridCell)
-            );
-            OnMoved?.Invoke();
-
-            _turnManager.TrySpendAp(ActionType.Move);
             return true;
+
         }
+
 
     }
 }

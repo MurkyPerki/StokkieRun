@@ -5,6 +5,8 @@ using Blok3Game.GameObjects;
 using Blok3Game.Engine.Helpers;
 using Blok3Game.playerAbilities.Walls;
 using Blok3Game.Grid;
+using Microsoft.Xna.Framework.Input;
+using System;
 
 
 
@@ -15,7 +17,7 @@ public class GameState : GameObjectList
 {
     private Player _player1, _player2;
     private GridManager _gridManager;
-    private WallManager _wallManager;
+    private WallPlacer _wallPlacer;
     private PlayerInterface _playerInterface;
 
     // turn
@@ -31,7 +33,7 @@ public class GameState : GameObjectList
         _turnManager = new TurnManager(startingAp: 2);
 
         _gridManager = new GridManager(this);
-        _wallManager = new WallManager(_gridManager, this);
+        _wallPlacer = new WallPlacer(_gridManager, this);
         _playerInterface = new PlayerInterface();
 
         _player1 = new Player(assetName: "Images/Sprites/TestSpeler",
@@ -48,14 +50,16 @@ public class GameState : GameObjectList
 
         _turnManager.RegisterPlayer(_player1);
         _turnManager.RegisterPlayer(_player2);
-    
 
+    
         // add everything to scene
         Add(_gridManager);
         Add(_player1);
         Add(_player2);
-        Add(_wallManager);
+        Add(_wallPlacer);
         Add(_playerInterface);
+
+    
     }
 
 

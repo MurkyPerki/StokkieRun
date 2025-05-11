@@ -2,21 +2,19 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Transactions;
-using Microsoft.Xna.Framework;
 
 namespace Blok3Game.GameObjects
 {
-
-public enum ActionType {Move = 1, PlaceWall = 1}
-
 public class TurnManager
 {
 
     private readonly List<Player> _players = new();
-    private readonly Dictionary<Player, int> _ap = new();
-    private int _currentPlayerIndex = 0;
+    private int _currentPlayerIndex;
     private readonly int _startingAp;
+
+    // using this when we swtich to a new player
+    public event Action<Player> OnTurnChanged;
+
 
 
         public TurnManager(int startingAp)
@@ -27,40 +25,32 @@ public class TurnManager
         public void RegisterPlayer(Player player)
         {
             _players.Add(player);
-            _ap[player] = _startingAp;
         }
 
-        public Player GetCurrentPlayer()
+
+        // getter to see which player is active right neow
+        public Player CurrentPlayer
         {
+           get
+           {
             return _players[_currentPlayerIndex];
+           }
         }
 
-        public bool CanPerform(ActionType cost)
+
+        public void StartFirstTurn()
         {
-            return _ap[GetCurrentPlayer()] >= (int)cost;
+            CurrentPlayer.StartTurn(_startingAp);
+
+            // tells us which player is active on turn start.
+            OnTurnChanged?.Invoke(CurrentPlayer);
         }
 
-        public bool TrySpendAp(ActionType cost)
-        {
-            if (!CanPerform(cost)) 
-            {
-                return false;
-            }
-
-            _ap[GetCurrentPlayer()] -= (int)cost;
-
-            if (_ap[GetCurrentPlayer()] <= 0)
-            {
-                EndTurn();
-            }
-
-            return true;
-        }
-
-        private void EndTurn()
+        public void EndTurn()
         {
             _currentPlayerIndex = (_currentPlayerIndex + 1) % _players.Count;
-            _ap[GetCurrentPlayer()] = _startingAp; // reset ap
+            CurrentPlayer.StartTurn(_startingAp);
+            OnTurnChanged?.Invoke(CurrentPlayer);
         }
 
 
