@@ -10,7 +10,7 @@ namespace Blok3Game.GameObjects
 
     public class Player : SpriteGameObject
     {
-        public event Action<Player> OnMoved;
+        public event Action OnMoved;
         private readonly GridSettings _gridsettings;
         private readonly GridManager _gridManager; 
         private TurnManager turnManager;
@@ -33,51 +33,16 @@ namespace Blok3Game.GameObjects
 
         private bool IsMyTurn()
         {
-            if (this.turnManager.GetCurrentPlayer() == this)
-            {
-                return true;
-            }
-            else 
-            {
-                return false;
-            }
-
+            return _turns.GetCurrentPlayer() == this;
         }
 
         public override void HandleInput(InputHelper inputHelper)
         {
             
-            // only work on a new mouse click/input
-            if (!inputHelper.MouseLeftButtonPressed) 
-            {
-                return;  
-            }
-                
-  
-            // calculates wich gridManager cell the mouse was on
-            Vector2 mouse = inputHelper.MousePosition;
-
-            if (!_gridManager.IsOnGrid(mouse))
-            {
-                 return;
-            }
-           
-             Position = _gridManager.ClosestTileCenter(mouse);
-
-            //* signal that the player has moved.
-             OnMoved?.Invoke(this);
-
+            
         }
 
-        // private Vector2 CellToWorld(Point cell)
-        // {
-        //     //helper function the converts cell cords into screen/world pixels
-        //     // including TileSpacing and size
-        //     return new Vector2(
-        //         cell.X * (_gridsettings.TileSize + _gridsettings.TileSpacing),
-        //         cell.Y * (_gridsettings.TileSize + _gridsettings.TileSpacing)
-        //     );
-        // }
+      
     }
 }
 
