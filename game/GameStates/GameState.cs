@@ -29,6 +29,7 @@ public class GameState : GameObjectList
     {
         //TODO: Start with your game here.
 
+
         // adjust int for amount of ap points
         _turnManager = new TurnManager(startingAp: 2);
 
@@ -59,9 +60,9 @@ public class GameState : GameObjectList
         Add(_wallPlacer);
         Add(_playerInterface);
 
+
     
     }
-
 
     public override void HandleInput(InputHelper inputHelper)
     {
@@ -69,6 +70,7 @@ public class GameState : GameObjectList
         base.HandleInput(inputHelper);
     
     }   
+
     
 }
 
