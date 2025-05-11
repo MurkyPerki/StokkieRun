@@ -13,12 +13,14 @@ namespace Blok3Game.GameObjects
         public event Action<Player> OnMoved;
         private readonly GridSettings _gridsettings;
         private readonly GridManager _gridManager; 
+        private TurnManager turnManager;
         
 
-        public Player(string assetName, GridManager gridManager,  Point startCell, int layer = 1) : base(assetName, layer)
+        public Player(string assetName, GridManager gridManager,  Point startCell, TurnManager turnManager, int layer = 1) : base(assetName, layer)
         {
             _gridsettings = gridManager.GridSettings;
             _gridManager  = gridManager;
+            this.turnManager = turnManager;
 
             // start position and scaling etc.
             Origin = new Vector2(Sprite.Width, Sprite.Height) * 0.5f;
@@ -26,6 +28,20 @@ namespace Blok3Game.GameObjects
 
             Vector2 startScreen = _gridManager.GridToScreenCoordinates(startCell.ToVector2());
             Position = _gridManager.ClosestTileCenter(startScreen);
+        }
+
+
+        private bool IsMyTurn()
+        {
+            if (this.turnManager.GetCurrentPlayer() == this)
+            {
+                return true;
+            }
+            else 
+            {
+                return false;
+            }
+
         }
 
         public override void HandleInput(InputHelper inputHelper)

@@ -5,7 +5,7 @@ using Blok3Game.GameObjects;
 using Blok3Game.Engine.Helpers;
 using Blok3Game.playerAbilities.Walls;
 using Blok3Game.Grid;
-using Stokkies.TurnSystem;
+
 
 
 
@@ -18,50 +18,37 @@ public class GameState : GameObjectList
     private WallManager _wallManager;
     private PlayerInterface _playerInterface;
 
-    // turn and input
-    private InputHandler _inputHandler;
+    // turn
     private TurnManager _turnManager;
     
 
-    // these are so you have a refrence for ui 
-    public InputHandler InputHandler {get{return _inputHandler;}}
-    public  TurnManager TurnManager {get{return _turnManager;}}
-
+   
     public GameState() : base()
     {
         //TODO: Start with your game here.
 
+        // adjust int for amount of ap points
+        _turnManager = new TurnManager(startingAp: 2);
+
         _gridManager = new GridManager(this);
+        _wallManager = new WallManager(_gridManager, this, _turnManager);
+        _playerInterface = new PlayerInterface(_turnManager);
 
         _player1 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
         new Point(5, 5),
+        _turnManager,
         layer: 1);
 
         _player2 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
-        new Point(8, 5), 
+        new Point(8, 5),
+        _turnManager, 
         layer: 1);
 
-         _wallManager = new WallManager(_gridManager, this);
-         
-         _playerInterface = new PlayerInterface();    
-        
-         // adjust int for amount of ap points
-         _turnManager = new TurnManager(p1MaxAp: 2, p2MaxAp: 2);
-
-        // AP events
-        _player1.OnMoved += OnPlayerMoved;
-        _player2.OnMoved += OnPlayerMoved;
-        _wallManager.OnWallPlaced += OnWallPlaced;
-
-        _inputHandler = new InputHandler(
-             _turnManager,
-             _player1,
-             _player2,
-             _wallManager,
-             _playerInterface);
-
+        _turnManager.RegisterPlayer(_player1);
+        _turnManager.RegisterPlayer(_player2);
+    
 
         // add everything to scene
         Add(_gridManager);
@@ -72,26 +59,10 @@ public class GameState : GameObjectList
     }
 
 
-    private void OnPlayerMoved(Player mover)
-    {
-        _turnManager.TrySpendAp(ActionType.Move);
-    }
-
-    private void OnWallPlaced()
-    {
-       _turnManager.TrySpendAp(ActionType.PlaceWall);
-
-        // reset move mode for next playa
-       _inputHandler.ActivateMoveMode();
-
-       //! maybe force end turn??
-    }
-
-
     public override void HandleInput(InputHelper inputHelper)
     {
      
-        _inputHandler.HandleAll(inputHelper);
+        base.HandleInput(inputHelper);
     
     }   
     
