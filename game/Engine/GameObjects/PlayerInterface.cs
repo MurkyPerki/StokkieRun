@@ -15,6 +15,7 @@ public class PlayerInterface : GameObjectList
     private GridManager _gridManager;
     private TurnManager _turnmanager;
     private GameObjectList _gameObjectList;
+    private WallPlacer wallPlacer;
     private UIButton moveButton;
     private UIButton actionButton;
 
@@ -106,6 +107,12 @@ public class PlayerInterface : GameObjectList
         downButton.Visible = false;
         leftButton.Visible = false;
         rightButton.Visible = false;
+
+        if(wallPlacer != null)
+        {
+            _gameObjectList.Remove(wallPlacer);
+            wallPlacer = null;
+        }
     }
 
     private void WallClick(object sender, EventArgs e)
@@ -118,12 +125,15 @@ public class PlayerInterface : GameObjectList
         leftButton.Visible = false;
         rightButton.Visible = false;
 
-        var wallPlacer = new WallPlacer(_gridManager, _gameObjectList);
+        wallPlacer = new WallPlacer(_gridManager, _gameObjectList);
     wallPlacer.OnWallPlaced += () =>
     {
         moveButton.Visible = true;
         actionButton.Visible = true;
         backButton.Visible = false;
+
+        wallPlacer = null;
+        _turnmanager.EndTurn();
     };
 
     _gameObjectList.Add(wallPlacer);
