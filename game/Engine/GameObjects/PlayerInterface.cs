@@ -8,6 +8,8 @@ using Microsoft.Xna.Framework.Graphics;
 public class PlayerInterface : GameObjectList
 {
     private bool player1Turn = true;
+    private bool isPlacingWalls = false;
+    public bool IsPlacingWalls => isPlacingWalls;
     private UIButton moveButton;
     private UIButton actionButton;
 
@@ -33,7 +35,7 @@ public class PlayerInterface : GameObjectList
 
         actionButton = new UIButton(new Vector2(1300, 200), 2f);
         actionButton.Text = "PLACE WALLS";
-        actionButton.Clicked += MainClick;
+        actionButton.Clicked += WallClick;
         Add(actionButton);
 
         backButton = new UIButton(new Vector2(1000, 600), 2f);
@@ -92,6 +94,21 @@ public class PlayerInterface : GameObjectList
         downButton.Visible = false;
         leftButton.Visible = false;
         rightButton.Visible = false;
+    }
+
+    private void WallClick(object sender, EventArgs e)
+    {
+        isPlacingWalls = !isPlacingWalls;
+
+        moveButton.Visible = false;
+        actionButton.Visible = false;
+        backButton.Visible = true;
+        upButton.Visible = false;
+        downButton.Visible = false;
+        leftButton.Visible = false;
+        rightButton.Visible = false;
+        
+
     }
 
     private void DirectionClick(object sender, EventArgs e) //When you choose an action that ends your turn

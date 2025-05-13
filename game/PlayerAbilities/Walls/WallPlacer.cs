@@ -46,8 +46,10 @@ public class WallPlacer : GameObject
     private GameObjectList _gameObjectList;
     private GridManager _gridManager;
 
+    private PlayerInterface _playerInterface;
 
-    public WallPlacer(GridManager gridManager, GameObjectList gameObjectList, int amountOfwallsCanPlace, int layer = 2, string id = "wallPlacer") : base(layer, id)
+
+    public WallPlacer(GridManager gridManager, GameObjectList gameObjectList, PlayerInterface playerInterface, int amountOfwallsCanPlace, int layer = 2, string id = "wallPlacer") : base(layer, id)
     {   
         _currentTexture = _horizontalTexture;
         _wallCanPlaceAmount = amountOfwallsCanPlace;
@@ -55,6 +57,7 @@ public class WallPlacer : GameObject
         //references 
         _gridManager = gridManager;
         _gameObjectList = gameObjectList;
+        _playerInterface = playerInterface;
     }
 
     public override void Update(GameTime gameTime)
@@ -79,6 +82,8 @@ public class WallPlacer : GameObject
 
     public override void HandleInput(InputHelper inputHelper)
     {
+        //if (!_playerInterface.IsPlacingWalls) return;
+
         _mousePosition = inputHelper.MousePosition;
         _currentMouseState = inputHelper.CurrentMouseState;
         _previousMouseState = inputHelper.PreviousMouseState;

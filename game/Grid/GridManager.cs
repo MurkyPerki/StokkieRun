@@ -15,13 +15,13 @@ public class GridManager : GameObject
 
     private WallPlacer _wallPlacer;
 
-    public GridManager(GameObjectList gameObjectList)
+    public GridManager(GameObjectList gameObjectList, PlayerInterface playerInterface)
     {
         //Variables
         _coordinateOffSet = new (_gridSettings.TileSize/4 + _gridSettings.TileSpacing/4);
 
         //wallPlacer
-        _wallPlacer = new WallPlacer(this, gameObjectList, 2);
+        _wallPlacer = new WallPlacer(this, gameObjectList, playerInterface, 2);
         gameObjectList.Add(_wallPlacer);
 
         //grid drawing

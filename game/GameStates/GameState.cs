@@ -20,7 +20,7 @@ public class GameState : GameObjectList
     {
         //TODO: Start with your game here.
         //Add(new GridManager(this));
-        GridManager gridManager = new GridManager(this);
+        GridManager gridManager = new GridManager(this, playerInterface);
         Add(gridManager);
 
         _player1 = new Player
