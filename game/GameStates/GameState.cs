@@ -1,11 +1,14 @@
 ﻿
 ﻿using Microsoft.Xna.Framework;
 using Blok3Game.Engine.GameObjects;
-using Microsoft.Xna.Framework.Graphics;
 using Blok3Game.GameObjects;
 using Blok3Game.Engine.Helpers;
 using Blok3Game.playerAbilities.Walls;
 using Blok3Game.Grid;
+using Microsoft.Xna.Framework.Input;
+using System;
+
+
 
 
 namespace Blok3Game.GameStates;
@@ -13,12 +16,22 @@ namespace Blok3Game.GameStates;
 public class GameState : GameObjectList
 {
     private Player _player1, _player2;
-    private bool _player1Turn = true;
-    private PlayerInterface playerInterface;
+    private GridManager _gridManager;
+    private WallPlacer _wallPlacer;
+    private PlayerInterface _playerInterface;
 
+    // turn
+    private TurnManager _turnManager;
+    
+
+   
     public GameState() : base()
     {
         //TODO: Start with your game here.
+
+
+        // adjust int for amount of ap points
+        _turnManager = new TurnManager(startingAp: 2);
         //Add(new GridManager(this));
 
         playerInterface = new PlayerInterface();    
@@ -45,13 +58,21 @@ public class GameState : GameObjectList
             layer: 1
         );
 
-        _player1.OnMoved += Player1Moved;
-        _player2.OnMoved += Player2Moved;
+       
 
-        // add players to scene
+        _turnManager.RegisterPlayer(_player1);
+        _turnManager.RegisterPlayer(_player2);
+
+    
+        // add everything to scene
+        Add(_gridManager);
         Add(_player1);
         Add(_player2);
+        Add(_wallPlacer);
+        Add(_playerInterface);
 
+
+    
         Vector2 player1GridPos = gridManager.ScreenToGridCoordinates(_player1.Position);
         Vector2 player2GridPos = gridManager.ScreenToGridCoordinates(_player2.Position);
 
@@ -59,11 +80,12 @@ public class GameState : GameObjectList
         gridManager.AddToGrid(player2GridPos, GridObject.Player2);
     }
 
-
-    private void Player1Moved(Player mover)
+    public override void HandleInput(InputHelper inputHelper)
     {
-        _player1Turn = false;
-    }
+     
+        base.HandleInput(inputHelper);
+    
+    }   
 
     private void Player2Moved(Player mover)
     {

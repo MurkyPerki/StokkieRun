@@ -9,7 +9,7 @@ public class GridManager : GameObject
     //gridMap
     private GridObject[,] _gridMap;
     public GridObject[,] GridMap => _gridMap;
-    private GridSettings _gridSettings = new();
+    public readonly GridSettings GridSettings = new();
 
     private Vector2 _coordinateOffSet;
 
@@ -18,17 +18,17 @@ public class GridManager : GameObject
     public GridManager(GameObjectList gameObjectList, PlayerInterface playerInterface)
     {
         //Variables
-        _coordinateOffSet = new (_gridSettings.TileSize/4 + _gridSettings.TileSpacing/4);
+        _coordinateOffSet = new (GridSettings.TileSize/4 + GridSettings.TileSpacing/4);
 
         //wallPlacer
         _wallPlacer = new WallPlacer(this, gameObjectList, playerInterface, 1);
         gameObjectList.Add(_wallPlacer);
 
         //grid drawing
-        TileMapConstructor.ConstructTileMap(gameObjectList, _gridSettings);
+        TileMapConstructor.ConstructTileMap(gameObjectList, GridSettings);
 
         //initializing grid map
-        _gridMap = new GridObject[_gridSettings.GridSize * 2 + 1 ,_gridSettings.GridSize * 2 + 1];
+        _gridMap = new GridObject[GridSettings.GridSize * 2 + 1 ,GridSettings.GridSize * 2 + 1];
 
         // // TESTCUBE
         // gameObjectList.Add(new TestCube(
@@ -46,17 +46,17 @@ public class GridManager : GameObject
 
     public Vector2 GridToScreenCoordinates(Vector2 gridCoords)
     {
-        return gridCoords * (_gridSettings.TotalTileSize/2) + _gridSettings.GridOrigin;
+        return gridCoords * (GridSettings.TotalTileSize/2) + GridSettings.GridOrigin;
     }
 
     public Vector2 ScreenToGridCoordinates(Vector2 screenCoords)
     {
-        screenCoords = ScreenCoordinateCorrection(screenCoords + _coordinateOffSet) - _gridSettings.GridOrigin;
+        screenCoords = ScreenCoordinateCorrection(screenCoords + _coordinateOffSet) - GridSettings.GridOrigin;
 
         Vector2 gridCoords = new()
         {
-            X = (int)Math.Floor(screenCoords.X / (_gridSettings.TotalTileSize / 2)),
-            Y = (int)Math.Floor(screenCoords.Y / (_gridSettings.TotalTileSize / 2))
+            X = (int)Math.Floor(screenCoords.X / (GridSettings.TotalTileSize / 2)),
+            Y = (int)Math.Floor(screenCoords.Y / (GridSettings.TotalTileSize / 2))
         };
 
         return gridCoords;
@@ -65,29 +65,29 @@ public class GridManager : GameObject
     public Vector2 ClosestIntersection(Vector2 screenCoords)
     {
         screenCoords += _coordinateOffSet * 2;
-        screenCoords -= _gridSettings.GridOrigin;
+        screenCoords -= GridSettings.GridOrigin;
 
         Vector2 gridCoords = new()
         {
-            X = (int)Math.Floor(screenCoords.X / _gridSettings.TotalTileSize),
-            Y = (int)Math.Floor(screenCoords.Y / _gridSettings.TotalTileSize)
+            X = (int)Math.Floor(screenCoords.X / GridSettings.TotalTileSize),
+            Y = (int)Math.Floor(screenCoords.Y / GridSettings.TotalTileSize)
         };
 
-        Vector2 IntersectionScreenCoords = gridCoords * _gridSettings.TotalTileSize + _gridSettings.GridOrigin;
+        Vector2 IntersectionScreenCoords = gridCoords * GridSettings.TotalTileSize + GridSettings.GridOrigin;
 
         return ScreenCoordinateCorrection(IntersectionScreenCoords);
     }
 
     public Vector2 ClosestTileCenter(Vector2 screenCoords)
     {
-        screenCoords -= _gridSettings.GridOrigin;
+        screenCoords -= GridSettings.GridOrigin;
         Vector2 gridCoords = new()
         {
-            X = (int)Math.Floor(screenCoords.X / _gridSettings.TotalTileSize),
-            Y = (int)Math.Floor(screenCoords.Y / _gridSettings.TotalTileSize)
+            X = (int)Math.Floor(screenCoords.X / GridSettings.TotalTileSize),
+            Y = (int)Math.Floor(screenCoords.Y / GridSettings.TotalTileSize)
         };
 
-        Vector2 CenterTileScreenCoords = (gridCoords * _gridSettings.TotalTileSize) + new Vector2(_gridSettings.TotalTileSize/2) + _gridSettings.GridOrigin;
+        Vector2 CenterTileScreenCoords = (gridCoords * GridSettings.TotalTileSize) + new Vector2(GridSettings.TotalTileSize/2) + GridSettings.GridOrigin;
 
         return ScreenCoordinateCorrection(CenterTileScreenCoords);
     }
@@ -95,26 +95,26 @@ public class GridManager : GameObject
     //corrects coordinates to be inside the playable grid
     private Vector2 ScreenCoordinateCorrection(Vector2 screenCoordinates)
     {   
-        Vector2 GridMaxBorderCoords = new Vector2(_gridSettings.GridScreenSize) + _gridSettings.GridOrigin;
+        Vector2 GridMaxBorderCoords = new Vector2(GridSettings.GridScreenSize) + GridSettings.GridOrigin;
       
         //X
         if(screenCoordinates.X > GridMaxBorderCoords.X) {screenCoordinates.X = GridMaxBorderCoords.X;}
-        else if(screenCoordinates.X < _gridSettings.GridOrigin.X) {screenCoordinates.X = _gridSettings.GridOrigin.X;}
+        else if(screenCoordinates.X < GridSettings.GridOrigin.X) {screenCoordinates.X = GridSettings.GridOrigin.X;}
 
         //Y
         if(screenCoordinates.Y > GridMaxBorderCoords.Y) {screenCoordinates.Y = GridMaxBorderCoords.Y;}
-        else if(screenCoordinates.Y < _gridSettings.GridOrigin.Y) {screenCoordinates.Y = _gridSettings.GridOrigin.Y;}
+        else if(screenCoordinates.Y < GridSettings.GridOrigin.Y) {screenCoordinates.Y = GridSettings.GridOrigin.Y;}
 
         return screenCoordinates;
     }
 
     public Vector2 ScreenCoordinateCorrection(Vector2 screenCoordinates, Vector2 borderSize)
     {   
-        Vector2 availableGridMaxCoords = new (_gridSettings.GridScreenSize - _gridSettings.TotalTileSize * borderSize.X, _gridSettings.GridScreenSize - _gridSettings.TotalTileSize * borderSize.Y);
-        Vector2 availableGridMinCoords = new (_gridSettings.TotalTileSize * borderSize.X, _gridSettings.TotalTileSize * borderSize.Y);
+        Vector2 availableGridMaxCoords = new (GridSettings.GridScreenSize - GridSettings.TotalTileSize * borderSize.X, GridSettings.GridScreenSize - GridSettings.TotalTileSize * borderSize.Y);
+        Vector2 availableGridMinCoords = new (GridSettings.TotalTileSize * borderSize.X, GridSettings.TotalTileSize * borderSize.Y);
 
-        availableGridMaxCoords += _gridSettings.GridOrigin;
-        availableGridMinCoords += _gridSettings.GridOrigin;
+        availableGridMaxCoords += GridSettings.GridOrigin;
+        availableGridMinCoords += GridSettings.GridOrigin;
 
         //X
         if(screenCoordinates.X > availableGridMaxCoords.X) {screenCoordinates.X = availableGridMaxCoords.X;}
@@ -131,12 +131,12 @@ public class GridManager : GameObject
     {
         bool IsOnGrid = true;
         //X
-        if (screenCoordinates.X > _gridSettings.GridScreenSize + _gridSettings.GridOrigin.X || 
-            screenCoordinates.X < _gridSettings.GridOrigin.X) 
+        if (screenCoordinates.X > GridSettings.GridScreenSize + GridSettings.GridOrigin.X || 
+            screenCoordinates.X < GridSettings.GridOrigin.X) 
             {IsOnGrid = false;}
         //Y
-        else if (screenCoordinates.Y > _gridSettings.GridScreenSize + _gridSettings.GridOrigin.Y || 
-            screenCoordinates.Y < _gridSettings.GridOrigin.Y) 
+        else if (screenCoordinates.Y > GridSettings.GridScreenSize + GridSettings.GridOrigin.Y || 
+            screenCoordinates.Y < GridSettings.GridOrigin.Y) 
             {IsOnGrid = false;}
             
         return IsOnGrid;
