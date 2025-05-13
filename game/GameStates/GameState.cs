@@ -17,7 +17,6 @@ public class GameState : GameObjectList
 {
     private Player _player1, _player2;
     private GridManager _gridManager;
-    private WallPlacer _wallPlacer;
     private PlayerInterface _playerInterface;
 
     // turn
@@ -32,9 +31,7 @@ public class GameState : GameObjectList
 
         // adjust int for amount of ap points
         _turnManager = new TurnManager(startingAp: 2);
-
         _gridManager = new GridManager(this);
-        _wallPlacer = new WallPlacer(_gridManager, this);
         _playerInterface = new PlayerInterface();
 
         _player1 = new Player(assetName: "Images/Sprites/TestSpeler",
@@ -57,7 +54,6 @@ public class GameState : GameObjectList
         Add(_gridManager);
         Add(_player1);
         Add(_player2);
-        Add(_wallPlacer);
         Add(_playerInterface);
 
 
