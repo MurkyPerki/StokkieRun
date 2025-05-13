@@ -32,7 +32,6 @@ public class GameState : GameObjectList
 
         // adjust int for amount of ap points
         _turnManager = new TurnManager(startingAp: 2);
-
         _gridManager = new GridManager(this);
         _playerInterface = new PlayerInterface();
 
