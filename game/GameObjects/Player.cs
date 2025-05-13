@@ -20,10 +20,13 @@ namespace Blok3Game.GameObjects
 
         // this is for whenever the ap changes, you can use this for ui for example
         public event Action<int> OnApChanged;
+        public string Name {get; set; } = "PLAYER";
 
         private readonly TurnManager _turnManager;
         private readonly GridManager _gridManager; 
         private KeyboardState previousKeyboardState;
+
+        
         
 
         public Player(string assetName, GridManager gridManager,  Point startCell, TurnManager turnManager, int layer = 1) : base(assetName, layer)
