@@ -148,6 +148,11 @@ public class PlayerInterface : GameObjectList
         UIButton clickedButton = sender as UIButton;
         Vector2 movement = Vector2.Zero;
 
+        if(_currentPlayer == _turnmanager.CurrentPlayer)
+        {
+
+
+
         if (clickedButton == upButton)
             movement = new Vector2(0, -1);
         else if (clickedButton == downButton)
@@ -158,6 +163,8 @@ public class PlayerInterface : GameObjectList
             movement = new Vector2(1, 0);
 
         TryMovePlayer(movement);
+
+        }
 
         moveButton.Visible = true;
         actionButton.Visible = true;
@@ -198,6 +205,7 @@ public class PlayerInterface : GameObjectList
     private void HandleTurnChanged(Player current)
     {
         UpdateCurrentPlayerText();
+        _currentPlayer = current;
     }
 
     public override void Reset()
