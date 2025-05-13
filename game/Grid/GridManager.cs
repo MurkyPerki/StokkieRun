@@ -13,22 +13,24 @@ public class GridManager : GameObject
 
     private Vector2 _coordinateOffSet;
 
-    private WallPlacer _wallPlacer;
+    //private WallPlacer _wallPlacer;
 
     public GridManager(GameObjectList gameObjectList)
     {
         //Variables
         _coordinateOffSet = new (GridSettings.TileSize/4 + GridSettings.TileSpacing/4);
 
-        //wallPlacer
-        _wallPlacer = new WallPlacer(this, gameObjectList, 2);
-        gameObjectList.Add(_wallPlacer);
+        
 
         //grid drawing
         TileMapConstructor.ConstructTileMap(gameObjectList, GridSettings);
 
         //initializing grid map
         _gridMap = new GridObject[GridSettings.GridSize * 2 + 1 ,GridSettings.GridSize * 2 + 1];
+
+        // //wallPlacer
+        // _wallPlacer = new WallPlacer(this, gameObjectList, 2);
+        // gameObjectList.Add(_wallPlacer);
 
         // // TESTCUBE
         // gameObjectList.Add(new TestCube(
