@@ -30,7 +30,7 @@ public class PlayerInterface : GameObjectList
         _gameObjectList = gameObjectList;
 
         currentPlayer = new TextGameObject("Fonts/TitleFont", 0, "turn");
-        currentPlayer.Text = NameInputInscreen.playerName;
+        currentPlayer.Text = player1Turn ? NameInputInscreen.playerName : "PLAYER 2";
         currentPlayer.Position = new Vector2(1000, 50);
         Add(currentPlayer);
 
@@ -135,13 +135,12 @@ public class PlayerInterface : GameObjectList
         rightButton.Visible = false;
         player1Turn = !player1Turn;
 
-         currentPlayer.Text = player1Turn ? "PLAYER 1" : "PLAYER 2";
+         currentPlayer.Text = player1Turn ? NameInputInscreen.playerName : "PLAYER 2";
 
     }
 
     public override void HandleInput(InputHelper inputHelper)
     {
-        currentPlayer.Text = NameInputInscreen.playerName;
         base.HandleInput(inputHelper);
     }
 
