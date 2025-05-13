@@ -51,7 +51,7 @@ public class GameState : GameObjectList
 
         _turnManager.RegisterPlayer(_player1);
         _turnManager.RegisterPlayer(_player2);
-         _playerInterface = new PlayerInterface(_gridManager, this, _turnManager);
+         _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
 
     
         // add everything to scene
