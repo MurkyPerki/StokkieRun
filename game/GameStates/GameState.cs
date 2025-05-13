@@ -27,7 +27,7 @@ public class GameState : GameObjectList
         (
             assetName: "Images/Sprites/TestSpeler",
             field: new GridSettings(),
-            startCell: new Point(50, 80),
+            startCell: new Point(11, 0),
             gridManager: gridManager,
             layer: 1
         );
@@ -36,7 +36,7 @@ public class GameState : GameObjectList
         (
             assetName: "Images/Sprites/TestSpeler",
             field: new GridSettings(),
-            startCell: new Point(40, 40),
+            startCell: new Point(11, 21),
             gridManager: gridManager,
             layer: 1
         );
