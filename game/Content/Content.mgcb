@@ -42,7 +42,10 @@
 /processor:FontDescriptionProcessor
 /processorParam:PremultiplyAlpha=True
 /processorParam:TextureFormat=Compressed
-/build:Fonts/File.spritefont;Fonts/TitleFont.spritefont
+/build:Fonts/TitleFont.spritefont
+
+
+
 
 #begin Fonts/SpriteFont.spritefont
 /importer:FontDescriptionImporter

@@ -21,7 +21,7 @@ public class PlayerInterface : GameObjectList
    
     public PlayerInterface() : base() 
     { //here I create instances of all buttons, will refactor it asap because its a long stretch of code now
-        currentPlayer = new TextGameObject("Fonts/Spritefont", 0, "turn");
+        currentPlayer = new TextGameObject("Fonts/TitleFont", 0, "turn");
         currentPlayer.Text = NameInputInscreen.playerName;
         currentPlayer.Position = new Vector2(1000, 50);
         Add(currentPlayer);
