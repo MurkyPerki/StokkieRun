@@ -24,17 +24,15 @@ public class GridSettings
     public readonly int NumTilesPerRow = 16; //doesnt do anything yet
 
     //Grid settings
-    public readonly Vector2 GridOrigin = new (50, 50); // also doesnt do anything yet :)
+    public readonly Vector2 GridOrigin = new (50, 50); // Does something now :)
     public readonly int GridSize = 11; //in tiles
     public readonly int TileSpacing = 3;
     public readonly int BorderSize = 0;
     
-
     //Tile settings
     public readonly int TileSize = 64;
     public readonly int PixelPerTile = 32;
     
-
     //auto
     public int TotalTileSize;
     public int GridScreenSize;

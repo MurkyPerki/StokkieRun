@@ -13,13 +13,16 @@ public class GridManager : GameObject
 
     private Vector2 _coordinateOffSet;
 
+    private WallPlacer _wallPlacer;
+
     public GridManager(GameObjectList gameObjectList)
     {
         //Variables
         _coordinateOffSet = new (_gridSettings.TileSize/4 + _gridSettings.TileSpacing/4);
 
-        //wallManager
-        gameObjectList.Add(new WallManager(this, gameObjectList, 2));
+        //wallPlacer
+        _wallPlacer = new WallPlacer(this, gameObjectList, 2);
+        gameObjectList.Add(_wallPlacer);
 
         //grid drawing
         TileMapConstructor.ConstructTileMap(gameObjectList, _gridSettings);
@@ -30,7 +33,8 @@ public class GridManager : GameObject
         // // TESTCUBE
         // gameObjectList.Add(new TestCube(
         //       GridToScreenCoordinates(new Vector2(0,0)),
-        //       this
+        //       this,
+        //       _wallPlacer
         //   ));
     }
 
@@ -138,8 +142,6 @@ public class GridManager : GameObject
         return IsOnGrid;
     }
 
-
-
     //kinda useless
     public GridObject OnTile(Vector2 gridCoord)
     {
@@ -153,10 +155,27 @@ public class GridManager : GameObject
         }
     }
 
+
     public void MoveTo(Vector2 currentGridCoords, Vector2 newGridCoords)
     {
         _gridMap[(int)newGridCoords.X, (int)newGridCoords.Y] = _gridMap[(int)currentGridCoords.X, (int)currentGridCoords.Y];
         _gridMap[(int)currentGridCoords.X, (int)currentGridCoords.Y] = GridObject.Empty;
     }
+
+    public bool IsWallBetween(Vector2 fromGridPos, Vector2 toGridPos)
+    {
+        Vector2 diff = toGridPos - fromGridPos;
+
+        // make sure positions are 2 units apart in one direction only
+        if ((Math.Abs(diff.X) == 2 && diff.Y == 0) || (Math.Abs(diff.Y) == 2 && diff.X == 0))
+        {
+            // wall position is halfway between
+            Vector2 wallPos = fromGridPos + diff * 0.5f;
+            return OnTile(wallPos) == GridObject.Wall;
+        }
+
+        return false;
+    }
+
 
 }

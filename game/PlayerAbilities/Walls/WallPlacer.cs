@@ -1,3 +1,4 @@
+using System;
 using Blok3Game.Engine.GameObjects;
 using Blok3Game.Engine.Helpers;
 using Blok3Game.Grid;
@@ -8,11 +9,10 @@ using Microsoft.Xna.Framework.Input;
 
 namespace Blok3Game.playerAbilities.Walls;
 
+public enum WallRotation {Horizontal, Vertical}
 
-public class WallManager : GameObject
+public class WallPlacer : GameObject
 {
-    private enum WallRotation {Horizontal, Vertical}
-
     // pos
     private Vector2 _position;
     private Vector2 _gridPosition;
@@ -32,6 +32,8 @@ public class WallManager : GameObject
     private int _wallCanPlaceAmount;
     private bool _validWallLocation = false;
 
+    public event Action OnWallPlaced;
+
     private Vector2 _borderParameters;
     private Vector2 _horizontalWallBorder = new (2,2);
     private Vector2 _verticalWallBorder = new (2,3);
@@ -45,7 +47,7 @@ public class WallManager : GameObject
     private GridManager _gridManager;
 
 
-    public WallManager(GridManager gridManager, GameObjectList gameObjectList, int amountOfwallsCanPlace, int layer = 2, string id = "wallManager") : base(layer, id)
+    public WallPlacer(GridManager gridManager, GameObjectList gameObjectList, int amountOfwallsCanPlace, int layer = 2, string id = "wallPlacer") : base(layer, id)
     {   
         _currentTexture = _horizontalTexture;
         _wallCanPlaceAmount = amountOfwallsCanPlace;
@@ -58,8 +60,8 @@ public class WallManager : GameObject
     public override void Update(GameTime gameTime)
     {
         _borderParameters = _rotation == WallRotation.Horizontal ? _horizontalWallBorder : _verticalWallBorder;
-        _mousePosition = _gridManager.ScreenCoordinateCorrection(_mousePosition, _borderParameters);
-        _position = _gridManager.ClosestIntersection(_mousePosition);
+        _position = _gridManager.ScreenCoordinateCorrection(_mousePosition, _borderParameters);
+        _position = _gridManager.ClosestIntersection(_position);
         _gridPosition = _gridManager.ScreenToGridCoordinates(_position);
 
         CheckIfValidWallLocation();
@@ -95,6 +97,7 @@ public class WallManager : GameObject
     {
         _validWallLocation = false;
 
+        //Check if grid nodes are free
         if(_gridManager.OnTile(_gridPosition) == GridObject.Empty)
         {
             if (_rotation == WallRotation.Horizontal)
@@ -111,31 +114,33 @@ public class WallManager : GameObject
                    _validWallLocation = true;
             }
         }
+
+        //Check if inside The grid
+        _validWallLocation = _gridManager.IsOnGrid(_mousePosition);
     }
 
     private void PlaceWall()
     {
+        _gameObjectList.Add(new WallSprite(_position, _rotation, 1, "VerticalWall"));
+        _gridManager.AddToGrid(_gridPosition, GridObject.Wall);
+
         if (_rotation == WallRotation.Horizontal)
         {
-            _gameObjectList.Add(new HorizontalWall(_position, 1, "HorizontalWall"));
-            _gridManager.AddToGrid(_gridPosition, GridObject.Wall);
             _gridManager.AddToGrid(_gridPosition + new Vector2(-1, 0), GridObject.Wall);
-            _gridManager.AddToGrid(_gridPosition + new Vector2(1, 0), GridObject.Wall);
-            
+            _gridManager.AddToGrid(_gridPosition + new Vector2(1, 0), GridObject.Wall);  
         }
 
         else if (_rotation == WallRotation.Vertical)
         {
-            _gameObjectList.Add(new VerticalWall(_position, 1, "VerticalWall"));
-            _gridManager.AddToGrid(_gridPosition, GridObject.Wall);
             _gridManager.AddToGrid(_gridPosition + new Vector2(0, -1), GridObject.Wall);
             _gridManager.AddToGrid(_gridPosition + new Vector2(0, 1), GridObject.Wall);
         }
 
-        WallManagerManagerLol();
+        OnWallPlaced?.Invoke();
+        WallPlacerManager();
     }
 
-    private void WallManagerManagerLol()
+    private void WallPlacerManager()
     {
         _wallCanPlaceAmount -= 1;
         if(_wallCanPlaceAmount <= 0)

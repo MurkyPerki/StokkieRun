@@ -173,9 +173,9 @@ namespace Blok3Game.GameStates
             background.Scale = 0.3f;
 
             //use the width and height of the background to position it in the center of the screen
-            background.Position = new Vector2((GameEnvironment.Screen.X - background.Width) / 2,
-                (GameEnvironment.Screen.Y - background.Height) / 2 - 50);
-            Add(background);
+           // background.Position = new Vector2((GameEnvironment.Screen.X - background.Width) / 2,
+           // (GameEnvironment.Screen.Y - background.Height) / 2 - 50);
+           // Add(background);
         }
 
         public override void Reset()
