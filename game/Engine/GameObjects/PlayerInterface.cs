@@ -32,8 +32,8 @@ public class PlayerInterface : GameObjectList
         Add(moveButton);
 
         actionButton = new UIButton(new Vector2(1300, 200), 2f);
-        actionButton.Text = "ACTION";
-        actionButton.Clicked += MainClick;
+        actionButton.Text = "PLACE WALLS";
+        actionButton.Clicked += WallClick;
         Add(actionButton);
 
         backButton = new UIButton(new Vector2(1000, 600), 2f);
@@ -92,6 +92,18 @@ public class PlayerInterface : GameObjectList
         downButton.Visible = false;
         leftButton.Visible = false;
         rightButton.Visible = false;
+    }
+
+    private void WallClick(object sender, EventArgs e)
+    {
+         moveButton.Visible = false;
+        actionButton.Visible = false;
+        backButton.Visible = true;
+        upButton.Visible = false;
+        downButton.Visible = false;
+        leftButton.Visible = false;
+        rightButton.Visible = false;
+
     }
 
     private void DirectionClick(object sender, EventArgs e) //When you choose an action that ends your turn
