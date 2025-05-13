@@ -2,12 +2,17 @@ using System;
 using Blok3Game.Engine.GameObjects;
 using Blok3Game.Engine.Helpers;
 using Blok3Game.Engine.UI;
+using Blok3Game.Grid;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Blok3Game.playerAbilities.Walls;
 
 public class PlayerInterface : GameObjectList
 {
     private bool player1Turn = true;
+
+    private GridManager _gridManager;
+    private GameObjectList _gameObjectList;
     private UIButton moveButton;
     private UIButton actionButton;
 
@@ -19,8 +24,11 @@ public class PlayerInterface : GameObjectList
     private TextGameObject currentPlayer;
 
    
-    public PlayerInterface() : base() 
+    public PlayerInterface(GridManager gridManager, GameObjectList gameObjectList) : base() 
     { //here I create instances of all buttons, will refactor it asap because its a long stretch of code now
+        _gridManager = gridManager;
+        _gameObjectList = gameObjectList;
+
         currentPlayer = new TextGameObject("Fonts/TitleFont", 0, "turn");
         currentPlayer.Text = NameInputInscreen.playerName;
         currentPlayer.Position = new Vector2(1000, 50);
@@ -103,6 +111,16 @@ public class PlayerInterface : GameObjectList
         downButton.Visible = false;
         leftButton.Visible = false;
         rightButton.Visible = false;
+
+        var wallPlacer = new WallPlacer(_gridManager, _gameObjectList);
+    wallPlacer.OnWallPlaced += () =>
+    {
+        moveButton.Visible = true;
+        actionButton.Visible = true;
+        backButton.Visible = false;
+    };
+
+    _gameObjectList.Add(wallPlacer);
 
     }
 
