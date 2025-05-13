@@ -32,22 +32,26 @@ public class GameState : GameObjectList
         // adjust int for amount of ap points
         _turnManager = new TurnManager(startingAp: 2);
         _gridManager = new GridManager(this);
-        _playerInterface = new PlayerInterface();
+       
 
         _player1 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
-        new Point(5, 5),
+        new Point(11, 21),
         _turnManager,
         layer: 1);
 
         _player2 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
-        new Point(8, 5),
+        new Point(11, 0),
         _turnManager, 
         layer: 1);
 
+        _player1.Name = NameInputInscreen.playerName;
+        _player2.Name = "PLAYER 2";
+
         _turnManager.RegisterPlayer(_player1);
         _turnManager.RegisterPlayer(_player2);
+         _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
 
     
         // add everything to scene
@@ -55,6 +59,8 @@ public class GameState : GameObjectList
         Add(_player1);
         Add(_player2);
         Add(_playerInterface);
+
+        _turnManager.StartFirstTurn();
 
 
     

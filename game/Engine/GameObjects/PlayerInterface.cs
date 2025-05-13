@@ -2,12 +2,21 @@ using System;
 using Blok3Game.Engine.GameObjects;
 using Blok3Game.Engine.Helpers;
 using Blok3Game.Engine.UI;
+using Blok3Game.Grid;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Blok3Game.playerAbilities.Walls;
+using Blok3Game.GameObjects;
 
 public class PlayerInterface : GameObjectList
 {
     private bool player1Turn = true;
+    private Player _currentPlayer;
+
+    private GridManager _gridManager;
+    private TurnManager _turnmanager;
+    private GameObjectList _gameObjectList;
+    private WallPlacer wallPlacer;
     private UIButton moveButton;
     private UIButton actionButton;
 
@@ -16,15 +25,23 @@ public class PlayerInterface : GameObjectList
     private UIButton downButton;
     private UIButton leftButton;
     private UIButton rightButton;
-    private TextGameObject currentPlayer;
+    private TextGameObject currentName;
 
    
-    public PlayerInterface() : base() 
+    public PlayerInterface(GridManager gridManager, GameObjectList gameObjectList, TurnManager turnManager, Player currentPlayer) : base() 
     { //here I create instances of all buttons, will refactor it asap because its a long stretch of code now
-        currentPlayer = new TextGameObject("Fonts/TitleFont", 0, "turn");
-        currentPlayer.Text = NameInputInscreen.playerName;
-        currentPlayer.Position = new Vector2(1000, 50);
-        Add(currentPlayer);
+        _currentPlayer = currentPlayer;
+        
+        _gridManager = gridManager;
+        _gameObjectList = gameObjectList;
+        _turnmanager = turnManager;
+
+        _turnmanager.OnTurnChanged += HandleTurnChanged;
+
+        currentName = new TextGameObject("Fonts/TitleFont", 0, "turn");
+        currentName.Text = player1Turn ? NameInputInscreen.playerName : "PLAYER 2";
+        currentName.Position = new Vector2(1000, 50);
+        Add(currentName);
 
         moveButton = new UIButton(new Vector2(1000, 200), 2f);
         moveButton.Text = "MOVE";
@@ -32,8 +49,8 @@ public class PlayerInterface : GameObjectList
         Add(moveButton);
 
         actionButton = new UIButton(new Vector2(1300, 200), 2f);
-        actionButton.Text = "ACTION";
-        actionButton.Clicked += MainClick;
+        actionButton.Text = "PLACE WALLS";
+        actionButton.Clicked += WallClick;
         Add(actionButton);
 
         backButton = new UIButton(new Vector2(1000, 600), 2f);
@@ -65,6 +82,7 @@ public class PlayerInterface : GameObjectList
         rightButton.Visible = false;
         rightButton.Clicked += DirectionClick;
         Add(rightButton);
+        UpdateCurrentPlayerText();
 
     }
 
@@ -92,10 +110,62 @@ public class PlayerInterface : GameObjectList
         downButton.Visible = false;
         leftButton.Visible = false;
         rightButton.Visible = false;
+
+        if(wallPlacer != null)
+        {
+            _gameObjectList.Remove(wallPlacer);
+            wallPlacer = null;
+        }
+    }
+
+    private void WallClick(object sender, EventArgs e)
+    {
+         moveButton.Visible = false;
+        actionButton.Visible = false;
+        backButton.Visible = true;
+        upButton.Visible = false;
+        downButton.Visible = false;
+        leftButton.Visible = false;
+        rightButton.Visible = false;
+
+        wallPlacer = new WallPlacer(_gridManager, _gameObjectList);
+    wallPlacer.OnWallPlaced += () =>
+    {
+        moveButton.Visible = true;
+        actionButton.Visible = true;
+        backButton.Visible = false;
+
+        wallPlacer = null;
+        _turnmanager.EndTurn();
+    };
+
+    _gameObjectList.Add(wallPlacer);
+
     }
 
     private void DirectionClick(object sender, EventArgs e) //When you choose an action that ends your turn
     {
+        UIButton clickedButton = sender as UIButton;
+        Vector2 movement = Vector2.Zero;
+
+        if(_currentPlayer == _turnmanager.CurrentPlayer)
+        {
+
+
+
+        if (clickedButton == upButton)
+            movement = new Vector2(0, -1);
+        else if (clickedButton == downButton)
+            movement = new Vector2(0, 1);
+        else if (clickedButton == leftButton)
+            movement = new Vector2(-1, 0);
+        else if (clickedButton == rightButton)
+            movement = new Vector2(1, 0);
+
+        TryMovePlayer(movement);
+
+        }
+
         moveButton.Visible = true;
         actionButton.Visible = true;
         backButton.Visible = false;
@@ -103,16 +173,39 @@ public class PlayerInterface : GameObjectList
         downButton.Visible = false;
         leftButton.Visible = false;
         rightButton.Visible = false;
-        player1Turn = !player1Turn;
+        _turnmanager.EndTurn();
 
-         currentPlayer.Text = player1Turn ? "PLAYER 1" : "PLAYER 2";
 
+    }
+
+    private void TryMovePlayer(Vector2 movement)
+    {
+        Vector2 currentGridPos = _gridManager.ScreenToGridCoordinates(_currentPlayer.Position);
+        Vector2 newGridPos = currentGridPos + movement * 2;
+
+        if (_currentPlayer.TryMoveTo(newGridPos))
+        {
+            
+            _gridManager.MoveTo(currentGridPos, newGridPos/*, _currentPlayer*/);
+        }
     }
 
     public override void HandleInput(InputHelper inputHelper)
     {
-        currentPlayer.Text = NameInputInscreen.playerName;
         base.HandleInput(inputHelper);
+    }
+
+    private void UpdateCurrentPlayerText()
+    {
+        var current = _turnmanager.CurrentPlayer;
+
+        currentName.Text = string.IsNullOrEmpty(current.Name) ? "PLAYER" : current.Name.ToUpper();
+    }
+
+    private void HandleTurnChanged(Player current)
+    {
+        UpdateCurrentPlayerText();
+        _currentPlayer = current;
     }
 
     public override void Reset()
