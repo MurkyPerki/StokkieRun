@@ -40,17 +40,20 @@ public class GridManager : GameObject
         //   ));
     }
 
+    // Registers gridObject to the grid. Do this only once for each object.
     public void AddToGrid(Vector2 GridCoordinates, GridObject gridObject)
     {
         _gridMap[(int)GridCoordinates.X,(int)GridCoordinates.Y] = gridObject;
     }
 
 
+    // Translates gridCoordinates to coordinates on the screen (screencoordinates)
     public Vector2 GridToScreenCoordinates(Vector2 gridCoords)
     {
         return gridCoords * (GridSettings.TotalTileSize/2) + GridSettings.GridOrigin;
     }
 
+    // Translates screenCoordinates to gridCoordinates. 
     public Vector2 ScreenToGridCoordinates(Vector2 screenCoords)
     {
         screenCoords = ScreenCoordinateCorrection(screenCoords + _coordinateOffSet) - GridSettings.GridOrigin;
@@ -64,6 +67,7 @@ public class GridManager : GameObject
         return gridCoords;
     }
 
+    // Returns the screenCoordinates of the closest intersection node (a node in the center of 4 tiles)
     public Vector2 ClosestIntersection(Vector2 screenCoords)
     {
         screenCoords += _coordinateOffSet * 2;
@@ -80,6 +84,7 @@ public class GridManager : GameObject
         return ScreenCoordinateCorrection(IntersectionScreenCoords);
     }
 
+    // Returns the screenCoordinates of the closest tilecenter
     public Vector2 ClosestTileCenter(Vector2 screenCoords)
     {
         screenCoords -= GridSettings.GridOrigin;
@@ -94,7 +99,7 @@ public class GridManager : GameObject
         return ScreenCoordinateCorrection(CenterTileScreenCoords);
     }
 
-    //corrects coordinates to be inside the playable grid
+    // Returns closest screenCoordinates inside the grid
     private Vector2 ScreenCoordinateCorrection(Vector2 screenCoordinates)
     {   
         Vector2 GridMaxBorderCoords = new Vector2(GridSettings.GridScreenSize) + GridSettings.GridOrigin;
@@ -110,6 +115,9 @@ public class GridManager : GameObject
         return screenCoordinates;
     }
 
+    // Also returns closest screenCoordinates inside the grid but with extra parameters. 
+    // Vector2 X decides how big the tileborder is horizontally and Y the same but vertically
+    // Basically adds an extra border relative to the outside of the grid. 
     public Vector2 ScreenCoordinateCorrection(Vector2 screenCoordinates, Vector2 borderSize)
     {   
         Vector2 availableGridMaxCoords = new (GridSettings.GridScreenSize - GridSettings.TotalTileSize * borderSize.X, GridSettings.GridScreenSize - GridSettings.TotalTileSize * borderSize.Y);
@@ -129,6 +137,7 @@ public class GridManager : GameObject
         return screenCoordinates;
     }
 
+    // screenCoordinates go in, bool comes out (returns true or false based on if the given screenCoordinates are inside the grid)
     public bool IsOnGrid(Vector2 screenCoordinates)
     {
         bool IsOnGrid = true;
@@ -144,7 +153,7 @@ public class GridManager : GameObject
         return IsOnGrid;
     }
 
-    //kinda useless
+    // Returns the object on given gridNode
     public GridObject OnTile(Vector2 gridCoord)
     {
         try
@@ -157,7 +166,7 @@ public class GridManager : GameObject
         }
     }
 
-
+    // Moves and object from one gridCoordinate to another
     public void MoveTo(Vector2 currentGridCoords, Vector2 newGridCoords)
     {
         _gridMap[(int)newGridCoords.X, (int)newGridCoords.Y] = _gridMap[(int)currentGridCoords.X, (int)currentGridCoords.Y];
