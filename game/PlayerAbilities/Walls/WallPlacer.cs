@@ -82,7 +82,7 @@ public class WallPlacer : GameObject
 
     public override void HandleInput(InputHelper inputHelper)
     {
-        //if (!_playerInterface.IsPlacingWalls) return;
+        if (!_playerInterface.IsPlacingWalls) return;
 
         _mousePosition = inputHelper.MousePosition;
         _currentMouseState = inputHelper.CurrentMouseState;

@@ -94,11 +94,12 @@ public class PlayerInterface : GameObjectList
         downButton.Visible = false;
         leftButton.Visible = false;
         rightButton.Visible = false;
+        isPlacingWalls = false;
     }
 
     private void WallClick(object sender, EventArgs e)
     {
-        isPlacingWalls = !isPlacingWalls;
+        isPlacingWalls = true;
 
         moveButton.Visible = false;
         actionButton.Visible = false;

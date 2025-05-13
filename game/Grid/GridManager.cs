@@ -21,7 +21,7 @@ public class GridManager : GameObject
         _coordinateOffSet = new (_gridSettings.TileSize/4 + _gridSettings.TileSpacing/4);
 
         //wallPlacer
-        _wallPlacer = new WallPlacer(this, gameObjectList, playerInterface, 2);
+        _wallPlacer = new WallPlacer(this, gameObjectList, playerInterface, 1);
         gameObjectList.Add(_wallPlacer);
 
         //grid drawing
