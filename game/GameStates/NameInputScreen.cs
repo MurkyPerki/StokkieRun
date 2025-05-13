@@ -36,6 +36,12 @@ public class NameInputInscreen : MovableMenuItem
     {
 
         playerName = nameInput.Text;
+
+        if (string.IsNullOrWhiteSpace(playerName))
+        playerName = "PLAYER 1";
+        
+        var newGameState = new GameState();
+        GameEnvironment.GameStateManager.AddGameState(GameStateManager.GAME_STATE, newGameState);
         GameEnvironment.GameStateManager.SwitchTo(GameStateManager.GAME_STATE);
      
     }

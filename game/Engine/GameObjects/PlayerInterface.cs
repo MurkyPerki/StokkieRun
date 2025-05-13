@@ -6,12 +6,14 @@ using Blok3Game.Grid;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Blok3Game.playerAbilities.Walls;
+using Blok3Game.GameObjects;
 
 public class PlayerInterface : GameObjectList
 {
     private bool player1Turn = true;
 
     private GridManager _gridManager;
+    private TurnManager _turnmanager;
     private GameObjectList _gameObjectList;
     private UIButton moveButton;
     private UIButton actionButton;
@@ -24,10 +26,13 @@ public class PlayerInterface : GameObjectList
     private TextGameObject currentPlayer;
 
    
-    public PlayerInterface(GridManager gridManager, GameObjectList gameObjectList) : base() 
+    public PlayerInterface(GridManager gridManager, GameObjectList gameObjectList, TurnManager turnManager) : base() 
     { //here I create instances of all buttons, will refactor it asap because its a long stretch of code now
         _gridManager = gridManager;
         _gameObjectList = gameObjectList;
+        _turnmanager = turnManager;
+
+        _turnmanager.OnTurnChanged += HandleTurnChanged;
 
         currentPlayer = new TextGameObject("Fonts/TitleFont", 0, "turn");
         currentPlayer.Text = player1Turn ? NameInputInscreen.playerName : "PLAYER 2";
@@ -73,6 +78,7 @@ public class PlayerInterface : GameObjectList
         rightButton.Visible = false;
         rightButton.Clicked += DirectionClick;
         Add(rightButton);
+        UpdateCurrentPlayerText();
 
     }
 
@@ -133,15 +139,26 @@ public class PlayerInterface : GameObjectList
         downButton.Visible = false;
         leftButton.Visible = false;
         rightButton.Visible = false;
-        player1Turn = !player1Turn;
+        _turnmanager.EndTurn();
 
-         currentPlayer.Text = player1Turn ? NameInputInscreen.playerName : "PLAYER 2";
 
     }
 
     public override void HandleInput(InputHelper inputHelper)
     {
         base.HandleInput(inputHelper);
+    }
+
+    private void UpdateCurrentPlayerText()
+    {
+        var current = _turnmanager.CurrentPlayer;
+
+        currentPlayer.Text = string.IsNullOrEmpty(current.Name) ? "PLAYER" : current.Name.ToUpper();
+    }
+
+    private void HandleTurnChanged(Player current)
+    {
+        UpdateCurrentPlayerText();
     }
 
     public override void Reset()
