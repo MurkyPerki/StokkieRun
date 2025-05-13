@@ -17,7 +17,6 @@ public class GameState : GameObjectList
 {
     private Player _player1, _player2;
     private GridManager _gridManager;
-    private WallPlacer _wallPlacer;
     private PlayerInterface _playerInterface;
 
     // turn
@@ -55,7 +54,6 @@ public class GameState : GameObjectList
         Add(_gridManager);
         Add(_player1);
         Add(_player2);
-        Add(_wallPlacer);
         Add(_playerInterface);
 
 
