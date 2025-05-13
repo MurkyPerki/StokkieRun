@@ -36,13 +36,13 @@ public class GameState : GameObjectList
 
         _player1 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
-        new Point(5, 5),
+        new Point(11, 21),
         _turnManager,
         layer: 1);
 
         _player2 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
-        new Point(8, 5),
+        new Point(11, 0),
         _turnManager, 
         layer: 1);
 
