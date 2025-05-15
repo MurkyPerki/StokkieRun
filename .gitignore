@@ -97,6 +97,4 @@ IDE/MonoDevelop/MonoDevelop.MonoGame/templates/Common/MonoGame.Framework.dll.con
 # docfx
 _*
 
-# database config files
-server/config/**
 .qodo
