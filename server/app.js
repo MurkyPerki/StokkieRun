@@ -24,6 +24,9 @@ app.use(bodyParser.json());
 //CORS config - Cross Origin Requests
 app.use(corsConfig);
 
+const registerRoutes = require("./routes/register");
+app.use("/api", registerRoutes);
+
 //------- END ROUTES -------
 
 async function listen(port, callback) {
