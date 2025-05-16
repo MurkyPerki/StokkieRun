@@ -1,6 +1,6 @@
 const express = require("express");
 const bcrypt = require("bcrypt");  // voor wachtwoord hashing
-const MySqlDatabase = require("./framework/utils/mysqlDatabase");
+const MySqlDatabase = require("../framework/utils/mysqlDatabase");
 
 const router = express.Router();
 const db = new MySqlDatabase();
