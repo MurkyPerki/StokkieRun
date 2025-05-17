@@ -23,7 +23,7 @@ namespace Blok3Game.GameStates
         private SpriteGameObject focusBorder;
 
         private HttpClient httpClient;
-        private string apiBaseUrl = "http://localhost:3000"; // Change to your API URL, my laptop localhst
+        private string apiBaseUrl = "http://localhost:3000/api";
         private bool isLoggingIn = false;
         public LoginScreen() : base()
         {
@@ -128,24 +128,19 @@ namespace Blok3Game.GameStates
                 Console.WriteLine($"Calculation: target dimensions=({targetWidth}, {targetHeight})");
                 Console.WriteLine($"Calculation: scales=({scaleX}, {scaleY}), max={newScale}");
 
-
-                // Apply new scale
                 focusBorder.Scale = newScale;
             
-                // Calculate new position
                 Vector2 newPosition = new Vector2(
                     inputBounds.X - horizontalPadding,
                     inputBounds.Y - verticalPadding
                 );
             
-                // Apply position
                 focusBorder.Position = newPosition;
             
-                // Log the focus border properties AFTER changes
                 Console.WriteLine($"Border AFTER: Position=({focusBorder.Position.X}, {focusBorder.Position.Y}), Scale={focusBorder.Scale}");
-                Console.WriteLine($"Border AFTER: Expected Width={focusBorder.Sprite.Width * focusBorder.Scale}, Expected Height={focusBorder.Sprite.Height * focusBorder.Scale}");
+                Console.WriteLine($"Border AFTER: Expected widht={focusBorder.Sprite.Width * focusBorder.Scale}, Expetced Height={focusBorder.Sprite.Height * focusBorder.Scale}");
                 Console.WriteLine($"Border AFTER: Actual Width={focusBorder.Width}, Actual Height={focusBorder.Height}");
-                Console.WriteLine("=== END DEBUG ===");
+                Console.WriteLine("end of debug");
             }
         }
 
