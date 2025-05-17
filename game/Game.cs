@@ -19,7 +19,7 @@ namespace BaseProject
             base.LoadContent();
 			
             screen = new Point(1600, 900);
-            ApplyResolutionSettings(true);
+            ApplyResolutionSettings();
             texture = Content.Load<Texture2D>("Images/StartScreen/BackgroundImage");
             textFont = Content.Load<SpriteFont>("Fonts/SpriteFont");
             titleFont = Content.Load<SpriteFont>("Fonts/TitleFont");
@@ -29,20 +29,42 @@ namespace BaseProject
 			AssetManager.AudioManager.PlaySong("startscherm 4", true);
 
             GameStateManager.AddGameState(GameStateManager.START_SCREEN, new StartScreen(texture, titleFont));
+            GameStateManager.AddGameState(GameStateManager.LOGIN_SCREEN, new LoginScreen());
             GameStateManager.AddGameState(GameStateManager.NAME_INPUT_SCREEN, new NameInputInscreen(texture, titleFont, textFont));
             GameStateManager.AddGameState(GameStateManager.GAME_STATE, new GameState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_JOIN_OR_CREATE_STATE, new LobbyJoinOrCreateState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_CREATE_GAME_STATE, new LobbyCreateGameState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_JOIN_GAME_STATE, new LobbyJoinGameState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_WAIT_FOR_PLAYERS_STATE, new LobbyWaitForPlayersState());
-            GameStateManager.SwitchTo(GameStateManager.START_SCREEN);
+            GameStateManager.SwitchTo(GameStateManager.LOGIN_SCREEN);
+        }
+        
+        protected override void Update(GameTime gameTime)
+        {
+            Console.WriteLine("[Game] Update loopt");
+
+            inputHelper.Update();
+            Console.WriteLine("[Game] Input geüpdatet");
+
+            GameStateManager.CurrentGameState.HandleInput(inputHelper);
+            Console.WriteLine("[Game] HandleInput van current game state is aangeroepen");
+
+
+            inputHelper.Update(); // Update de input status (toetsen, muis)
+
+            GameStateManager.CurrentGameState.HandleInput(inputHelper); // 🧠 BELANGRIJK
+
+            GameStateManager.CurrentGameState.Update(gameTime);
+
+            base.Update(gameTime);
         }
 
-		protected override void OnExiting(object sender, EventArgs args)
-		{
-			base.OnExiting(sender, args);
 
-			SocketClient.Instance.SendDataPacket(new LeaveRoomData());
-		}
+		protected override void OnExiting(object sender, EventArgs args)
+        {
+            base.OnExiting(sender, args);
+
+            SocketClient.Instance.SendDataPacket(new LeaveRoomData());
+        }
 	}
 }
