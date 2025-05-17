@@ -1,5 +1,6 @@
 const express = require("express");
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 const MySqlDatabase = require("../framework/utils/mysqlDatabase");
 
 const router = express.Router();
@@ -29,8 +30,14 @@ router.post("/login", async (req, res) => {
 			return res.status(401).json({ message: "Invalid credentials" });
 		}
 
+		const token = jwt.sign(
+			{ userId: user.id, username: user.username },
+			"secrettestkeyjwt",
+			{ expiresIn: "2h" } // token stop na 2 uur
+		)
+
 		// Login gelukt!
-		res.status(200).json({ message: "Login successful", userId: user.id });
+		res.status(200).json({ message: "Login successful", token: token });
 	} catch (err) {
 		console.error(err);
 		res.status(500).json({ message: "Internal server error" });
