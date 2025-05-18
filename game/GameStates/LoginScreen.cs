@@ -74,6 +74,12 @@ namespace Blok3Game.GameStates
                 "Skip Login",
                 SkipLogin_Clicked
             );
+
+            CreateButton(
+                new Vector2((GameEnvironment.Screen.X - 200) / 2, 490),
+                "Register",
+                GoToRegisterScreen
+            );
         }
 
         private void SetFocus(TextInput input)
@@ -98,33 +104,30 @@ namespace Blok3Game.GameStates
                 // Get detailed information about the input field
                 Rectangle inputBounds = input.BoundingBox;
    	 
-                // Log the input field properties
-                Console.WriteLine("=== DEBUG: FOCUS INFO ===");
-                Console.WriteLine($"Input Field: {(input == usernameInput ? "Username" : "Password")}");
-                Console.WriteLine($"Input Position: X={input.Position.X}, Y={input.Position.Y}");
-                Console.WriteLine($"Input GlobalPosition: X={input.GlobalPosition.X}, Y={input.GlobalPosition.Y}");
-                Console.WriteLine($"Input BoundingBox: X={inputBounds.X}, Y={inputBounds.Y}, W={inputBounds.Width}, H={inputBounds.Height}");
+                // // Log the input field properties
+                // Console.WriteLine("=== DEBUG: FOCUS INFO ===");
+                // Console.WriteLine($"Input Field: {(input == usernameInput ? "Username" : "Password")}");
+                // Console.WriteLine($"Input Position: X={input.Position.X}, Y={input.Position.Y}");
+                // Console.WriteLine($"Input GlobalPosition: X={input.GlobalPosition.X}, Y={input.GlobalPosition.Y}");
+                // Console.WriteLine($"Input BoundingBox: X={inputBounds.X}, Y={inputBounds.Y}, W={inputBounds.Width}, H={inputBounds.Height}");
             
-                // Log the focus border properties BEFORE changes
-                Console.WriteLine($"Border BEFORE: Position=({focusBorder.Position.X}, {focusBorder.Position.Y}), Scale={focusBorder.Scale}");
-                Console.WriteLine($"Border BEFORE: Sprite Size=({focusBorder.Sprite.Width}, {focusBorder.Sprite.Height})");
-                Console.WriteLine($"Border BEFORE: Width={focusBorder.Width}, Height={focusBorder.Height}");
+                // // Log the focus border properties BEFORE changes (for debugging the scaling)
+                // Console.WriteLine($"Border BEFORE: Position=({focusBorder.Position.X}, {focusBorder.Position.Y}), Scale={focusBorder.Scale}");
+                // Console.WriteLine($"Border BEFORE: Sprite Size=({focusBorder.Sprite.Width}, {focusBorder.Sprite.Height})");
+                // Console.WriteLine($"Border BEFORE: Width={focusBorder.Width}, Height={focusBorder.Height}");
             
                 // Horizontal padding calculation
-                int horizontalPadding = 50; // Use a smaller value for testing
+                int horizontalPadding = 50; // Use a smaller value for testing, scaling doesnt work well yet
                 int verticalPadding = 5;
 
 
                 int targetWidth = inputBounds.Width + horizontalPadding * 2;
                 int targetHeight = inputBounds.Height + verticalPadding * 2;
 
-
-                // Calculate scales
                 float scaleX = (float)targetWidth / focusBorder.Sprite.Width;
                 float scaleY = (float)targetHeight / focusBorder.Sprite.Height;
                 float newScale = Math.Max(scaleX, scaleY);
    	 
-                // Log calculation details
                 Console.WriteLine($"Calculation: target dimensions=({targetWidth}, {targetHeight})");
                 Console.WriteLine($"Calculation: scales=({scaleX}, {scaleY}), max={newScale}");
 
@@ -147,6 +150,12 @@ namespace Blok3Game.GameStates
         protected override void HandleIncomingMessages()
         {
             base.HandleIncomingMessages();
+        }
+
+        private void GoToRegisterScreen(UIElement sender)
+        {
+            nextScreenName = GameStateManager.REGISTER_SCREEN;
+            Animate(AnimationState.MovingOffscreenInactive);
         }
 
         private async void LoginButton_Clicked(UIElement sender)

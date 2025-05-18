@@ -30,6 +30,7 @@ namespace BaseProject
 
             GameStateManager.AddGameState(GameStateManager.START_SCREEN, new StartScreen(texture, titleFont));
             GameStateManager.AddGameState(GameStateManager.LOGIN_SCREEN, new LoginScreen());
+            GameStateManager.AddGameState(GameStateManager.REGISTER_SCREEN, new RegisterScreen());
             GameStateManager.AddGameState(GameStateManager.NAME_INPUT_SCREEN, new NameInputInscreen(texture, titleFont, textFont));
             GameStateManager.AddGameState(GameStateManager.GAME_STATE, new GameState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_JOIN_OR_CREATE_STATE, new LobbyJoinOrCreateState());
