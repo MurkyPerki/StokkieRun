@@ -185,7 +185,10 @@ public class PlayerInterface : GameObjectList
 
         if (!IsWithinGridBounds(newGridPos))
             return;
-            
+
+        if (_gridManager.IsWallBetween(currentGridPos, newGridPos))
+            return;
+
         if (_currentPlayer.TryMoveTo(newGridPos))
         {
 
