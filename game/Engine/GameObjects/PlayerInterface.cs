@@ -27,11 +27,11 @@ public class PlayerInterface : GameObjectList
     private UIButton rightButton;
     private TextGameObject currentName;
 
-   
-    public PlayerInterface(GridManager gridManager, GameObjectList gameObjectList, TurnManager turnManager, Player currentPlayer) : base() 
+
+    public PlayerInterface(GridManager gridManager, GameObjectList gameObjectList, TurnManager turnManager, Player currentPlayer) : base()
     { //here I create instances of all buttons, will refactor it asap because its a long stretch of code now
         _currentPlayer = currentPlayer;
-        
+
         _gridManager = gridManager;
         _gameObjectList = gameObjectList;
         _turnmanager = turnManager;
@@ -111,7 +111,7 @@ public class PlayerInterface : GameObjectList
         leftButton.Visible = false;
         rightButton.Visible = false;
 
-        if(wallPlacer != null)
+        if (wallPlacer != null)
         {
             _gameObjectList.Remove(wallPlacer);
             wallPlacer = null;
@@ -120,7 +120,7 @@ public class PlayerInterface : GameObjectList
 
     private void WallClick(object sender, EventArgs e)
     {
-         moveButton.Visible = false;
+        moveButton.Visible = false;
         actionButton.Visible = false;
         backButton.Visible = true;
         upButton.Visible = false;
@@ -129,17 +129,17 @@ public class PlayerInterface : GameObjectList
         rightButton.Visible = false;
 
         wallPlacer = new WallPlacer(_gridManager, _gameObjectList);
-    wallPlacer.OnWallPlaced += () =>
-    {
-        moveButton.Visible = true;
-        actionButton.Visible = true;
-        backButton.Visible = false;
+        wallPlacer.OnWallPlaced += () =>
+        {
+            moveButton.Visible = true;
+            actionButton.Visible = true;
+            backButton.Visible = false;
 
-        wallPlacer = null;
-        _turnmanager.EndTurn();
-    };
+            wallPlacer = null;
+            _turnmanager.EndTurn();
+        };
 
-    _gameObjectList.Add(wallPlacer);
+        _gameObjectList.Add(wallPlacer);
 
     }
 
@@ -148,21 +148,21 @@ public class PlayerInterface : GameObjectList
         UIButton clickedButton = sender as UIButton;
         Vector2 movement = Vector2.Zero;
 
-        if(_currentPlayer == _turnmanager.CurrentPlayer)
+        if (_currentPlayer == _turnmanager.CurrentPlayer)
         {
 
 
 
-        if (clickedButton == upButton)
-            movement = new Vector2(0, -1);
-        else if (clickedButton == downButton)
-            movement = new Vector2(0, 1);
-        else if (clickedButton == leftButton)
-            movement = new Vector2(-1, 0);
-        else if (clickedButton == rightButton)
-            movement = new Vector2(1, 0);
+            if (clickedButton == upButton)
+                movement = new Vector2(0, -1);
+            else if (clickedButton == downButton)
+                movement = new Vector2(0, 1);
+            else if (clickedButton == leftButton)
+                movement = new Vector2(-1, 0);
+            else if (clickedButton == rightButton)
+                movement = new Vector2(1, 0);
 
-        TryMovePlayer(movement);
+            TryMovePlayer(movement);
 
         }
 
@@ -183,9 +183,12 @@ public class PlayerInterface : GameObjectList
         Vector2 currentGridPos = _gridManager.ScreenToGridCoordinates(_currentPlayer.Position);
         Vector2 newGridPos = currentGridPos + movement * 2;
 
+        if (!IsWithinGridBounds(newGridPos))
+            return;
+            
         if (_currentPlayer.TryMoveTo(newGridPos))
         {
-            
+
             _gridManager.MoveTo(currentGridPos, newGridPos/*, _currentPlayer*/);
         }
     }
@@ -220,7 +223,14 @@ public class PlayerInterface : GameObjectList
         rightButton.Visible = false;
 
     }
-
     
+    private bool IsWithinGridBounds(Vector2 gridCoord)
+    {
+        int x = (int)gridCoord.X;
+        int y = (int)gridCoord.Y;
 
+        return x >= 0 && y >= 0 &&
+            x < _gridManager.GridMap.GetLength(0) &&
+            y < _gridManager.GridMap.GetLength(1);
+    }
 }
