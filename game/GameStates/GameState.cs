@@ -1,29 +1,33 @@
 ﻿
 ﻿using Microsoft.Xna.Framework;
-using Blok3Game.Engine.GameObjects;
 using Blok3Game.GameObjects;
 using Blok3Game.Engine.Helpers;
-using Blok3Game.playerAbilities.Walls;
 using Blok3Game.Grid;
-using Microsoft.Xna.Framework.Input;
 using System;
+using Blok3Game.Engine.JSON;
+using Blok3Game.Engine.SocketIOClient;
+using Microsoft.Xna.Framework.Input;
+
+
+
 
 
 
 
 namespace Blok3Game.GameStates;
 
-public class GameState : GameObjectList
+public class GameState : MultiPlayerLayer
 {
+    private KeyboardState _keyboardState;
     private Player _player1, _player2;
     private GridManager _gridManager;
     private PlayerInterface _playerInterface;
 
     // turn
     private TurnManager _turnManager;
-    
 
-   
+
+
     public GameState() : base()
     {
         //TODO: Start with your game here.
@@ -32,18 +36,18 @@ public class GameState : GameObjectList
         // adjust int for amount of ap points
         _turnManager = new TurnManager(startingAp: 2);
         _gridManager = new GridManager(this);
-       
+
 
         _player1 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
-        new Point(11, 21),
+        new Vector2(11, 21),
         _turnManager,
         layer: 1);
 
         _player2 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
-        new Point(11, 0),
-        _turnManager, 
+        new Vector2(11, 0),
+        _turnManager,
         layer: 1);
 
         _player1.Name = NameInputInscreen.playerName;
@@ -51,9 +55,9 @@ public class GameState : GameObjectList
 
         _turnManager.RegisterPlayer(_player1);
         _turnManager.RegisterPlayer(_player2);
-         _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
+        _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
 
-    
+
         // add everything to scene
         Add(_gridManager);
         Add(_player1);
@@ -63,16 +67,32 @@ public class GameState : GameObjectList
         _turnManager.StartFirstTurn();
 
 
-    
+
     }
 
     public override void HandleInput(InputHelper inputHelper)
     {
-     
         base.HandleInput(inputHelper);
-    
-    }   
+        _keyboardState = inputHelper.CurrentKeyboardState;
+        if (_keyboardState.IsKeyDown(Keys.P))
+        {
+            Console.WriteLine("keypress detected");
+            SocketClient.Instance.SendDataPacket(new TestData("some test data"));
+        }
+    }
+    protected override void HandleIncomingMessages()
+    {
+        base.HandleIncomingMessages();
+        SocketClient.Instance.SubscribeToDataPacket<TestData>(MultiplayerTest);
+    }
 
-    
+
+    private void MultiplayerTest(TestData data)
+    {
+        Console.WriteLine("Method called");
+        Console.WriteLine(data.TestText);
+    }
+
+
 }
 

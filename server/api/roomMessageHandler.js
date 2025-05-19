@@ -11,6 +11,7 @@ class RoomMessageHandler extends MessageHandler {
 		this.#handleIncomingLeaveRoomMessages(socket);
 		this.#handleIncomingGetActiveRoomsMessages(socket);
 		this.#handleIncomingGetActivePlayersInRoomMessages(socket);
+		this.#handleIncomingTestMessages(socket);
 	}
 
 	emitPlayerStateChangeToAllPlayersInRoom(socket, message) {
@@ -23,6 +24,15 @@ class RoomMessageHandler extends MessageHandler {
 			const player = this._getPlayerById(room, userId);
 			this._io.to(roomId).emit(message, { player });
 		}
+	}
+
+	#handleIncomingTestMessages(socket)
+	{
+		socket.on("test data", (data) => 
+		{
+			const TestText = data.TestText;
+			this._io.emit("test data", {TestText});
+		});
 	}
 
 	#handleIncomingCreateRoomMessages(socket) {
