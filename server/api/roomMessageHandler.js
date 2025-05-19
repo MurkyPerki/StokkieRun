@@ -30,8 +30,8 @@ class RoomMessageHandler extends MessageHandler {
 	{
 		socket.on("test data", (data) => 
 		{
-			const TestText = data.TestText;
-			this._io.emit("test data", {TestText});
+			const TestText = data.testText;
+			this._io.emit("test data", {testText: TestText});
 		});
 	}
 

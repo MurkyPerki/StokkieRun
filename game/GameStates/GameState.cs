@@ -11,9 +11,6 @@ using Microsoft.Xna.Framework.Input;
 
 
 
-
-
-
 namespace Blok3Game.GameStates;
 
 public class GameState : MultiPlayerLayer
