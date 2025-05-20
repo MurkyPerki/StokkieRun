@@ -29,9 +29,11 @@ namespace Blok3Game.GameStates
 
         public event Action OnActive;
         public event Action OnOffscreen;
+        public virtual Color BackgroundColor => Color.Black;
+
 
         public MovableMenuItem() : base()
-        {            
+        {
             InitializeVisualElements();
 
             HandleIncomingMessages();

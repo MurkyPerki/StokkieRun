@@ -16,24 +16,31 @@ public class StartScreen : MovableMenuItem
 
     public StartScreen(Texture2D texture, SpriteFont font) : base()
     {
-
         BGtexture = texture;
         this.titleFont = font;
         Button button = new Button(new Vector2(1500 / 2, 900 / 2), 3f, "PlayButton@1x4");
         button.Text = "";
 
-
         button.Clicked += OnButtonClicked;
-        
+
         Add(button);
-
-
+        
+        CreateButton(
+            new Vector2((GameEnvironment.Screen.X / 2) - 200, (GameEnvironment.Screen.Y / 2) + 100),
+            "Account",
+            OnAccountButtonClicked
+        );
+    }
+    
+    private void OnAccountButtonClicked(UIElement sender)
+    {
+        GameEnvironment.GameStateManager.SwitchTo(GameStateManager.LOGIN_SCREEN);
     }
     
     public void OnButtonClicked(UIElement element)
     {
-      GameEnvironment.GameStateManager.SwitchTo(GameStateManager.NAME_INPUT_SCREEN);
-     
+        GameEnvironment.GameStateManager.SwitchTo(GameStateManager.NAME_INPUT_SCREEN);
+
 
     }
 
