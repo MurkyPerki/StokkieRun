@@ -76,102 +76,23 @@ namespace Blok3Game.GameObjects
                 return;
                 
             base.HandleInput(inputHelper);
-
-           
-            
-            KeyboardState currentKeyboardState = Keyboard.GetState();
-            
-            // track movement
-            Vector2 movement = Vector2.Zero;
-            bool tryMove = false;
-            
-            // detect arrow key presses 
-            if (currentKeyboardState.IsKeyDown(Keys.Up) && !previousKeyboardState.IsKeyDown(Keys.Up))
-            {
-                movement = new Vector2(0, -1);
-                tryMove = true;
-            }
-            else if (currentKeyboardState.IsKeyDown(Keys.Down) && !previousKeyboardState.IsKeyDown(Keys.Down))
-            {
-                movement = new Vector2(0, 1);
-                tryMove = true;
-            }
-            else if (currentKeyboardState.IsKeyDown(Keys.Left) && !previousKeyboardState.IsKeyDown(Keys.Left))
-            {
-                movement = new Vector2(-1, 0);
-                tryMove = true;
-            }
-            else if (currentKeyboardState.IsKeyDown(Keys.Right) && !previousKeyboardState.IsKeyDown(Keys.Right))
-            {
-                movement = new Vector2(1, 0);
-                tryMove = true;
-            }
-            
-            // move if arrow key was pressed
-            if (tryMove)
-            {
-                // get current grid position
-                Vector2 currentGridPos = _gridManager.ScreenToGridCoordinates(Position);
-                
-                // calculate new grid position
-                Vector2 newGridPos = currentGridPos + movement * 2;
-
-                // makes sure there is no out of bounds crash
-                if (!IsWithinGridBounds(newGridPos))
-                    return;
-                
-                // only move if theres no wall between positions 
-                bool targetIsPlayer = (_gridManager.OnTile(newGridPos) == GridObject.Player1 || 
-                                    _gridManager.OnTile(newGridPos) == GridObject.Player2);
-                
-                if (!_gridManager.IsWallBetween(currentGridPos, newGridPos) && 
-                    !targetIsPlayer)
-                {
-                    // calculate the screen position for the new grid position
-                    Vector2 newScreenPos = _gridManager.GridToScreenCoordinates(newGridPos);
-                    Vector2 targetPosition = _gridManager.ClosestTileCenter(newScreenPos);
-                    
-                    Position = targetPosition;
-                    
-                    // update the grid
-                    GridObject playerType = (this.Id != null && this.Id.Contains("1")) ? 
-                        GridObject.Player1 : GridObject.Player2;
-                    
-                    _gridManager.AddToGrid(newGridPos, playerType);
-                    _gridManager.AddToGrid(currentGridPos, GridObject.Empty);
-                
-                }
-            }
-            
-            // update the previous keyboard state
-            previousKeyboardState = currentKeyboardState;
-        }
-
-        // preven IndexOutOfRangeException when moving to the edge of the grid
-        private bool IsWithinGridBounds(Vector2 gridCoord)
-        {
-            int x = (int)gridCoord.X;
-            int y = (int)gridCoord.Y;
-
-            return x >= 0 && y >= 0 &&
-                x < _gridManager.GridMap.GetLength(0) &&
-                y < _gridManager.GridMap.GetLength(1);
         }
 
         public bool TryMoveTo(Vector2 gridCell)
         {
-            if(_turnManager.CurrentPlayer != this)
+            if (_turnManager.CurrentPlayer != this)
                 return false;
 
-            if (!_gridManager.OnTile(gridCell).Equals(GridObject.Empty))
+            if (_gridManager.OnTile(gridCell) != GridObject.Empty)
                 return false;
 
             if (!TrySpendAp(1))
                 return false;
 
             Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(gridCell));
-                return true;
+            return true;
         }
+
 
         public bool TryPlaceWall(Vector2 gridCell, WallRotation rotation)
         {
@@ -184,8 +105,6 @@ namespace Blok3Game.GameObjects
             return true;
 
         }
-
-
     }
 }
 
