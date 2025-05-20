@@ -2,6 +2,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
+using Blok3Game.Engine.SocketIOClient;
 
 namespace Blok3Game.GameObjects
 {
@@ -20,11 +22,17 @@ public class TurnManager
         public TurnManager(int startingAp)
         {
             _startingAp = startingAp;
+            SocketClient.Instance.SubscribeToDataPacket<PlayerMovePacket>(OnPlayerMovePacketReceived);
         }
 
         public void RegisterPlayer(Player player)
         {
             _players.Add(player);
+            player.OnPlayerMoved += (newGridPos) =>
+            {
+                var packet = new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, player.Id);
+                SocketClient.Instance.SendDataPacket(packet);
+            };
         }
 
 
@@ -35,6 +43,26 @@ public class TurnManager
            {
             return _players[_currentPlayerIndex];
            }
+        }
+
+        private void HandlePlayerMoved(Vector2 newGridPos)
+        {
+            var currentPlayer = CurrentPlayer;
+            var packet = new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, currentPlayer.Id);
+            SocketClient.Instance.SendDataPacket(packet);
+
+        }
+
+        private void OnPlayerMovePacketReceived(PlayerMovePacket packet)
+        {
+            if (packet.UserId == CurrentPlayer.Id)
+                return;
+
+            var player = _players.FirstOrDefault(p => p.Id == packet.UserId);
+            if (player != null)
+            {
+                player.SetPosition(new Vector2(packet.X, packet.Y));
+            }
         }
 
 

@@ -20,7 +20,8 @@ namespace Blok3Game.GameObjects
 
         // this is for whenever the ap changes, you can use this for ui for example
         public event Action<int> OnApChanged;
-        public string Name {get; set; } = "PLAYER";
+        public event Action<Vector2> OnPlayerMoved;
+        public string Name { get; set; } = "PLAYER";
 
         private readonly TurnManager _turnManager;
         private readonly GridManager _gridManager; 
@@ -123,22 +124,24 @@ namespace Blok3Game.GameObjects
                 // only move if theres no wall between positions 
                 bool targetIsPlayer = (_gridManager.OnTile(newGridPos) == GridObject.Player1 || 
                                     _gridManager.OnTile(newGridPos) == GridObject.Player2);
-                
-                if (!_gridManager.IsWallBetween(currentGridPos, newGridPos) && 
+
+                if (!_gridManager.IsWallBetween(currentGridPos, newGridPos) &&
                     !targetIsPlayer)
                 {
                     // calculate the screen position for the new grid position
                     Vector2 newScreenPos = _gridManager.GridToScreenCoordinates(newGridPos);
                     Vector2 targetPosition = _gridManager.ClosestTileCenter(newScreenPos);
-                    
+
                     Position = targetPosition;
-                    
+
                     // update the grid
-                    GridObject playerType = (this.Id != null && this.Id.Contains("1")) ? 
+                    GridObject playerType = (this.Id != null && this.Id.Contains("1")) ?
                         GridObject.Player1 : GridObject.Player2;
-                    
+
                     _gridManager.AddToGrid(newGridPos, playerType);
                     _gridManager.AddToGrid(currentGridPos, GridObject.Empty);
+
+                    OnPlayerMoved?.Invoke(newGridPos);
                 
                 }
             }
@@ -173,11 +176,16 @@ namespace Blok3Game.GameObjects
                 return true;
         }
 
+        public void SetPosition(Vector2 gridpos)
+        {
+            Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(gridpos));
+        }
+
         public bool TryPlaceWall(Vector2 gridCell, WallRotation rotation)
         {
             if (_turnManager.CurrentPlayer != this)
                 return false;
-            
+
             if (!TrySpendAp(1))
                 return false;
 
