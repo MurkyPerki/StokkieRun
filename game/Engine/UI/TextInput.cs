@@ -26,6 +26,7 @@ namespace Blok3Game.Engine.UI
 
         private SpriteGameObject background;
         private TextGameObject text;
+        public bool HasFocus { get; private set; }
         
         public int CharacterLimit { get; set; } = 40;
 
@@ -132,29 +133,39 @@ namespace Blok3Game.Engine.UI
 
             return null;
         }
+
+        public void SetFocus(bool focus)
+        {
+            HasFocus = focus;
+        }
         
-        public override void HandleInput(InputHelper inputHelper) 
+        public override void HandleInput(InputHelper inputHelper)
         {
             base.HandleInput(inputHelper);
             HandleTextSelection(inputHelper);
 
             // Cancel all input when the textbox is not enabled
-            if (UIElementState == UIElementMouseState.Disabled) 
+            if (UIElementState == UIElementMouseState.Disabled)
             {
                 return;
+            }
+
+            if (HasFocus)
+            {
+                if (inputHelper.KeyPressed(Keys.Back))
+                {
+                    HandleBackspace();
+                }
+
+                HandleCharacterInput(inputHelper);
             }
 
             if (text.Text.Length >= CharacterLimit)
-            {
-                return;
-            }
+                {
+                    return;
+                }
 
-            if (inputHelper.KeyPressed(Keys.Back)) 
-            {
-                HandleBackspace();
-            }
-
-            HandleCharacterInput(inputHelper);
+            //HandleCharacterInput(inputHelper);
         }
         public string Text => text.Text;
     }

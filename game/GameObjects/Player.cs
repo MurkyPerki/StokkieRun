@@ -163,17 +163,17 @@ namespace Blok3Game.GameObjects
 
         public bool TryMoveTo(Vector2 gridCell)
         {
-            if(_turnManager.CurrentPlayer != this)
+            if (_turnManager.CurrentPlayer != this)
                 return false;
 
-            if (!_gridManager.OnTile(gridCell).Equals(GridObject.Empty))
+            if (_gridManager.OnTile(gridCell) != GridObject.Empty)
                 return false;
 
             if (!TrySpendAp(1))
                 return false;
 
             Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(gridCell));
-                return true;
+            return true;
         }
 
         public void SetPosition(Vector2 gridpos)
@@ -192,8 +192,6 @@ namespace Blok3Game.GameObjects
             return true;
 
         }
-
-
     }
 }
 
