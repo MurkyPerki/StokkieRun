@@ -16,11 +16,11 @@ namespace Blok3Game.GameStates
         private TextInput passwordInput;
         private SpriteGameObject focusBorder;
         private TextInput focusedInput;
-        private HttpClient httpClient;
+        private HttpClient httpClient; // http client for sending requests
 
         public RegisterScreen() : base()
         {
-            httpClient = new HttpClient();
+            httpClient = new HttpClient(); //iniatialize http client
         }
 
         public override void Reset()
@@ -45,6 +45,7 @@ namespace Blok3Game.GameStates
 
         private async void RegisterButton_Clicked(UIElement sender)
         {
+            // make sure user entered username and password
             if (string.IsNullOrWhiteSpace(usernameInput.Text) || string.IsNullOrWhiteSpace(passwordInput.Text))
             {
                 DisplayErrorMessage("Please enter username and password");
@@ -53,23 +54,37 @@ namespace Blok3Game.GameStates
 
             try
             {
-                var registerData = new { username = usernameInput.Text, password = passwordInput.Text };
+                // make object of registerdata, this later gets sent to server as json
+                var registerData = new
+                {
+                    username = usernameInput.Text,
+                    password = passwordInput.Text
+                };
+
+                // registerdata to json
+                // send post request to server
                 string json = JsonConvert.SerializeObject(registerData);
                 StringContent content = new StringContent(json, Encoding.UTF8, "application/json");
 
-                HttpResponseMessage response = await httpClient.PostAsync("http://localhost:3000/api/register", content);
-                string responseBody = await response.Content.ReadAsStringAsync();
+                // send post request to server
+                HttpResponseMessage response = await httpClient.PostAsync("http://localhost:3000/api/register", content); // send to api endpoint
+                string responseBody = await response.Content.ReadAsStringAsync(); // read response
 
+                // check if response is success
+                // if success, go to login screen
                 if (response.IsSuccessStatusCode)
                     DisplayErrorMessage("Account created! Go back to log in.");
                 else
                 {
+                    // hte registration failed 
+                    // Try to extract a mesage from the response
                     dynamic error = JsonConvert.DeserializeObject(responseBody);
                     DisplayErrorMessage(error.message ?? "Registration failed.");
                 }
             }
             catch (Exception ex)
             {
+                // caatch unexpected errors (invalid response)
                 DisplayErrorMessage("Error: " + ex.Message);
             }
         }

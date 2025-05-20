@@ -16,18 +16,21 @@ namespace Blok3Game.GameStates
 {
     public class LoginScreen : MovableMenuItem
     {
+        // Input feilds
         private TextInput usernameInput;
         private TextInput passwordInput;
         private TextInput focusedInput;
 
+        // focus border should be drawn around the focused input field. doesnt work correctly yet but not a priority
         private SpriteGameObject focusBorder;
 
+        // communication with http
         private HttpClient httpClient;
-        private string apiBaseUrl = "http://localhost:3000/api";
+        private string apiBaseUrl = "http://localhost:3000/api"; //api endpoint
         private bool isLoggingIn = false;
         public LoginScreen() : base()
         {
-            httpClient = new HttpClient();
+            httpClient = new HttpClient(); //used to send login requests
             nextScreenName = GameStateManager.NAME_INPUT_SCREEN;
         }
 
@@ -103,22 +106,10 @@ namespace Blok3Game.GameStates
 
                 // Get detailed information about the input field
                 Rectangle inputBounds = input.BoundingBox;
-   	 
-                // // Log the input field properties
-                // Console.WriteLine("=== DEBUG: FOCUS INFO ===");
-                // Console.WriteLine($"Input Field: {(input == usernameInput ? "Username" : "Password")}");
-                // Console.WriteLine($"Input Position: X={input.Position.X}, Y={input.Position.Y}");
-                // Console.WriteLine($"Input GlobalPosition: X={input.GlobalPosition.X}, Y={input.GlobalPosition.Y}");
-                // Console.WriteLine($"Input BoundingBox: X={inputBounds.X}, Y={inputBounds.Y}, W={inputBounds.Width}, H={inputBounds.Height}");
-            
-                // // Log the focus border properties BEFORE changes (for debugging the scaling)
-                // Console.WriteLine($"Border BEFORE: Position=({focusBorder.Position.X}, {focusBorder.Position.Y}), Scale={focusBorder.Scale}");
-                // Console.WriteLine($"Border BEFORE: Sprite Size=({focusBorder.Sprite.Width}, {focusBorder.Sprite.Height})");
-                // Console.WriteLine($"Border BEFORE: Width={focusBorder.Width}, Height={focusBorder.Height}");
             
                 // Horizontal padding calculation
                 int horizontalPadding = 50; // Use a smaller value for testing, scaling doesnt work well yet
-                int verticalPadding = 5;
+                int verticalPadding = 5; // Vertical padding for broder
 
 
                 int targetWidth = inputBounds.Width + horizontalPadding * 2;
@@ -188,43 +179,58 @@ namespace Blok3Game.GameStates
             Animate(AnimationState.MovingOffscreenInactive);
         }
 
+        // try login with credentials
         private async Task AttemptLogin()
         {
             try
             {
+                // create logindata object
                 var loginData = new
                 {
                     username = usernameInput.Text,
                     password = passwordInput.Text
                 };
 
+                // convert logindata to json, so it can be sent to the server
                 string json = JsonConvert.SerializeObject(loginData);
+
+                // create content object to send to the server
                 StringContent content = new StringContent(json, Encoding.UTF8, "application/json");
 
+                //  send post request to the /login endpoint of server api
                 HttpResponseMessage response = await httpClient.PostAsync($"{apiBaseUrl}/login", content);
+
+                // read response frmm server
                 string responseBody = await response.Content.ReadAsStringAsync();
 
+                // login successful
                 if (response.IsSuccessStatusCode)
                 {
+                    // parse json response to get the token
                     dynamic loginResponse = JsonConvert.DeserializeObject(responseBody);
                     string token = loginResponse.token;
 
+                    // store token and username in the game session
                     GameSession.Current.AuthToken = token;
                     GameSession.Current.Username = usernameInput.Text;
 
+                    // store username for display in game
                     NameInputInscreen.playerName = usernameInput.Text;
 
+                    // next screen
                     nextScreenName = GameStateManager.NAME_INPUT_SCREEN;
                     Animate(AnimationState.MovingOffscreenInactive);
                 }
                 else
                 {
+                    // if login failed, try to extract and show the error message
                     dynamic errorResponse = JsonConvert.DeserializeObject(responseBody);
                     DisplayErrorMessage(errorResponse.message ?? "Login failed");
                 }
             }
             finally
             {
+                // reset the isLoggingIn flag so the button can be used again
                 isLoggingIn = false;
             }
         }
