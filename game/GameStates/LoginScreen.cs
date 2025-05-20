@@ -28,6 +28,8 @@ namespace Blok3Game.GameStates
         private HttpClient httpClient;
         private string apiBaseUrl = "http://localhost:3000/api"; //api endpoint
         private bool isLoggingIn = false;
+        public override Color BackgroundColor => new Color(100, 160, 210);
+
         public LoginScreen() : base()
         {
             httpClient = new HttpClient(); //used to send login requests

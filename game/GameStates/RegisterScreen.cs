@@ -17,6 +17,8 @@ namespace Blok3Game.GameStates
         private SpriteGameObject focusBorder;
         private TextInput focusedInput;
         private HttpClient httpClient; // http client for sending requests
+        public override Color BackgroundColor => new Color(100, 160, 210); 
+
 
         public RegisterScreen() : base()
         {
