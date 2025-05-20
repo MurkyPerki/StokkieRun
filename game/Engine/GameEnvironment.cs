@@ -4,6 +4,7 @@ using Blok3Game.Engine.Helpers;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Blok3Game.GameStates;
 
 public class GameEnvironment : Game
 {
@@ -140,7 +141,9 @@ public class GameEnvironment : Game
 
     protected override void Draw(GameTime gameTime)
     {
-        GraphicsDevice.Clear(Color.Black);
+        // Use the current game state's BackgroundColor if available, otherwise default to black
+        Color bgColor = (GameStateManager.CurrentGameState as MovableMenuItem)?.BackgroundColor ?? Color.Black;
+        GraphicsDevice.Clear(bgColor);
         spriteBatch.Begin(SpriteSortMode.Deferred, null, null, null, null, null, spriteScale);
         gameStateManager.Draw(gameTime, spriteBatch);
         spriteBatch.End();
