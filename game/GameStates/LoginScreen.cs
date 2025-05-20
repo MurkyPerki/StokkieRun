@@ -45,7 +45,7 @@ namespace Blok3Game.GameStates
                 (GameEnvironment.Screen.X - titleText.Size.X) / 2,
                 50
             );
-            titleText.Color = Color.White;
+            titleText.Color = Color.Black;
             AddText(titleText);
 
             focusBorder = new SpriteGameObject("Images/UI/FocusBorder", 1, "focusBorder");

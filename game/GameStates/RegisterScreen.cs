@@ -30,6 +30,7 @@ namespace Blok3Game.GameStates
             TextGameObject title = new TextGameObject("Fonts/TitleFont", 1, "title");
             title.Text = "REGISTER";
             title.Position = new Vector2((GameEnvironment.Screen.X - title.Size.X) / 2, 50);
+            title.Color = Color.Black;
             AddText(title);
 
             focusBorder = new SpriteGameObject("Images/UI/FocusBorder", 1, "focusBorder");
