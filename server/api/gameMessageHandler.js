@@ -7,6 +7,7 @@ class GameMessageHandler extends MessageHandler {
 
 	handleIncomingMessages(socket) {
 		this.#handleIncomingStartGameMessages(socket);
+		this.#handleIncomingTestMessages(socket);
 	}
 
 	#handleIncomingStartGameMessages(socket) {
@@ -17,6 +18,24 @@ class GameMessageHandler extends MessageHandler {
 			//the client in the specific room can then start the game.
 			//other clients can remove the game from the list of active games.
 			this._io.emit('start game', { roomId: data.roomId });
+		});
+	}
+
+	#handleIncomingTestMessages(socket)
+	{
+		socket.on("test data", (data) => 
+		{
+			const TestText = data.testText;
+			this._io.to(socket.roomId).emit("test data", {testText: TestText});
+		});
+	}
+
+	#handleIncoming(socket)
+	{
+		socket.on("test data", (data) => 
+		{
+			const TestText = data.testText;
+			this._io.to(socket.roomId).emit("test data", {testText: TestText});
 		});
 	}
 }
