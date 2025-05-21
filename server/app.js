@@ -24,11 +24,11 @@ app.use(bodyParser.json());
 //CORS config - Cross Origin Requests
 app.use(corsConfig);
 
-const registerRoutes = require("./routes/register");
-app.use("/api", registerRoutes);
+// const registerRoutes = require("./routes/register");
+// app.use("/api", registerRoutes);
 
-const loginRoutes = require("./routes/login");
-app.use("/api", loginRoutes);
+// const loginRoutes = require("./routes/login");
+// app.use("/api", loginRoutes);
 
 //------- END ROUTES -------
 
