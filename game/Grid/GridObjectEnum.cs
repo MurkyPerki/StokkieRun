@@ -6,6 +6,4 @@ public enum GridObject
     Player1,
     Player2,
     Wall,
-    WallCoreHorizontal,
-    WallCoreVertical
 }
