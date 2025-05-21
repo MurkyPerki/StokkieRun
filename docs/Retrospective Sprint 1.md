@@ -1,4 +1,4 @@
-# Sprint 1 – Retrospective Verslag
+# Retrospective – Sprint 1
 
 <img src="Retro_Sprint_1.jpg" alt="retro sprint 1" width="400"/>
 
