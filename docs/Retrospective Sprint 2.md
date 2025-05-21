@@ -9,7 +9,7 @@ Op verzoek van Jelle, die liever geen gebruik wilde maken van de standaard retro
 3. What posed a delay, setback or disruption? 
 4. Did we reach our goal?
 
-Deze vragen hebben we als volgt beantwoord, ondersteund door een visuele weergave:
+Deze vragen hebben we als volgt beantwoord:
 
 <img src="retro sprint 2.jpg" style="transform: rotate(-90deg); width:400px;" alt="Retro Sprint 2 afbeelding">
 
