@@ -82,14 +82,18 @@ public class WallPlacer : GameObject
         _currentMouseState = inputHelper.CurrentMouseState;
         _previousMouseState = inputHelper.PreviousMouseState;
 
-        if (_currentMouseState.RightButton == ButtonState.Pressed && 
+        if (_currentMouseState.RightButton == ButtonState.Pressed &&
             _previousMouseState.RightButton == ButtonState.Released)
             ChangeWallRotation();
 
-        else if (_currentMouseState.LeftButton == ButtonState.Pressed && 
+        else if (_currentMouseState.LeftButton == ButtonState.Pressed &&
             _previousMouseState.LeftButton == ButtonState.Released &&
             _validWallLocation)
-            PlaceWall();
+        {
+            PlaceWallFunction.PlaceWall(_position, _gridPosition, _rotation, _gameObjectList, _gridManager);
+            WallPlacerManager();
+            OnWallPlaced?.Invoke();
+        }
     }
 
     private void CheckIfValidWallLocation()
@@ -118,29 +122,11 @@ public class WallPlacer : GameObject
         _validWallLocation = _validWallLocation ? _gridManager.IsOnGrid(_mousePosition) : false;
     }
 
-    private void PlaceWall()
-    {
-        _gameObjectList.Add(new WallSprite(_position, _rotation, 1, "VerticalWall"));
-        _gridManager.AddToGrid(_gridPosition, GridObject.Wall);
-
-        if (_rotation == WallRotation.Horizontal)
-        {
-            _gridManager.AddToGrid(_gridPosition + new Vector2(-1, 0), GridObject.Wall);
-            _gridManager.AddToGrid(_gridPosition + new Vector2(1, 0), GridObject.Wall);  
-        }
-
-        else if (_rotation == WallRotation.Vertical)
-        {
-            _gridManager.AddToGrid(_gridPosition + new Vector2(0, -1), GridObject.Wall);
-            _gridManager.AddToGrid(_gridPosition + new Vector2(0, 1), GridObject.Wall);
-        }
-
-        OnWallPlaced?.Invoke();
-        WallPlacerManager();
-    }
+    
 
     private void WallPlacerManager()
     {
+
         _wallCanPlaceAmount -= 1;
         if(_wallCanPlaceAmount <= 0)
             _gameObjectList.Remove(this);
@@ -157,6 +143,5 @@ public class WallPlacer : GameObject
         spriteBatch.Draw(_currentTexture, _position - centerCorrection, Color.White);
     }
 }
-
 
 
