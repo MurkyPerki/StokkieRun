@@ -55,8 +55,9 @@ public class TurnManager
 
         private void OnPlayerMovePacketReceived(PlayerMovePacket packet)
         {
-            if (packet.UserId == CurrentPlayer.Id)
-                return;
+            /*if (packet.UserId == CurrentPlayer.Id)
+                return;*/ //commented out for sync checking
+                
 
             var player = _players.FirstOrDefault(p => p.Id == packet.UserId);
             if (player != null)
