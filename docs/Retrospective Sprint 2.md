@@ -2,7 +2,7 @@
 
 ## Methode: Mountain Climber
 
-Op verzoek van Jelle, die liever geen gebruik wilde maken van de standaard retro kit van Spotify, kregen we met toestemming van de docent de ruimte om zelf een retrospective methode te kiezen. We kozen gezamenlijk voor de Mountain Climber methode. Hierbij tekenden we een berg die symbool stond voor onze klim naar het sprintdoel. Tijdens deze klim reflecteerden we op vier centrale vragen:
+Op verzoek van Jelle, die liever geen gebruik wilde maken van de standaard retro kit van Spotify. De reden hiervoor is dat Jelle zelf muzikant is en nogal benadeeld is door bepaalde strategische keuzes die op het hoofdkantoor van Spotify zijn gemaakt. Vandaar dat Jelle zich liever distanciert van alles wat van het merk Spotify draagt. Deze reden was goed gekeurd door de docent en kregen de ruimte om zelf een retrospective methode te kiezen, zolang deze maar compleet genoeg was. We kozen gezamenlijk voor de Mountain Climber methode. Hierbij tekenden we een berg die symbool stond voor onze klim naar het sprintdoel. Tijdens deze klim reflecteerden we op vier centrale vragen:
 
 1. What obstacles did we face?
 2. What helped us on the climb toward our goal?
