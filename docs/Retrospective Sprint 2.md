@@ -45,8 +45,11 @@ Hoewel we ons best hebben gedaan, hadden we op het moment van de retrospective o
 Het belangrijkste knelpunt binnen het team is communicatie. Een deel van het team communiceert te weinig, wat leidt tot vertragingen. Binnen dit project zijn we erg afhankelijk van elkaar, en zonder goede communicatie werkt dat tegen ons. 
 
 Daarnaast willen we:
+
 - Deadlines serieuzer nemen. In plaats van vage afspraken willen we duidelijke en striktere afspraken maken.
+
 - Betere taakverdeling. Soms deed één persoon te veel. Dit had eerder besproken moeten worden, zodat we de taken eerlijker konden herverdelen.
+
 - Sneller problemen signaleren. Als iemand merkt dat het werk te veel wordt, moet dit direct worden gecommuniceerd, zodat we de planning kunnen aanpassen.
 
 Door deze aandachtspunten mee te nemen in de volgende sprint, hopen we als team efficiënter en effectiever samen te werken. Ons samenwerkingscontract is aan de hand hiervan geüpdate. Alle updates van deze retrospective staan in de kleur paars.
