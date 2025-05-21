@@ -9,6 +9,7 @@ namespace Blok3Game.GameStates
 {
     public class LobbyJoinOrCreateState : MovableMenuItem
     {
+        public override Color BackgroundColor => new Color(150, 25, 125);
         private Dictionary<string, Button> activeRooms;
 
         /**
