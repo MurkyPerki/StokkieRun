@@ -21,15 +21,13 @@ public class GridManager : GameObject
         //Variables
         _coordinateOffSet = new(GridSettings.TileSize / 4 + GridSettings.TileSpacing / 4);
 
-
-
         //grid drawing
         TileMapConstructor.ConstructTileMap(gameObjectList, GridSettings);
 
         //initializing grid map
         _gridMap = new GridObject[GridSettings.GridSize * 2 + 1, GridSettings.GridSize * 2 + 1];
 
-        //WallDataManager
+        //WallDataManager for compiling and processsing WallData send and received via datapackets
         WallDataManager = new WallDataManager(this, gameObjectList);
 
         // //wallPlacer
