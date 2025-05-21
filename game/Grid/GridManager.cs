@@ -30,7 +30,7 @@ public class GridManager : GameObject
         _gridMap = new GridObject[GridSettings.GridSize * 2 + 1, GridSettings.GridSize * 2 + 1];
 
         //WallDataManager
-        WallDataManager = new(this, gameObjectList);
+        WallDataManager = new WallDataManager(this, gameObjectList);
 
         // //wallPlacer
         // _wallPlacer = new WallPlacer(this, gameObjectList, 2);

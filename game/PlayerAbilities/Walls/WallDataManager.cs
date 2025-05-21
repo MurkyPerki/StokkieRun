@@ -17,11 +17,9 @@ public class WallDataManager
 
     public WallDataManager(GridManager gridManager, GameObjectList gameObjectList)
     {
-        _wallDataToBeSend.Add(new WallData(new Vector2(3,4), WallRotation.Horizontal));
-
-        ProcessIncomingWallData(_wallDataToBeSend);
         _gameObjectList = gameObjectList;
         _gridManager = gridManager;
+        ProcessIncomingWallData(_wallDataToBeSend);
     }
     public void AddWallDataToBeSend(Vector2 gridPosition, WallRotation rotation)
     {

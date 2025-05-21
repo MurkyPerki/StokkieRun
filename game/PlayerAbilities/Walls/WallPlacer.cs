@@ -91,6 +91,7 @@ public class WallPlacer : GameObject
             _validWallLocation)
         {
             PlaceWallFunction.PlaceWall(_position, _gridPosition, _rotation, _gameObjectList, _gridManager);
+            _gridManager.WallDataManager.AddWallDataToBeSend(_gridPosition, _rotation);
             WallPlacerManager();
             OnWallPlaced?.Invoke();
         }
