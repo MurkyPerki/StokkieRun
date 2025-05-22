@@ -32,17 +32,16 @@ public class GameState : GameObjectList
         // adjust int for amount of ap points
         _turnManager = new TurnManager(startingAp: 2);
         _gridManager = new GridManager(this);
-       
 
         _player1 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
-        new Point(11, 21),
+        new Point(11, 20),
         _turnManager,
         layer: 1);
 
         _player2 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
-        new Point(11, 0),
+        new Point(11, 3),
         _turnManager, 
         layer: 1);
 
