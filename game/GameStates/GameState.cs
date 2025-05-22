@@ -35,7 +35,7 @@ public class GameState : GameObjectList
 
         _player1 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
-        new Point(11, 20),
+        new Point(11, 19),
         _turnManager,
         layer: 1);
 
@@ -65,12 +65,20 @@ public class GameState : GameObjectList
 
     
     }
+    
+    public void EndGame(string winningPlayer)
+    {
+        var winScreen = new WinGameState(winningPlayer);
+        GameEnvironment.GameStateManager.AddGameState("win", winScreen);
+        GameEnvironment.GameStateManager.SwitchTo("win");
+    }
+
 
     public override void HandleInput(InputHelper inputHelper)
     {
-     
+
         base.HandleInput(inputHelper);
-    
+
     }   
 
     
