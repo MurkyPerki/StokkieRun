@@ -231,9 +231,8 @@ public class PlayerInterface : GameObjectList
     {
         int x = (int)gridCoord.X;
         int y = (int)gridCoord.Y;
-
-        return x >= 0 && y >= 0 &&
-            x < _gridManager.GridMap.GetLength(0) &&
-            y < _gridManager.GridMap.GetLength(1);
+        
+        return x >= 3 && x <= 20 &&
+            y >= 3 && y <= 20;
     }
 }
