@@ -7,6 +7,7 @@ using Blok3Game.playerAbilities.Walls;
 using Blok3Game.Grid;
 using Microsoft.Xna.Framework.Input;
 using System;
+using Blok3Game.Engine.AssetHandler;
 
 
 
@@ -21,6 +22,7 @@ public class GameState : GameObjectList
 
     // turn
     private TurnManager _turnManager;
+
     
 
    
@@ -32,7 +34,7 @@ public class GameState : GameObjectList
         // adjust int for amount of ap points
         _turnManager = new TurnManager(startingAp: 2);
         _gridManager = new GridManager(this);
-       
+
 
         _player1 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
@@ -43,7 +45,7 @@ public class GameState : GameObjectList
         _player2 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
         new Point(11, 0),
-        _turnManager, 
+        _turnManager,
         layer: 1);
 
         _player1.Name = NameInputInscreen.playerName;
@@ -51,9 +53,9 @@ public class GameState : GameObjectList
 
         _turnManager.RegisterPlayer(_player1);
         _turnManager.RegisterPlayer(_player2);
-         _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
+        _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
 
-    
+
         // add everything to scene
         Add(_gridManager);
         Add(_player1);
@@ -63,7 +65,7 @@ public class GameState : GameObjectList
         _turnManager.StartFirstTurn();
 
 
-    
+
     }
 
     public override void HandleInput(InputHelper inputHelper)

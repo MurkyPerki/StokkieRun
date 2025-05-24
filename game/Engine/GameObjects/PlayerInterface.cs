@@ -7,14 +7,17 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Blok3Game.playerAbilities.Walls;
 using Blok3Game.GameObjects;
+using Blok3Game.Engine.AssetHandler;
 
 public class PlayerInterface : GameObjectList
 {
     private bool player1Turn = true;
+    private bool isMusicOn = true;
     private Player _currentPlayer;
 
     private GridManager _gridManager;
     private TurnManager _turnmanager;
+    private AudioManager audioManager;
     private GameObjectList _gameObjectList;
     private WallPlacer wallPlacer;
     private UIButton moveButton;
@@ -27,6 +30,8 @@ public class PlayerInterface : GameObjectList
     private UIButton rightButton;
     private TextGameObject currentName;
 
+    private UIButton muteButton;
+
 
     public PlayerInterface(GridManager gridManager, GameObjectList gameObjectList, TurnManager turnManager, Player currentPlayer) : base()
     { //here I create instances of all buttons, will refactor it asap because its a long stretch of code now
@@ -37,6 +42,8 @@ public class PlayerInterface : GameObjectList
         _turnmanager = turnManager;
 
         _turnmanager.OnTurnChanged += HandleTurnChanged;
+
+       
 
         currentName = new TextGameObject("Fonts/TitleFont", 0, "turn");
         currentName.Text = player1Turn ? NameInputInscreen.playerName : "PLAYER 2";
@@ -82,6 +89,13 @@ public class PlayerInterface : GameObjectList
         rightButton.Visible = false;
         rightButton.Clicked += DirectionClick;
         Add(rightButton);
+
+        muteButton = new UIButton(new Vector2(1400, 700), 1.5f);
+        muteButton.Text = "MUSIC ON";
+        muteButton.Clicked += MusicClick;
+        Add(muteButton);
+
+
         UpdateCurrentPlayerText();
 
     }
@@ -176,6 +190,25 @@ public class PlayerInterface : GameObjectList
         _turnmanager.EndTurn();
 
 
+    }
+
+    private void MusicClick(object sender, EventArgs e)
+    {
+
+        isMusicOn = !isMusicOn;
+        if (isMusicOn)
+        {
+            AudioManager.MusicVolume = 0.5f;
+            muteButton.Text = "MUSIC ON";
+        }
+        else
+        {
+            AudioManager.MusicVolume = 0f;
+            muteButton.Text = "MUSIC OFF";
+        }
+
+        AudioManager.ChangeMusicVolume();
+        
     }
 
     private void TryMovePlayer(Vector2 movement)
