@@ -25,6 +25,7 @@ public class GameState : MultiPlayerLayer
     private TurnManager _turnManager;
     
     private KeyboardState _keyboardState;
+    private bool temp = true;
 
    
     public GameState() : base()
@@ -73,10 +74,11 @@ public class GameState : MultiPlayerLayer
     {
         base.HandleInput(inputHelper);
         _keyboardState = inputHelper.CurrentKeyboardState;
-        if (_keyboardState.IsKeyDown(Keys.P))
+        if (_keyboardState.IsKeyDown(Keys.P) && temp)
         {
+            temp = false;
             Console.WriteLine("keypress detected");
-            SocketClient.Instance.SendDataPacket(new WallDataPacket(_gridManager.WallDataManager.GetWallData(), SocketClient.Instance.UserId));
+            SocketClient.Instance.SendDataPacket(new WallDataPacket(5, 5, WallRotation.Horizontal, SocketClient.Instance.UserId));
         }
     }
     protected override void HandleIncomingMessages()
@@ -89,7 +91,8 @@ public class GameState : MultiPlayerLayer
     private void MultiplayerTest(WallDataPacket data)
     {
         Console.WriteLine("Method called");
-
+        WallData wallData = new(new Vector2(data.X, data.Y), data.WallRotation);
+        _gridManager.WallDataManager.ProcessIncomingWallData(wallData);
     }
   
 

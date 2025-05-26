@@ -11,7 +11,6 @@ namespace Blok3Game.playerAbilities.Walls;
 
 public class WallDataManager
 {
-    private List<WallData> _wallDataToSend = new ();
     private GridManager _gridManager;
     private GameObjectList _gameObjectList;
 
@@ -20,30 +19,21 @@ public class WallDataManager
         _gameObjectList = gameObjectList;
         _gridManager = gridManager;
     }
-    public void AddWallDataToSendList(Vector2 gridPosition, WallRotation rotation)
+    public void SendWallData(Vector2 gridPosition, WallRotation rotation)
     {
-        _wallDataToSend.Add(new WallData(gridPosition, rotation));
+        
     }
 
-    public List<WallData> GetWallData()
+    public void ProcessIncomingWallData(WallData wallData)
     {
-        List<WallData> SendingWallData = _wallDataToSend;
-        _wallDataToSend.Clear();
-        return SendingWallData;
-    }
-
-    public void ProcessIncomingWallData(List<WallData> incomingWallData)
-    {
-        foreach (WallData wallData in incomingWallData)
-        {
-            PlaceWallFunction.PlaceWall(
-                _gridManager.GridToScreenCoordinates(wallData.GridPosition),
-                wallData.GridPosition,
-                wallData.Rotation,
-                _gameObjectList,
-                _gridManager
-                );
-        }
+        Console.WriteLine(wallData.Rotation);
+        PlaceWallFunction.PlaceWall(
+            _gridManager.GridToScreenCoordinates(wallData.GridPosition),
+            wallData.GridPosition,
+            wallData.Rotation,
+            _gameObjectList,
+            _gridManager
+            );
     }
 }
 

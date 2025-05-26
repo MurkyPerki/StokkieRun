@@ -5,18 +5,22 @@ namespace Blok3Game.Engine.JSON
 {
     public class WallDataPacket : DataPacket
     {
-        public string UserId { get; set; }
-        public List<WallData> WallDataList { get; }
+        public string UserId { set; get; }
+        public int X { set; get; }
+        public int Y { set; get; }
+        public WallRotation WallRotation { set; get; }
 
         public WallDataPacket() : base()
         {
             EventName = "wall data";
         }
 
-        public WallDataPacket(List<WallData> wallDataList, string userId) : base()
+        public WallDataPacket(int x, int y, WallRotation wallRotation, string userId) : base()
         {
             EventName = "wall data";
-            WallDataList = wallDataList;
+            X = x;
+            Y = y;
+            WallRotation = wallRotation;
             UserId = userId;
         }
     }
