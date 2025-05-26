@@ -84,15 +84,19 @@ public class GameState : MultiPlayerLayer
     protected override void HandleIncomingMessages()
     {
         base.HandleIncomingMessages();
-        SocketClient.Instance.SubscribeToDataPacket<WallDataPacket>(MultiplayerTest);
+        SocketClient.Instance.SubscribeToDataPacket<WallDataPacket>(ProcessIncomingWallData);
     }
 
 
-    private void MultiplayerTest(WallDataPacket data)
+    private void ProcessIncomingWallData(WallDataPacket wallData)
     {
-        Console.WriteLine("Method called");
-        WallData wallData = new(new Vector2(data.X, data.Y), data.WallRotation);
-        _gridManager.WallDataManager.ProcessIncomingWallData(wallData);
+        if (wallData.UserId != SocketClient.Instance.UserId)
+        {
+            Console.WriteLine("Method called");
+            //WallData wallData = new(new Vector2(data.X, data.Y), data.WallRotation);
+            _gridManager.WallDataManager.ProcessIncomingWallData(wallData);
+        }
+        
     }
   
 

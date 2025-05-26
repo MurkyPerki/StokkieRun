@@ -62,8 +62,8 @@ public class WallPlacer : GameObject
         _position = _gridManager.ScreenCoordinateCorrection(_mousePosition, _borderParameters);
         _position = _gridManager.ClosestIntersection(_position);
         _gridPosition = _gridManager.ScreenToGridCoordinates(_position);
+        _validWallLocation = PlaceWallFunctions.CheckIfValidWallLocation(_gridPosition, _rotation, _gridManager);
 
-        CheckIfValidWallLocation();
         SpriteUpdate();
     }
 
@@ -88,48 +88,19 @@ public class WallPlacer : GameObject
 
         else if (_currentMouseState.LeftButton == ButtonState.Pressed &&
             _previousMouseState.LeftButton == ButtonState.Released &&
-            _validWallLocation)
-        {
-            PlaceWallFunction.PlaceWall(_position, _gridPosition, _rotation, _gameObjectList, _gridManager);
-            //_gridManager.WallDataManager.AddWallDataToSendList(_gridPosition, _rotation);
-            WallPlacerManager();
-            OnWallPlaced?.Invoke();
-        }
+            _validWallLocation &&
+            _gridManager.IsOnGrid(_mousePosition))
+            WallPlaceHandler();
     }
-
-    private void CheckIfValidWallLocation()
-    {
-        _validWallLocation = false;
-
-        //Check if grid nodes are free
-        if(_gridManager.OnTile(_gridPosition) == GridObject.Empty)
-        {
-            if (_rotation == WallRotation.Horizontal)
-            {
-                if(_gridManager.OnTile(_gridPosition + new Vector2(-1, 0)) == GridObject.Empty && 
-                   _gridManager.OnTile(_gridPosition + new Vector2(1, 0)) == GridObject.Empty)
-                   _validWallLocation = true;
-            }
-
-            else if (_rotation == WallRotation.Vertical)
-            {
-                if(_gridManager.OnTile(_gridPosition + new Vector2(0, -1)) == GridObject.Empty && 
-                   _gridManager.OnTile(_gridPosition + new Vector2(0, 1)) == GridObject.Empty)
-                   _validWallLocation = true;
-            }
-        }
-
-        //Check if mouse is inside The grid
-        _validWallLocation = _validWallLocation ? _gridManager.IsOnGrid(_mousePosition) : false;
-    }
-
     
-
-    private void WallPlacerManager()
+    private void WallPlaceHandler()
     {
+        PlaceWallFunctions.PlaceWall(_position, _gridPosition, _rotation, _gameObjectList, _gridManager);
+        WallDataManager.SendWallData(_gridPosition, _rotation);
+        OnWallPlaced?.Invoke();
 
         _wallCanPlaceAmount -= 1;
-        if(_wallCanPlaceAmount <= 0)
+        if (_wallCanPlaceAmount <= 0)
             _gameObjectList.Remove(this);
     }
 

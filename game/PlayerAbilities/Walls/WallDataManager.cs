@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using Blok3Game.Engine.GameObjects;
 using Blok3Game.Engine.Helpers;
+using Blok3Game.Engine.JSON;
+using Blok3Game.Engine.SocketIOClient;
 using Blok3Game.Grid;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -19,21 +21,26 @@ public class WallDataManager
         _gameObjectList = gameObjectList;
         _gridManager = gridManager;
     }
-    public void SendWallData(Vector2 gridPosition, WallRotation rotation)
+    public static void SendWallData(Vector2 gridPosition, WallRotation wallRotation)
     {
-        
+        SocketClient.Instance.SendDataPacket(new WallDataPacket((int)gridPosition.X, (int)gridPosition.Y, wallRotation, SocketClient.Instance.UserId));
     }
 
-    public void ProcessIncomingWallData(WallData wallData)
+    public void ProcessIncomingWallData(WallDataPacket wallData)
     {
-        Console.WriteLine(wallData.Rotation);
-        PlaceWallFunction.PlaceWall(
-            _gridManager.GridToScreenCoordinates(wallData.GridPosition),
-            wallData.GridPosition,
-            wallData.Rotation,
+        Vector2 GridPosition = new(wallData.X, wallData.Y);
+        if (PlaceWallFunctions.CheckIfValidWallLocation(GridPosition, wallData.WallRotation, _gridManager))
+        {
+            PlaceWallFunctions.PlaceWall(
+            _gridManager.GridToScreenCoordinates(GridPosition),
+            GridPosition,
+            wallData.WallRotation,
             _gameObjectList,
             _gridManager
             );
+        }
+        else { throw new Exception("Error: Given grid node occupied. Potential grid desync between instances!");}
+        
     }
 }
 

@@ -29,6 +29,7 @@ class GameMessageHandler extends MessageHandler {
 			const UserId = data.userId
 
 			this._io.emit('wall data', { x: X, y: Y, wallRotation: WallRotation, userId: UserId});
+			//this._io.to(roomId).emit('wall data', { x: X, y: Y, wallRotation: WallRotation, userId: UserId});
 		});
 	}
 }
