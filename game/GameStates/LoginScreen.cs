@@ -177,7 +177,7 @@ namespace Blok3Game.GameStates
 
         private void SkipLogin_Clicked(UIElement sender)
         {
-            nextScreenName = GameStateManager.NAME_INPUT_SCREEN;
+            nextScreenName = GameStateManager.LOBBY_JOIN_OR_CREATE_STATE;
             Animate(AnimationState.MovingOffscreenInactive);
         }
 
@@ -220,7 +220,7 @@ namespace Blok3Game.GameStates
                     NameInputInscreen.playerName = usernameInput.Text;
 
                     // next screen
-                    nextScreenName = GameStateManager.NAME_INPUT_SCREEN;
+                    nextScreenName = GameStateManager.LOBBY_JOIN_OR_CREATE_STATE;
                     Animate(AnimationState.MovingOffscreenInactive);
                 }
                 else

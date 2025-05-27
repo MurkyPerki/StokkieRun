@@ -53,10 +53,10 @@ public class GameState : MultiPlayerLayer
         _player1.Name = NameInputInscreen.playerName;
         _player2.Name = "PLAYER 2";
 
-        _turnManager.RegisterPlayer(_player1);
-        _turnManager.RegisterPlayer(_player2);
+        // _turnManager.RegisterPlayer(_player1);
+        // _turnManager.RegisterPlayer(_player2);
+        
         _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
-
 
         // add everything to scene
         Add(_gridManager);
