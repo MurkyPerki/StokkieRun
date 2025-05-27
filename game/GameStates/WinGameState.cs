@@ -17,12 +17,18 @@ namespace Blok3Game.GameStates
             winText.Color = Color.White;
 
             CreateButton(new Vector2(600, 300), "Return to Menu", OnReturnToMenu);
+            CreateButton(new Vector2(600, 370), "Play Again", OnPlayAgain);
         }
 
         private void OnReturnToMenu(UIElement element)
         {
             nextScreenName = "Start Screen"; 
             Animate(AnimationState.MovingOffscreenInactive);
+        }
+
+        private void OnPlayAgain(UIElement element)
+        {
+            GameEnvironment.GameStateManager.SwitchTo("Game");
         }
 
         public override void Reset()

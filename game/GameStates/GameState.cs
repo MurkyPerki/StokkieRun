@@ -1,4 +1,3 @@
-﻿
 ﻿using Microsoft.Xna.Framework;
 using Blok3Game.Engine.GameObjects;
 using Blok3Game.GameObjects;
@@ -81,6 +80,10 @@ public class GameState : GameObjectList
 
     }   
 
-    
+    public void ResetGame()
+    {
+        _player1.Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(new Vector2(11, 19)));
+        _player2.Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(new Vector2(11, 3)));
+    }
 }
 
