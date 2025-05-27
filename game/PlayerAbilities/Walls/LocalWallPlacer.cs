@@ -58,7 +58,9 @@ public class WallPlacer : GameObject
 
     public override void Update(GameTime gameTime)
     {
-        _borderParameters = _rotation == WallRotation.Horizontal ? _horizontalWallBorder : _verticalWallBorder;
+        if (_gridManager.IsOnGrid(_mousePosition))
+            _borderParameters = _rotation == WallRotation.Horizontal ? _horizontalWallBorder : _verticalWallBorder;
+            
         _position = _gridManager.ScreenCoordinateCorrection(_mousePosition, _borderParameters);
         _position = _gridManager.ClosestIntersection(_position);
         _gridPosition = _gridManager.ScreenToGridCoordinates(_position);
@@ -111,8 +113,11 @@ public class WallPlacer : GameObject
 
     public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
     {
-        Vector2 centerCorrection = new Vector2(_currentTexture.Width/2, _currentTexture.Height/2);
-        spriteBatch.Draw(_currentTexture, _position - centerCorrection, Color.White);
+        if (_gridManager.IsOnGrid(_mousePosition))
+        {
+            Vector2 centerCorrection = new Vector2(_currentTexture.Width/2, _currentTexture.Height/2);
+            spriteBatch.Draw(_currentTexture, _position - centerCorrection, Color.White);
+        }
     }
 }
 
