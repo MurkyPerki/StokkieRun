@@ -21,10 +21,14 @@ namespace Blok3Game
     	public string AuthToken { get; set; }
     	public string Username { get; set; }
     	public DateTime TokenExpiration { get; set; }
+		
+		//To obtain setting from db
+		public dynamic DynamicUserSettings { get; set; }
+		public bool MusicOn { get; set; } = true;
    	 
     	private GameSession()
-    	{
-    	}
+		{
+		}
    	 
     	public bool IsAuthenticated => !string.IsNullOrEmpty(AuthToken) && DateTime.Now < TokenExpiration;
     	public string GetAuthorizationHeader()

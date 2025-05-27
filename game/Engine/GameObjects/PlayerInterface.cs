@@ -8,6 +8,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Blok3Game.playerAbilities.Walls;
 using Blok3Game.GameObjects;
 using Blok3Game.Engine.AssetHandler;
+using Blok3Game;
 
 public class PlayerInterface : GameObjectList
 {
@@ -17,7 +18,6 @@ public class PlayerInterface : GameObjectList
 
     private GridManager _gridManager;
     private TurnManager _turnmanager;
-    private AudioManager audioManager;
     private GameObjectList _gameObjectList;
     private WallPlacer wallPlacer;
     private UIButton moveButton;
@@ -29,6 +29,7 @@ public class PlayerInterface : GameObjectList
     private UIButton leftButton;
     private UIButton rightButton;
     private TextGameObject currentName;
+    private TextGameObject musicStatus;
 
     private UIButton muteButton;
 
@@ -95,6 +96,12 @@ public class PlayerInterface : GameObjectList
         muteButton.Clicked += MusicClick;
         Add(muteButton);
 
+        //Commented out, this was only for testing purposes but might need it later
+        /*musicStatus = new TextGameObject("Fonts/TitleFont", 1, "musicStatus");
+        musicStatus.Position = new Vector2(650, 650);
+        Add(musicStatus);
+
+        UpdateMusicStatusText(GameSession.Current.MusicOn);*/
 
         UpdateCurrentPlayerText();
 
@@ -210,6 +217,28 @@ public class PlayerInterface : GameObjectList
         AudioManager.ChangeMusicVolume();
         
     }
+    public void SetMusicOn(bool isOn)
+    {
+        isMusicOn = isOn;
+        if (isMusicOn)
+        {
+            AudioManager.MusicVolume = 0.5f;
+            muteButton.Text = "MUSIC ON";
+        }
+        else
+        {
+            AudioManager.MusicVolume = 0f;
+            muteButton.Text = "MUSIC OFF";
+        }
+        AudioManager.ChangeMusicVolume();
+        UpdateMusicStatusText(isMusicOn);
+    }
+    private void UpdateMusicStatusText(bool isOn)
+    {
+        if (musicStatus != null)
+            musicStatus.Text = "Music setting: " + (isOn ? "ON" : "OFF");
+        
+}
 
     private void TryMovePlayer(Vector2 movement)
     {
