@@ -1,7 +1,7 @@
 const express = require("express"); // for handling http requests
 const bcrypt = require("bcrypt"); // for password hashing
 const jwt = require("jsonwebtoken"); // for authnetication tkoens
-const MySqlDatabase = require("./framework/utils/mysqlDatabase");
+const MySqlDatabase = require("../framework/utils/mysqlDatabase");
 
 const router = express.Router();
 const db = new MySqlDatabase();

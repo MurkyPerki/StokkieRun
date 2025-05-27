@@ -7,13 +7,15 @@ using Blok3Game.playerAbilities.Walls;
 using Blok3Game.Grid;
 using Microsoft.Xna.Framework.Input;
 using System;
+using Blok3Game.Engine.SocketIOClient;
+using Blok3Game.Engine.JSON;
 
 
 
 
 namespace Blok3Game.GameStates;
 
-public class GameState : GameObjectList
+public class GameState : MultiPlayerLayer
 {
     private Player _player1, _player2;
     private GridManager _gridManager;
@@ -22,6 +24,8 @@ public class GameState : GameObjectList
     // turn
     private TurnManager _turnManager;
     
+    private KeyboardState _keyboardState;
+    private bool temp = true;
 
    
     public GameState() : base()
@@ -32,7 +36,7 @@ public class GameState : GameObjectList
         // adjust int for amount of ap points
         _turnManager = new TurnManager(startingAp: 2);
         _gridManager = new GridManager(this);
-       
+
 
         _player1 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
@@ -43,7 +47,7 @@ public class GameState : GameObjectList
         _player2 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
         new Point(11, 0),
-        _turnManager, 
+        _turnManager,
         layer: 1);
 
         _player1.Name = NameInputInscreen.playerName;
@@ -52,9 +56,8 @@ public class GameState : GameObjectList
         // _turnManager.RegisterPlayer(_player1);
         // _turnManager.RegisterPlayer(_player2);
         
-         _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
+        _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
 
-    
         // add everything to scene
         Add(_gridManager);
         Add(_player1);
@@ -64,15 +67,38 @@ public class GameState : GameObjectList
         _turnManager.StartFirstTurn();
 
 
-    
+
     }
 
     public override void HandleInput(InputHelper inputHelper)
     {
-     
         base.HandleInput(inputHelper);
-    
-    }   
+        _keyboardState = inputHelper.CurrentKeyboardState;
+        if (_keyboardState.IsKeyDown(Keys.P) && temp)
+        {
+            temp = false;
+            Console.WriteLine("keypress detected");
+            SocketClient.Instance.SendDataPacket(new WallDataPacket(5, 5, WallRotation.Horizontal, SocketClient.Instance.UserId));
+        }
+    }
+    protected override void HandleIncomingMessages()
+    {
+        base.HandleIncomingMessages();
+        SocketClient.Instance.SubscribeToDataPacket<WallDataPacket>(ProcessIncomingWallData);
+    }
+
+
+    private void ProcessIncomingWallData(WallDataPacket wallData)
+    {
+        if (wallData.UserId != SocketClient.Instance.UserId)
+        {
+            Console.WriteLine("Method called");
+            //WallData wallData = new(new Vector2(data.X, data.Y), data.WallRotation);
+            _gridManager.WallDataManager.ProcessIncomingWallData(wallData);
+        }
+        
+    }
+  
 
     
 }
