@@ -203,10 +203,6 @@ public class PlayerInterface : GameObjectList
             rightButton.Visible = false;
 
         }
-
-
-
-
     }
 
     private void MusicClick(object sender, EventArgs e)
@@ -224,9 +220,9 @@ public class PlayerInterface : GameObjectList
             muteButton.Text = "MUSIC OFF";
         }
 
-        AudioManager.ChangeMusicVolume();
-        
+        AudioManager.ChangeMusicVolume();  
     }
+
     public void SetMusicOn(bool isOn)
     {
         isMusicOn = isOn;
@@ -247,8 +243,7 @@ public class PlayerInterface : GameObjectList
     {
         if (musicStatus != null)
             musicStatus.Text = "Music setting: " + (isOn ? "ON" : "OFF");
-        
-}
+    }
 
     private bool TryMovePlayer(Vector2 movement)
     {

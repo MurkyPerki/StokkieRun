@@ -190,5 +190,18 @@ public class GridManager : GameObject
         return false;
     }
 
+    public bool IsPlayerBetween(Vector2 fromGridPos, Vector2 toGridPos)
+    {
+        Vector2 diff = toGridPos - fromGridPos;
 
+        if ((Math.Abs(diff.X) == 2 && diff.Y == 0) || (Math.Abs(diff.Y) == 2 && diff.X == 0))
+        {
+            Vector2 between = fromGridPos + diff * 0.5f;
+            GridObject obj = OnTile(between);
+
+            return obj == GridObject.Player1 || obj == GridObject.Player2;
+        }
+
+        return false;
+    }
 }
