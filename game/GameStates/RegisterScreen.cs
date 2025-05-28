@@ -15,7 +15,6 @@ namespace Blok3Game.GameStates
         private TextInput usernameInput;
         private TextInput passwordInput;
         private SpriteGameObject focusBorder;
-        private TextInput focusedInput;
         private HttpClient httpClient; // http client for sending requests
         public override Color BackgroundColor => new Color(100, 160, 210); 
 
@@ -40,7 +39,7 @@ namespace Blok3Game.GameStates
 
             usernameInput = CreateTextInputField(new Vector2((GameEnvironment.Screen.X - 300) / 2, 150), "Username:");
             passwordInput = CreateTextInputField(new Vector2((GameEnvironment.Screen.X - 300) / 2, 250), "Password:");
-            SetFocus(usernameInput);
+            InputFocusManager.SetFocus(usernameInput);
 
             CreateButton(new Vector2((GameEnvironment.Screen.X - 200) / 2, 350), "Create Account", RegisterButton_Clicked);
             CreateButton(new Vector2((GameEnvironment.Screen.X - 200) / 2, 420), "Back", BackButton_Clicked);
@@ -105,34 +104,18 @@ namespace Blok3Game.GameStates
             if (IsActive && inputHelper.MouseLeftButtonPressed)
             {
                 if (usernameInput.BoundingBox.Contains(inputHelper.MousePosition))
-                    SetFocus(usernameInput);
+                    InputFocusManager.SetFocus(usernameInput);
                 else if (passwordInput.BoundingBox.Contains(inputHelper.MousePosition))
-                    SetFocus(passwordInput);
+                    InputFocusManager.SetFocus(passwordInput);
             }
 
             if (IsActive && inputHelper.KeyPressed(Keys.Tab))
             {
-                SetFocus(focusedInput == usernameInput ? passwordInput : usernameInput);
+                if (InputFocusManager.FocusedInput == usernameInput)
+                    InputFocusManager.SetFocus(passwordInput);
+                else
+                    InputFocusManager.SetFocus(usernameInput);
             }
-
-            if (IsActive && inputHelper.KeyPressed(Keys.Enter))
-                RegisterButton_Clicked(null);
-        }
-
-        private void SetFocus(TextInput input)
-        {
-            usernameInput.SetFocus(false);
-            passwordInput.SetFocus(false);
-            input.SetFocus(true);
-            focusedInput = input;
-
-            Rectangle inputBounds = input.BoundingBox;
-            focusBorder.Visible = true;
-            focusBorder.Position = new Vector2(inputBounds.X - 40, inputBounds.Y - 5);
-            focusBorder.Scale = Math.Max(
-                (float)(inputBounds.Width + 80) / focusBorder.Sprite.Width,
-                (float)(inputBounds.Height + 10) / focusBorder.Sprite.Height
-            );
         }
     }
 }
