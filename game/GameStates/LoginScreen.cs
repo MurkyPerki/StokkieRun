@@ -20,8 +20,7 @@ namespace Blok3Game.GameStates
         // Input feilds
         private TextInput usernameInput;
         private TextInput passwordInput;
-        // focus border should be drawn around the focused input field. doesnt work correctly yet but not a priority
-        private SpriteGameObject focusBorder;
+        private SpriteGameObject focusArrow;
 
         // communication with http
         private HttpClient httpClient;
@@ -49,8 +48,8 @@ namespace Blok3Game.GameStates
             titleText.Color = Color.Black;
             AddText(titleText);
 
-            focusBorder = new SpriteGameObject("Images/UI/FocusBorder", 1, "focusBorder");
-            Add(focusBorder);
+            focusArrow = new SpriteGameObject("Images/UI/focusarrow", 1, "focusArrow");
+            Add(focusArrow);
 
             // username input field
             usernameInput = CreateTextInputField(
@@ -84,6 +83,29 @@ namespace Blok3Game.GameStates
                 "Register",
                 GoToRegisterScreen
             );
+        }
+
+        public override void Update(GameTime gameTime)
+        {
+            base.Update(gameTime);
+
+            var input = InputFocusManager.FocusedInput;
+
+            if (input != null && (input == usernameInput || input == passwordInput))
+            {
+                Rectangle bounds = input.BoundingBox;
+
+                focusArrow.Visible = true;
+                focusArrow.Position = new Vector2(bounds.Left - 75, bounds.Center.Y - 160);
+
+                float baseScale = 0.1f;
+                float pulse = baseScale + 0.005f * (float)Math.Sin(gameTime.TotalGameTime.TotalSeconds * 4);
+                focusArrow.Scale = pulse;
+            }
+            else
+            {
+                focusArrow.Visible = false;
+            }
         }
 
         protected override void HandleIncomingMessages()
