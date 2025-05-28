@@ -7,10 +7,13 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Blok3Game.playerAbilities.Walls;
 using Blok3Game.GameObjects;
+using Blok3Game.Engine.AssetHandler;
+using Blok3Game;
 
 public class PlayerInterface : GameObjectList
 {
     private bool player1Turn = true;
+    private bool isMusicOn = true;
     private Player _currentPlayer;
 
     private GridManager _gridManager;
@@ -26,6 +29,9 @@ public class PlayerInterface : GameObjectList
     private UIButton leftButton;
     private UIButton rightButton;
     private TextGameObject currentName;
+    private TextGameObject musicStatus;
+
+    private UIButton muteButton;
 
 
     public PlayerInterface(GridManager gridManager, GameObjectList gameObjectList, TurnManager turnManager, Player currentPlayer) : base()
@@ -37,6 +43,8 @@ public class PlayerInterface : GameObjectList
         _turnmanager = turnManager;
 
         _turnmanager.OnTurnChanged += HandleTurnChanged;
+
+       
 
         currentName = new TextGameObject("Fonts/TitleFont", 0, "turn");
         currentName.Text = player1Turn ? NameInputInscreen.playerName : "PLAYER 2";
@@ -82,6 +90,19 @@ public class PlayerInterface : GameObjectList
         rightButton.Visible = false;
         rightButton.Clicked += DirectionClick;
         Add(rightButton);
+
+        muteButton = new UIButton(new Vector2(1400, 700), 1.5f);
+        muteButton.Text = "MUSIC ON";
+        muteButton.Clicked += MusicClick;
+        Add(muteButton);
+
+        //Commented out, this was only for testing purposes but might need it later
+        /*musicStatus = new TextGameObject("Fonts/TitleFont", 1, "musicStatus");
+        musicStatus.Position = new Vector2(650, 650);
+        Add(musicStatus);
+
+        UpdateMusicStatusText(GameSession.Current.MusicOn);*/
+
         UpdateCurrentPlayerText();
 
     }
@@ -177,6 +198,47 @@ public class PlayerInterface : GameObjectList
 
 
     }
+
+    private void MusicClick(object sender, EventArgs e)
+    {
+
+        isMusicOn = !isMusicOn;
+        if (isMusicOn)
+        {
+            AudioManager.MusicVolume = 0.5f;
+            muteButton.Text = "MUSIC ON";
+        }
+        else
+        {
+            AudioManager.MusicVolume = 0f;
+            muteButton.Text = "MUSIC OFF";
+        }
+
+        AudioManager.ChangeMusicVolume();
+        
+    }
+    public void SetMusicOn(bool isOn)
+    {
+        isMusicOn = isOn;
+        if (isMusicOn)
+        {
+            AudioManager.MusicVolume = 0.5f;
+            muteButton.Text = "MUSIC ON";
+        }
+        else
+        {
+            AudioManager.MusicVolume = 0f;
+            muteButton.Text = "MUSIC OFF";
+        }
+        AudioManager.ChangeMusicVolume();
+        UpdateMusicStatusText(isMusicOn);
+    }
+    private void UpdateMusicStatusText(bool isOn)
+    {
+        if (musicStatus != null)
+            musicStatus.Text = "Music setting: " + (isOn ? "ON" : "OFF");
+        
+}
 
     private void TryMovePlayer(Vector2 movement)
     {

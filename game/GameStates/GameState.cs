@@ -7,6 +7,7 @@ using Blok3Game.playerAbilities.Walls;
 using Blok3Game.Grid;
 using Microsoft.Xna.Framework.Input;
 using System;
+using Blok3Game.Engine.AssetHandler;
 using Blok3Game.Engine.SocketIOClient;
 using Blok3Game.Engine.JSON;
 
@@ -38,6 +39,7 @@ public class GameState : MultiPlayerLayer
         _gridManager = new GridManager(this);
 
 
+
         _player1 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
         new Point(11, 21),
@@ -65,6 +67,7 @@ public class GameState : MultiPlayerLayer
         Add(_playerInterface);
 
         _turnManager.StartFirstTurn();
+
 
 
 

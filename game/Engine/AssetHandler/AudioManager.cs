@@ -24,7 +24,7 @@ namespace Blok3Game.Engine.AssetHandler
         /// Music volume property.
         /// </summary>
         /// <remarks> Use this to change the music volume. </remarks>
-        public float MusicVolume { get; set; } = 0.5f;
+        public static float MusicVolume { get; set; } = 0.5f;
 
         /// <summary>
         ///     Sound effect volume property.
@@ -124,7 +124,7 @@ namespace Blok3Game.Engine.AssetHandler
         /// <summary>
         /// Sets the music volume with the <see cref="MusicVolume" /> property.
         /// </summary>
-        public void ChangeMusicVolume()
+        public static void ChangeMusicVolume()
         {
             MediaPlayer.Volume = MusicVolume;
         }

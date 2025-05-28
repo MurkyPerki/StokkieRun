@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework.Graphics;
+using Blok3Game.Engine.AssetHandler;
 
 
 namespace Blok3Game.GameStates
@@ -108,7 +109,7 @@ namespace Blok3Game.GameStates
 
                 // Get detailed information about the input field
                 Rectangle inputBounds = input.BoundingBox;
-            
+
                 // Horizontal padding calculation
                 int horizontalPadding = 50; // Use a smaller value for testing, scaling doesnt work well yet
                 int verticalPadding = 5; // Vertical padding for broder
@@ -120,19 +121,19 @@ namespace Blok3Game.GameStates
                 float scaleX = (float)targetWidth / focusBorder.Sprite.Width;
                 float scaleY = (float)targetHeight / focusBorder.Sprite.Height;
                 float newScale = Math.Max(scaleX, scaleY);
-   	 
+
                 Console.WriteLine($"Calculation: target dimensions=({targetWidth}, {targetHeight})");
                 Console.WriteLine($"Calculation: scales=({scaleX}, {scaleY}), max={newScale}");
 
                 focusBorder.Scale = newScale;
-            
+
                 Vector2 newPosition = new Vector2(
                     inputBounds.X - horizontalPadding,
                     inputBounds.Y - verticalPadding
                 );
-            
+
                 focusBorder.Position = newPosition;
-            
+
                 Console.WriteLine($"Border AFTER: Position=({focusBorder.Position.X}, {focusBorder.Position.Y}), Scale={focusBorder.Scale}");
                 Console.WriteLine($"Border AFTER: Expected widht={focusBorder.Sprite.Width * focusBorder.Scale}, Expetced Height={focusBorder.Sprite.Height * focusBorder.Scale}");
                 Console.WriteLine($"Border AFTER: Actual Width={focusBorder.Width}, Actual Height={focusBorder.Height}");
@@ -219,6 +220,9 @@ namespace Blok3Game.GameStates
                     // store username for display in game
                     NameInputInscreen.playerName = usernameInput.Text;
 
+                    //obtain user settings
+                    await ObtainUserSettings();
+
                     // next screen
                     nextScreenName = GameStateManager.LOBBY_JOIN_OR_CREATE_STATE;
                     Animate(AnimationState.MovingOffscreenInactive);
@@ -268,6 +272,49 @@ namespace Blok3Game.GameStates
             if (IsActive && inputHelper.KeyPressed(Keys.Enter) && !isLoggingIn)
             {
                 LoginButton_Clicked(null);
+            }
+        }
+
+        //still needs some work but it doesnt crash or error
+        private async Task ObtainUserSettings()
+        {
+            if (string.IsNullOrEmpty(GameSession.Current.AuthToken))
+                return;
+
+            httpClient.DefaultRequestHeaders.Authorization =
+                new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", GameSession.Current.AuthToken);
+
+            try
+            {
+                HttpResponseMessage response = await httpClient.GetAsync($"{apiBaseUrl}/user_settings");
+
+                if (response.IsSuccessStatusCode)
+                {
+                    string responseBody = await response.Content.ReadAsStringAsync();
+                    dynamic userSettings = JsonConvert.DeserializeObject(responseBody);
+
+                    bool musicOn = userSettings.music_on;
+                    Console.WriteLine("Music on setting =" + musicOn);
+
+                    GameSession.Current.MusicOn = musicOn;
+
+                    if (musicOn)
+                        AudioManager.MusicVolume = 0.5f;
+                    else
+                        AudioManager.MusicVolume = 0f;
+
+                    AudioManager.ChangeMusicVolume();
+
+                    //GameSession.Current.DynamicUserSettings = userSettings;
+                }
+                else
+                {
+                    Console.WriteLine("Did not get user Settings");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error obtaining user settngs" + ex.Message);
             }
         }
 	}
