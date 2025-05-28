@@ -28,6 +28,8 @@ namespace Blok3Game.GameStates
 
         private void OnPlayAgain(UIElement element)
         {
+            var gameState = (GameState)GameEnvironment.GameStateManager.GetGameState("Game");
+            gameState.ResetGame();
             GameEnvironment.GameStateManager.SwitchTo("Game");
         }
 
