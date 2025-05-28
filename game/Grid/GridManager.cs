@@ -10,6 +10,7 @@ public class GridManager : GameObject
     private GridObject[,] _gridMap;
     public GridObject[,] GridMap => _gridMap;
     public readonly GridSettings GridSettings = new();
+    public WallDataManager WallDataManager;
 
     private Vector2 _coordinateOffSet;
 
@@ -18,15 +19,16 @@ public class GridManager : GameObject
     public GridManager(GameObjectList gameObjectList)
     {
         //Variables
-        _coordinateOffSet = new (GridSettings.TileSize/4 + GridSettings.TileSpacing/4);
-
-        
+        _coordinateOffSet = new(GridSettings.TileSize / 4 + GridSettings.TileSpacing / 4);
 
         //grid drawing
         TileMapConstructor.ConstructTileMap(gameObjectList, GridSettings);
 
         //initializing grid map
-        _gridMap = new GridObject[GridSettings.GridSize * 2 + 1 ,GridSettings.GridSize * 2 + 1];
+        _gridMap = new GridObject[GridSettings.GridSize * 2 + 1, GridSettings.GridSize * 2 + 1];
+
+        //WallDataManager for compiling and processsing WallData send and received via datapackets
+        WallDataManager = new WallDataManager(this, gameObjectList);
 
         // //wallPlacer
         // _wallPlacer = new WallPlacer(this, gameObjectList, 2);
