@@ -90,9 +90,19 @@ namespace Blok3Game.GameObjects
                 return false;
 
             Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(gridCell));
+
+            int y = (int)gridCell.Y;
+
+            if ((Name == "PLAYER 1" && y == 3) || (Name == "PLAYER 2" && y == 19))
+            {
+                if (GameEnvironment.GameStateManager.CurrentGameState is Blok3Game.GameStates.GameState gameState)
+                {
+                    gameState.EndGame(Name == "PLAYER 1" ? "Player 1" : "Player 2");
+                }
+            }
+
             return true;
         }
-
 
         public bool TryPlaceWall(Vector2 gridCell, WallRotation rotation)
         {
