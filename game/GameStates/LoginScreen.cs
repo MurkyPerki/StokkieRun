@@ -20,8 +20,6 @@ namespace Blok3Game.GameStates
         // Input feilds
         private TextInput usernameInput;
         private TextInput passwordInput;
-        private TextInput focusedInput;
-
         // focus border should be drawn around the focused input field. doesnt work correctly yet but not a priority
         private SpriteGameObject focusBorder;
 
@@ -66,7 +64,7 @@ namespace Blok3Game.GameStates
                 "Password:"
             );
 
-            SetFocus(usernameInput);
+            InputFocusManager.SetFocus(usernameInput);
 
             // login button
             CreateButton(
@@ -86,59 +84,6 @@ namespace Blok3Game.GameStates
                 "Register",
                 GoToRegisterScreen
             );
-        }
-
-        private void SetFocus(TextInput input)
-        {
-            if (usernameInput != null)
-                usernameInput.SetFocus(false);
-
-
-            if (passwordInput != null)
-                passwordInput.SetFocus(false);
-
-
-            focusedInput = input;
-            input.SetFocus(true);
-
-
-            if (focusBorder != null)
-            {
-                focusBorder.Visible = true;
-
-
-                // Get detailed information about the input field
-                Rectangle inputBounds = input.BoundingBox;
-
-                // Horizontal padding calculation
-                int horizontalPadding = 50; // Use a smaller value for testing, scaling doesnt work well yet
-                int verticalPadding = 5; // Vertical padding for broder
-
-
-                int targetWidth = inputBounds.Width + horizontalPadding * 2;
-                int targetHeight = inputBounds.Height + verticalPadding * 2;
-
-                float scaleX = (float)targetWidth / focusBorder.Sprite.Width;
-                float scaleY = (float)targetHeight / focusBorder.Sprite.Height;
-                float newScale = Math.Max(scaleX, scaleY);
-
-                Console.WriteLine($"Calculation: target dimensions=({targetWidth}, {targetHeight})");
-                Console.WriteLine($"Calculation: scales=({scaleX}, {scaleY}), max={newScale}");
-
-                focusBorder.Scale = newScale;
-
-                Vector2 newPosition = new Vector2(
-                    inputBounds.X - horizontalPadding,
-                    inputBounds.Y - verticalPadding
-                );
-
-                focusBorder.Position = newPosition;
-
-                Console.WriteLine($"Border AFTER: Position=({focusBorder.Position.X}, {focusBorder.Position.Y}), Scale={focusBorder.Scale}");
-                Console.WriteLine($"Border AFTER: Expected widht={focusBorder.Sprite.Width * focusBorder.Scale}, Expetced Height={focusBorder.Sprite.Height * focusBorder.Scale}");
-                Console.WriteLine($"Border AFTER: Actual Width={focusBorder.Width}, Actual Height={focusBorder.Height}");
-                Console.WriteLine("end of debug");
-            }
         }
 
         protected override void HandleIncomingMessages()
@@ -249,23 +194,23 @@ namespace Blok3Game.GameStates
             {
                 if (usernameInput.BoundingBox.Contains(inputHelper.MousePosition))
                 {
-                    SetFocus(usernameInput);
+                    InputFocusManager.SetFocus(usernameInput);
                 }
                 else if (passwordInput.BoundingBox.Contains(inputHelper.MousePosition))
                 {
-                    SetFocus(passwordInput);
+                    InputFocusManager.SetFocus(passwordInput);
                 }
             }
 
             if (IsActive && inputHelper.KeyPressed(Keys.Tab))
             {
-                if (focusedInput == usernameInput)
+                if (InputFocusManager.FocusedInput == usernameInput)
                 {
-                    SetFocus(passwordInput);
+                    InputFocusManager.SetFocus(passwordInput);
                 }
                 else
                 {
-                    SetFocus(usernameInput);
+                    InputFocusManager.SetFocus(usernameInput);
                 }
             }
 
