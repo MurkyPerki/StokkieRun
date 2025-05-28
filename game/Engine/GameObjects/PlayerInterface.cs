@@ -10,8 +10,10 @@ using Blok3Game.GameObjects;
 using Blok3Game.Engine.AssetHandler;
 using Blok3Game;
 
+
 public class PlayerInterface : GameObjectList
 {
+    public event Action ExitGame;
     private bool player1Turn = true;
     private bool isMusicOn = true;
     private Player _currentPlayer;
@@ -32,6 +34,7 @@ public class PlayerInterface : GameObjectList
     private TextGameObject musicStatus;
 
     private UIButton muteButton;
+    private UIButton exitButton;
 
 
     public PlayerInterface(GridManager gridManager, GameObjectList gameObjectList, TurnManager turnManager, Player currentPlayer) : base()
@@ -44,7 +47,7 @@ public class PlayerInterface : GameObjectList
 
         _turnmanager.OnTurnChanged += HandleTurnChanged;
 
-       
+
 
         currentName = new TextGameObject("Fonts/TitleFont", 0, "turn");
         currentName.Text = player1Turn ? NameInputInscreen.playerName : "PLAYER 2";
@@ -95,6 +98,11 @@ public class PlayerInterface : GameObjectList
         muteButton.Text = "MUSIC ON";
         muteButton.Clicked += MusicClick;
         Add(muteButton);
+
+        exitButton = new UIButton(new Vector2(1500, 700), 1.5f);
+        exitButton.Text = "EXIT";
+        exitButton.Clicked += ExitClick;
+        Add(exitButton);
 
         //Commented out, this was only for testing purposes but might need it later
         /*musicStatus = new TextGameObject("Fonts/TitleFont", 1, "musicStatus");
@@ -238,7 +246,12 @@ public class PlayerInterface : GameObjectList
         if (musicStatus != null)
             musicStatus.Text = "Music setting: " + (isOn ? "ON" : "OFF");
         
-}
+    }
+
+    private void ExitClick(object sender, EventArgs e)
+    {
+        ExitGame?.Invoke();
+    }
 
     private void TryMovePlayer(Vector2 movement)
     {

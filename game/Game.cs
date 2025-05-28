@@ -10,23 +10,29 @@ namespace BaseProject
 {
     public class Game : GameEnvironment
     {   
+        public static Game Instance { get; private set; }
         private Texture2D texture;
         private SpriteFont titleFont;
         private SpriteFont textFont;
 
+        public Game()
+        {
+            Instance = this;
+        }
+
         protected override void LoadContent()
         {
             base.LoadContent();
-			
+
             screen = new Point(1600, 900);
             ApplyResolutionSettings(true);
             texture = Content.Load<Texture2D>("Images/StartScreen/BackgroundImage");
             textFont = Content.Load<SpriteFont>("Fonts/SpriteFont");
             titleFont = Content.Load<SpriteFont>("Fonts/TitleFont");
 
-    
-			
-			AssetManager.AudioManager.PlaySong("startscherm 4", true);
+
+
+            AssetManager.AudioManager.PlaySong("startscherm 4", true);
 
             GameStateManager.AddGameState(GameStateManager.START_SCREEN, new StartScreen(texture, titleFont));
             GameStateManager.AddGameState(GameStateManager.LOGIN_SCREEN, new LoginScreen());

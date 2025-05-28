@@ -59,6 +59,7 @@ public class GameState : MultiPlayerLayer
         // _turnManager.RegisterPlayer(_player2);
         
         _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
+        _playerInterface.ExitGame += () => BaseProject.Game.Instance.Exit();
 
         // add everything to scene
         Add(_gridManager);
