@@ -14,7 +14,7 @@ namespace Blok3Game.GameStates
     {
         private TextInput usernameInput;
         private TextInput passwordInput;
-        private SpriteGameObject focusBorder;
+        private SpriteGameObject focusArrow;
         private HttpClient httpClient; // http client for sending requests
         public override Color BackgroundColor => new Color(100, 160, 210); 
 
@@ -34,8 +34,8 @@ namespace Blok3Game.GameStates
             title.Color = Color.Black;
             AddText(title);
 
-            focusBorder = new SpriteGameObject("Images/UI/FocusBorder", 1, "focusBorder");
-            Add(focusBorder);
+            focusArrow = new SpriteGameObject("Images/UI/focusarrow", 1, "focusArrow");
+            Add(focusArrow);
 
             usernameInput = CreateTextInputField(new Vector2((GameEnvironment.Screen.X - 300) / 2, 150), "Username:");
             passwordInput = CreateTextInputField(new Vector2((GameEnvironment.Screen.X - 300) / 2, 250), "Password:");
@@ -43,6 +43,29 @@ namespace Blok3Game.GameStates
 
             CreateButton(new Vector2((GameEnvironment.Screen.X - 200) / 2, 350), "Create Account", RegisterButton_Clicked);
             CreateButton(new Vector2((GameEnvironment.Screen.X - 200) / 2, 420), "Back", BackButton_Clicked);
+        }
+
+        public override void Update(GameTime gameTime)
+        {
+            base.Update(gameTime);
+
+            var input = InputFocusManager.FocusedInput;
+
+            if (input != null && (input == usernameInput || input == passwordInput))
+            {
+                Rectangle bounds = input.BoundingBox;
+                focusArrow.Visible = true;
+
+                focusArrow.Position = new Vector2(bounds.Left - 75, bounds.Center.Y - 160);
+
+                float baseScale = 0.1f;
+                float pulse = baseScale + 0.005f * (float)Math.Sin(gameTime.TotalGameTime.TotalSeconds * 4);
+                focusArrow.Scale = pulse;
+            }
+            else
+            {
+                focusArrow.Visible = false;
+            }
         }
 
         private async void RegisterButton_Clicked(UIElement sender)
