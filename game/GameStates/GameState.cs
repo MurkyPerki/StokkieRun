@@ -1,4 +1,3 @@
-﻿
 ﻿using Microsoft.Xna.Framework;
 using Blok3Game.Engine.GameObjects;
 using Blok3Game.GameObjects;
@@ -42,21 +41,18 @@ public class GameState : MultiPlayerLayer
 
         _player1 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
-        new Point(11, 21),
+        new Point(11, 19),
         _turnManager,
         layer: 1);
 
         _player2 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
-        new Point(11, 0),
-        _turnManager,
+        new Point(11, 3),
+        _turnManager, 
         layer: 1);
 
         _player1.Name = NameInputInscreen.playerName;
         _player2.Name = "PLAYER 2";
-
-        // _turnManager.RegisterPlayer(_player1);
-        // _turnManager.RegisterPlayer(_player2);
         
         _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
 
@@ -69,9 +65,16 @@ public class GameState : MultiPlayerLayer
         _turnManager.StartFirstTurn();
 
 
-
-
+    
     }
+    
+    public void EndGame(string winningPlayer)
+    {
+        var winScreen = new WinGameState(winningPlayer);
+        GameEnvironment.GameStateManager.AddGameState("win", winScreen);
+        GameEnvironment.GameStateManager.SwitchTo("win");
+    }
+
 
     public override void HandleInput(InputHelper inputHelper)
     {
@@ -103,6 +106,10 @@ public class GameState : MultiPlayerLayer
     }
   
 
-    
+    public void ResetGame()
+    {
+        _player1.Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(new Vector2(11, 19)));
+        _player2.Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(new Vector2(11, 3)));
+    }
 }
 

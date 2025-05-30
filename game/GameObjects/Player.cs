@@ -2,7 +2,6 @@ using System;
 using Microsoft.Xna.Framework;
 using Blok3Game.Engine.Helpers;
 using Blok3Game.Engine.GameObjects;
-using Blok3Game.GameObjects;
 using Blok3Game.Grid;
 using Blok3Game.playerAbilities.Walls;
 using Microsoft.Xna.Framework.Input;
@@ -75,7 +74,7 @@ namespace Blok3Game.GameObjects
              if (_turnManager.CurrentPlayer != this)
                 return;
                 
-            base.HandleInput(inputHelper);
+             base.HandleInput(inputHelper);
         }
 
         public bool TryMoveTo(Vector2 gridCell)
@@ -85,14 +84,24 @@ namespace Blok3Game.GameObjects
 
             if (_gridManager.OnTile(gridCell) != GridObject.Empty)
                 return false;
-
+            
+            Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(gridCell));
+            
             if (!TrySpendAp(1))
                 return false;
+            
+            int y = (int)gridCell.Y;
 
-            Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(gridCell));
+            if ((Name == "PLAYER 1" && y == 3) || (Name == "PLAYER 2" && y == 19))
+            {
+                if (GameEnvironment.GameStateManager.CurrentGameState is GameStates.GameState gameState)
+                {
+                    gameState.EndGame(Name == "PLAYER 1" ? "Player 1" : "Player 2");
+                }
+            }
+
             return true;
         }
-
 
         public bool TryPlaceWall(Vector2 gridCell, WallRotation rotation)
         {
