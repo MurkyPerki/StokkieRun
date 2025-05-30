@@ -22,20 +22,25 @@ namespace Blok3Game.GameStates
             gameNameInput.UIElementState = UIElementMouseState.Disabled;
             CreateButtons();
         }
+        
+        public void UpdatePlayerName(string playerName)
+    {
+        playerNameInput.SetText(playerName);
+    }
 
         private void OnRoomCreatedDataReceived(CreateRoomData data)
         {
-			string userId = SocketClient.Instance.UserId;
+            string userId = SocketClient.Instance.UserId;
             SocketClient.Instance.RoomId = data.RoomId;
             if (data.Author == userId)
             {
                 SocketClient.Instance.SendDataPacket(new EnterRoomData()
-                {                    
+                {
                     RoomId = data.RoomId,
                     Player = new PlayerData()
                     {
                         Name = playerNameInput.Text,
-						UserId = userId
+                        UserId = userId
                     }
                 });
                 nextScreenName = GameStateManager.LOBBY_WAIT_FOR_PLAYERS_STATE;
