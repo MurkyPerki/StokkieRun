@@ -13,6 +13,8 @@ namespace Blok3Game.GameStates
         {
             playerNameInput = CreateTextInputField(new Vector2(211, 250), "ENTER YOUR NAME");
             gameNameInput = CreateTextInputField(new Vector2(211, 350), "ENTER GAME NAME");
+
+            playerNameInput.SetText(GameSession.Current.Username ?? "Player");
             
             playerNameInput.Clicked += OnTextInputClicked;
             gameNameInput.Clicked += OnTextInputClicked;
