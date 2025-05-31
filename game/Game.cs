@@ -19,7 +19,7 @@ namespace BaseProject
             base.LoadContent();
 			
             screen = new Point(1600, 900);
-            ApplyResolutionSettings(true);
+            ApplyResolutionSettings(false);
             texture = Content.Load<Texture2D>("Images/StartScreen/BackgroundImage");
             textFont = Content.Load<SpriteFont>("Fonts/SpriteFont");
             titleFont = Content.Load<SpriteFont>("Fonts/TitleFont");

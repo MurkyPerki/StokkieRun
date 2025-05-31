@@ -13,27 +13,38 @@ namespace Blok3Game.GameStates
         {
             playerNameInput = CreateTextInputField(new Vector2(211, 250), "ENTER YOUR NAME");
             gameNameInput = CreateTextInputField(new Vector2(211, 350), "ENTER GAME NAME");
-            
+
+            playerNameInput.SetText(GameSession.Current.Username ?? "Player");
+            //gameNameInput.SetText(GameSession.Current.Username + "'s Game");
+
             playerNameInput.Clicked += OnTextInputClicked;
             gameNameInput.Clicked += OnTextInputClicked;
 
             gameNameInput.UIElementState = UIElementMouseState.Disabled;
             CreateButtons();
+
+            
+        }
+
+        public void UpdatePlayerName(string playerName)
+        {
+            playerNameInput.SetText(playerName);
+            gameNameInput.SetText(playerName + "'s game");
         }
 
         private void OnRoomCreatedDataReceived(CreateRoomData data)
         {
-			string userId = SocketClient.Instance.UserId;
+            string userId = SocketClient.Instance.UserId;
             SocketClient.Instance.RoomId = data.RoomId;
             if (data.Author == userId)
             {
                 SocketClient.Instance.SendDataPacket(new EnterRoomData()
-                {                    
+                {
                     RoomId = data.RoomId,
                     Player = new PlayerData()
                     {
                         Name = playerNameInput.Text,
-						UserId = userId
+                        UserId = userId
                     }
                 });
                 nextScreenName = GameStateManager.LOBBY_WAIT_FOR_PLAYERS_STATE;
@@ -43,28 +54,28 @@ namespace Blok3Game.GameStates
 
         protected override void HandleIncomingMessages()
         {
-			base.HandleIncomingMessages();
+            base.HandleIncomingMessages();
             SocketClient.Instance.SubscribeToDataPacket<CreateRoomData>(OnRoomCreatedDataReceived);
         }
 
         private void CreateButtons()
-        { 
+        {
             Button buttonCreate = CreateButton(new Vector2(150, 525), "CREATE GAME", OnButtonCreateClicked);
             Button buttonCancel = CreateButton(new Vector2(450, 525), "CANCEL", OnButtonCancelClicked);
         }
 
         private void OnButtonCreateClicked(UIElement element)
         {
-			GameEnvironment.AssetManager.AudioManager.PlaySoundEffect("button_agree");
-            SocketClient.Instance.SendDataPacket(new CreateRoomData() 
+            GameEnvironment.AssetManager.AudioManager.PlaySoundEffect("button_agree");
+            SocketClient.Instance.SendDataPacket(new CreateRoomData()
             {
-                RoomId = gameNameInput.Text 
+                RoomId = gameNameInput.Text
             });
         }
 
         private void OnButtonCancelClicked(UIElement element)
         {
-			GameEnvironment.AssetManager.AudioManager.PlaySoundEffect("button_cancel");
+            GameEnvironment.AssetManager.AudioManager.PlaySoundEffect("button_cancel");
             nextScreenName = GameStateManager.GO_TO_PREVIOUS_SCREEN;
             Animate(AnimationState.MovingOffscreenInactive);
         }
@@ -78,5 +89,8 @@ namespace Blok3Game.GameStates
 
             uiElement.UIElementState = UIElementMouseState.Normal;
         }
+       
+        
+        
     }
 }

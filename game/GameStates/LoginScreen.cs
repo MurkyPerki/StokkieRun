@@ -190,6 +190,11 @@ namespace Blok3Game.GameStates
                     //obtain user settings
                     await ObtainUserSettings();
 
+
+                    var createState = (LobbyCreateGameState)GameEnvironment.GameStateManager.GetGameState(GameStateManager.LOBBY_CREATE_GAME_STATE);
+                    var joinState = (LobbyJoinGameState)GameEnvironment.GameStateManager.GetGameState(GameStateManager.LOBBY_JOIN_GAME_STATE);
+                    createState.UpdatePlayerName(GameSession.Current.Username);
+                    joinState.UpdatePlayerName(GameSession.Current.Username);
                     // next screen
                     nextScreenName = GameStateManager.LOBBY_JOIN_OR_CREATE_STATE;
                     Animate(AnimationState.MovingOffscreenInactive);

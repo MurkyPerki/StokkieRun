@@ -21,15 +21,15 @@ public class StartScreen : MovableMenuItem
         Button button = new Button(new Vector2(1500 / 2, 900 / 2), 3f, "PlayButton@1x4");
         button.Text = "";
 
-        button.Clicked += OnButtonClicked;
+        button.Clicked += OnAccountButtonClicked;
 
         Add(button);
         
-        CreateButton(
+        /*CreateButton(
             new Vector2((GameEnvironment.Screen.X / 2) - 200, (GameEnvironment.Screen.Y / 2) + 100),
             "Account",
             OnAccountButtonClicked
-        );
+        );*/
     }
     
     private void OnAccountButtonClicked(UIElement sender)

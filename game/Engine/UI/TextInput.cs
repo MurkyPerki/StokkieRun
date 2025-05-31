@@ -167,6 +167,14 @@ namespace Blok3Game.Engine.UI
 
             //HandleCharacterInput(inputHelper);
         }
+        public void SetText(string newText)
+        {
+            if (newText.Length <= CharacterLimit)
+                text.Text = newText;
+            else
+                text.Text = newText.Substring(0, CharacterLimit);
+            
+        }
         public string Text => text.Text;
     }
 }
