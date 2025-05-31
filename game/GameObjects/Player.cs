@@ -19,7 +19,8 @@ namespace Blok3Game.GameObjects
 
         // this is for whenever the ap changes, you can use this for ui for example
         public event Action<int> OnApChanged;
-        public string Name {get; set; } = "PLAYER";
+        public event Action<Vector2> OnPlayerMoved;
+        public string Name { get; set; } = "PLAYER";
 
         private readonly TurnManager _turnManager;
         private readonly GridManager _gridManager; 
@@ -102,12 +103,16 @@ namespace Blok3Game.GameObjects
 
             return true;
         }
+        public void SetPosition(Vector2 gridpos)
+        {
+            Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(gridpos));
+        }
 
         public bool TryPlaceWall(Vector2 gridCell, WallRotation rotation)
         {
             if (_turnManager.CurrentPlayer != this)
                 return false;
-            
+
             if (!TrySpendAp(1))
                 return false;
 

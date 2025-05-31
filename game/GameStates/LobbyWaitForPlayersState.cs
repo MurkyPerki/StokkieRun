@@ -10,6 +10,7 @@ namespace Blok3Game.GameStates
 {
     public class LobbyWaitForPlayersState : MovableMenuItem
     {
+        public override Color BackgroundColor => new Color(150, 25, 125);
         private Dictionary<string, TextGameObject> players = new Dictionary<string, TextGameObject>();
 
         public LobbyWaitForPlayersState() : base()
