@@ -16,6 +16,7 @@ public class GameStateManager : IGameLoopObject
     public const string NAME_INPUT_SCREEN = "Name Input Screen";
     public const string LOGIN_SCREEN = "LOGIN_SCREEN";
     public const string REGISTER_SCREEN = "REGISTER_SCREEN";
+    public const string WIN_SCREEN = "Win Screen";
 
     private readonly Stack<string> previousGameStates = new Stack<string>();
     private string currentStateName = string.Empty;

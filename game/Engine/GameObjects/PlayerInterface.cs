@@ -179,9 +179,6 @@ public class PlayerInterface : GameObjectList
 
         if (_currentPlayer == _turnmanager.CurrentPlayer)
         {
-
-
-
             if (clickedButton == upButton)
                 movement = new Vector2(0, -1);
             else if (clickedButton == downButton)
@@ -190,19 +187,32 @@ public class PlayerInterface : GameObjectList
                 movement = new Vector2(-1, 0);
             else if (clickedButton == rightButton)
                 movement = new Vector2(1, 0);
-
-            TryMovePlayer(movement);
+            
+            bool moveSuccessful = TryMovePlayer(movement);
+            
+            
+            moveButton.Visible = true;
+            actionButton.Visible = true;
+            backButton.Visible = false;
+            upButton.Visible = false;
+            downButton.Visible = false;
+            leftButton.Visible = false;
+            rightButton.Visible = false;
+            
+        }
+        else
+        {
+            moveButton.Visible = true;
+            actionButton.Visible = true;
+            backButton.Visible = false;
+            upButton.Visible = false;
+            downButton.Visible = false;
+            leftButton.Visible = false;
+            rightButton.Visible = false;
 
         }
 
-        moveButton.Visible = true;
-        actionButton.Visible = true;
-        backButton.Visible = false;
-        upButton.Visible = false;
-        downButton.Visible = false;
-        leftButton.Visible = false;
-        rightButton.Visible = false;
-        _turnmanager.EndTurn();
+
 
 
     }
@@ -253,22 +263,24 @@ public class PlayerInterface : GameObjectList
         ExitGame?.Invoke();
     }
 
-    private void TryMovePlayer(Vector2 movement)
+    private bool TryMovePlayer(Vector2 movement)
     {
         Vector2 currentGridPos = _gridManager.ScreenToGridCoordinates(_currentPlayer.Position);
         Vector2 newGridPos = currentGridPos + movement * 2;
 
         if (!IsWithinGridBounds(newGridPos))
-            return;
+            return false;
 
         if (_gridManager.IsWallBetween(currentGridPos, newGridPos))
-            return;
+            return false;
 
+        bool moveSuccessful = _currentPlayer.TryMoveTo(newGridPos);
         if (_currentPlayer.TryMoveTo(newGridPos))
         {
-
             _gridManager.MoveTo(currentGridPos, newGridPos/*, _currentPlayer*/);
         }
+
+        return moveSuccessful;
     }
 
     public override void HandleInput(InputHelper inputHelper)
@@ -306,9 +318,8 @@ public class PlayerInterface : GameObjectList
     {
         int x = (int)gridCoord.X;
         int y = (int)gridCoord.Y;
-
-        return x >= 0 && y >= 0 &&
-            x < _gridManager.GridMap.GetLength(0) &&
-            y < _gridManager.GridMap.GetLength(1);
+        
+        return x >= 3 && x <= 20 &&
+            y >= 3 && y <= 20;
     }
 }
