@@ -16,8 +16,16 @@ namespace Blok3Game.GameStates
         public LobbyJoinGameState() : base()
         {
             playerNameInput = CreateTextInputField(new Vector2(211, 350), "ENTER YOUR NAME");
+			playerNameInput.SetText(GameSession.Current.Username ?? "Player");
             CreateButtons();
         }
+
+		public void UpdatePlayerName(string playerName)
+        {
+            playerNameInput.SetText(playerName);
+            
+        }
+
 
 		protected override void HandleIncomingMessages()
 		{

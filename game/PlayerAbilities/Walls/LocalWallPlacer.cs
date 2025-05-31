@@ -58,12 +58,14 @@ public class WallPlacer : GameObject
 
     public override void Update(GameTime gameTime)
     {
-        _borderParameters = _rotation == WallRotation.Horizontal ? _horizontalWallBorder : _verticalWallBorder;
+        if (_gridManager.IsOnGrid(_mousePosition))
+            _borderParameters = _rotation == WallRotation.Horizontal ? _horizontalWallBorder : _verticalWallBorder;
+            
         _position = _gridManager.ScreenCoordinateCorrection(_mousePosition, _borderParameters);
         _position = _gridManager.ClosestIntersection(_position);
         _gridPosition = _gridManager.ScreenToGridCoordinates(_position);
+        _validWallLocation = PlaceWallFunctions.CheckIfValidWallLocation(_gridPosition, _rotation, _gridManager);
 
-        CheckIfValidWallLocation();
         SpriteUpdate();
     }
 
@@ -82,67 +84,25 @@ public class WallPlacer : GameObject
         _currentMouseState = inputHelper.CurrentMouseState;
         _previousMouseState = inputHelper.PreviousMouseState;
 
-        if (_currentMouseState.RightButton == ButtonState.Pressed && 
+        if (_currentMouseState.RightButton == ButtonState.Pressed &&
             _previousMouseState.RightButton == ButtonState.Released)
             ChangeWallRotation();
 
-        else if (_currentMouseState.LeftButton == ButtonState.Pressed && 
+        else if (_currentMouseState.LeftButton == ButtonState.Pressed &&
             _previousMouseState.LeftButton == ButtonState.Released &&
-            _validWallLocation)
-            PlaceWall();
+            _validWallLocation &&
+            _gridManager.IsOnGrid(_mousePosition))
+            WallPlaceHandler();
     }
-
-    private void CheckIfValidWallLocation()
+    
+    private void WallPlaceHandler()
     {
-        _validWallLocation = false;
-
-        //Check if grid nodes are free
-        if(_gridManager.OnTile(_gridPosition) == GridObject.Empty)
-        {
-            if (_rotation == WallRotation.Horizontal)
-            {
-                if(_gridManager.OnTile(_gridPosition + new Vector2(-1, 0)) == GridObject.Empty && 
-                   _gridManager.OnTile(_gridPosition + new Vector2(1, 0)) == GridObject.Empty)
-                   _validWallLocation = true;
-            }
-
-            else if (_rotation == WallRotation.Vertical)
-            {
-                if(_gridManager.OnTile(_gridPosition + new Vector2(0, -1)) == GridObject.Empty && 
-                   _gridManager.OnTile(_gridPosition + new Vector2(0, 1)) == GridObject.Empty)
-                   _validWallLocation = true;
-            }
-        }
-
-        //Check if mouse is inside The grid
-        _validWallLocation = _validWallLocation ? _gridManager.IsOnGrid(_mousePosition) : false;
-    }
-
-    private void PlaceWall()
-    {
-        _gameObjectList.Add(new WallSprite(_position, _rotation, 1, "VerticalWall"));
-        _gridManager.AddToGrid(_gridPosition, GridObject.Wall);
-
-        if (_rotation == WallRotation.Horizontal)
-        {
-            _gridManager.AddToGrid(_gridPosition + new Vector2(-1, 0), GridObject.Wall);
-            _gridManager.AddToGrid(_gridPosition + new Vector2(1, 0), GridObject.Wall);  
-        }
-
-        else if (_rotation == WallRotation.Vertical)
-        {
-            _gridManager.AddToGrid(_gridPosition + new Vector2(0, -1), GridObject.Wall);
-            _gridManager.AddToGrid(_gridPosition + new Vector2(0, 1), GridObject.Wall);
-        }
-
+        PlaceWallFunctions.PlaceWall(_position, _gridPosition, _rotation, _gameObjectList, _gridManager);
+        WallDataManager.SendWallData(_gridPosition, _rotation);
         OnWallPlaced?.Invoke();
-        WallPlacerManager();
-    }
 
-    private void WallPlacerManager()
-    {
         _wallCanPlaceAmount -= 1;
-        if(_wallCanPlaceAmount <= 0)
+        if (_wallCanPlaceAmount <= 0)
             _gameObjectList.Remove(this);
     }
 
@@ -153,10 +113,12 @@ public class WallPlacer : GameObject
 
     public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
     {
-        Vector2 centerCorrection = new Vector2(_currentTexture.Width/2, _currentTexture.Height/2);
-        spriteBatch.Draw(_currentTexture, _position - centerCorrection, Color.White);
+        if (_gridManager.IsOnGrid(_mousePosition))
+        {
+            Vector2 centerCorrection = new Vector2(_currentTexture.Width/2, _currentTexture.Height/2);
+            spriteBatch.Draw(_currentTexture, _position - centerCorrection, Color.White);
+        }
     }
 }
-
 
 
