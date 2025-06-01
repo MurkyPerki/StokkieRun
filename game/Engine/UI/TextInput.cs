@@ -152,10 +152,11 @@ namespace Blok3Game.Engine.UI
 
             if (HasFocus)
             {
-                if (inputHelper.KeyPressed(Keys.Back))
+                if (inputHelper.CurrentKeyboardState.IsKeyDown(Keys.Back))
                 {
                     HandleBackspace();
                 }
+
 
                 HandleCharacterInput(inputHelper);
             }
