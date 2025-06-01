@@ -29,11 +29,17 @@ namespace Blok3Game.Engine.UI
         public bool HasFocus { get; private set; }
         
         public int CharacterLimit { get; set; } = 40;
+        
+        private double backspaceTimer = 0;
+        private bool backspaceHeld = false;
+        private const double backspaceInitialDelay = 1000; 
+        private const double backspaceRepeatRate = 50;   
 
-        public override UIElementMouseState UIElementState 
-        { 
+
+        public override UIElementMouseState UIElementState
+        {
             get => base.UIElementState;
-            set 
+            set
             {
                 uiElementMouseState = value;
                 background.Sprite.SheetIndex = (int)value;
@@ -152,11 +158,38 @@ namespace Blok3Game.Engine.UI
 
             if (HasFocus)
             {
-                if (inputHelper.CurrentKeyboardState.IsKeyDown(Keys.Back))
-                {
-                    HandleBackspace();
-                }
+                GameTime gameTime = inputHelper.CurrentGameTime; 
+                KeyboardState current = inputHelper.CurrentKeyboardState;
+                KeyboardState previous = inputHelper.PreviousKeyboardState;
 
+                bool isBackspaceDown = current.IsKeyDown(Keys.Back);
+
+                if (isBackspaceDown)
+                {
+                    if (!previous.IsKeyDown(Keys.Back))
+                    {
+                        // Just pressed
+                        HandleBackspace();
+                        backspaceTimer = 0;
+                        backspaceHeld = true;
+                    }
+                    else
+                    {
+                        backspaceTimer += gameTime.ElapsedGameTime.TotalMilliseconds;
+
+                        if (backspaceHeld && backspaceTimer >= backspaceInitialDelay)
+                        {
+                            // Time to repeat
+                            HandleBackspace();
+                            backspaceTimer -= backspaceRepeatRate; 
+                        }
+                    }
+                }
+                else
+                {
+                    backspaceHeld = false;
+                    backspaceTimer = 0;
+                }
 
                 HandleCharacterInput(inputHelper);
             }

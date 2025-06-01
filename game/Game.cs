@@ -49,13 +49,12 @@ namespace BaseProject
         protected override void Update(GameTime gameTime)
         {
 
-            inputHelper.Update();
+            inputHelper.Update(gameTime);
 
-            GameStateManager.CurrentGameState.HandleInput(inputHelper);
-            Console.WriteLine("[Game] HandleInput van current game state is aangeroepen");
+            // GameStateManager.CurrentGameState.HandleInput(inputHelper);
+            // Console.WriteLine("[Game] HandleInput van current game state is aangeroepen");
 
-
-            inputHelper.Update(); // Update de input status (toetsen, muis)
+            inputHelper.Update(gameTime); // Update de input status (toetsen, muis)
 
             GameStateManager.CurrentGameState.HandleInput(inputHelper); // 🧠 BELANGRIJK
 

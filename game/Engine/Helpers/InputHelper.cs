@@ -12,6 +12,8 @@ namespace Blok3Game.Engine.Helpers
         public KeyboardState CurrentKeyboardState => currentKeyboardState;
         public KeyboardState PreviousKeyboardState => previousKeyboardState;
 		protected Vector2 scale, offset;
+		public GameTime CurrentGameTime { get; private set; }
+
 
 		public InputHelper()
 		{
@@ -19,12 +21,13 @@ namespace Blok3Game.Engine.Helpers
 			offset = Vector2.Zero;
 		}
 
-		public void Update()
+		public void Update(GameTime gameTime)
 		{
 			previousMouseState = currentMouseState;
 			previousKeyboardState = currentKeyboardState;
 			currentMouseState = Mouse.GetState();
 			currentKeyboardState = Keyboard.GetState();
+			CurrentGameTime = gameTime;
 		}
 
 		public Vector2 Scale
