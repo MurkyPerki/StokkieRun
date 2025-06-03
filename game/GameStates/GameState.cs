@@ -76,18 +76,6 @@ public class GameState : MultiPlayerLayer
         GameEnvironment.GameStateManager.SwitchTo("win");
     }
 
-
-    public override void HandleInput(InputHelper inputHelper)
-    {
-        base.HandleInput(inputHelper);
-        _keyboardState = inputHelper.CurrentKeyboardState;
-        if (_keyboardState.IsKeyDown(Keys.P) && temp)
-        {
-            temp = false;
-            Console.WriteLine("keypress detected");
-            SocketClient.Instance.SendDataPacket(new WallDataPacket(5, 5, WallRotation.Horizontal, SocketClient.Instance.UserId));
-        }
-    }
     protected override void HandleIncomingMessages()
     {
         base.HandleIncomingMessages();
