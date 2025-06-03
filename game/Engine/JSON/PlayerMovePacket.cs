@@ -8,7 +8,7 @@ public class PlayerMovePacket : DataPacket
 
     public PlayerMovePacket() : base()
     {
-        EventName = "player_moved"; //make sure in the server it's also called player_moved
+        EventName = "move data"; //make sure in the server it's also called player_moved
     }
 
     public PlayerMovePacket(int x, int y, string userId) : this()
