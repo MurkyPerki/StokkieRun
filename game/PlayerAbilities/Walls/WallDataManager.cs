@@ -23,7 +23,7 @@ public class WallDataManager
     }
     public static void SendWallData(Vector2 gridPosition, WallRotation wallRotation)
     {
-        SocketClient.Instance.SendDataPacket(new WallDataPacket((int)gridPosition.X, (int)gridPosition.Y, wallRotation, SocketClient.Instance.UserId));
+        SocketClient.Instance.SendDataPacket(new WallDataPacket((int)gridPosition.X, (int)gridPosition.Y, wallRotation, SocketClient.Instance.UserId, SocketClient.Instance.RoomId));
     }
 
     public void ProcessIncomingWallData(WallDataPacket wallData)
