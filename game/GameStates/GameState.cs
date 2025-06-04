@@ -99,23 +99,9 @@ public class GameState : MultiPlayerLayer
 
     }
 
-    /*private void ProcessIncomingPlayerMoveData(PlayerMovePacket moveData)
+    private void OnPlayerMovePacketReceived(PlayerMovePacket packet) //this updates the position of the player
     {
-    if (moveData.UserId != SocketClient.Instance.UserId)
-    {
-        // Find the player who moved and update their position
-        var player = _turnManager.Players.FirstOrDefault(p => p.Id == moveData.UserId);
-        if (player != null)
-            {
-            player.SetPosition(new Vector2(moveData.X, moveData.Y));
-            }
-        }
-    }*/
-
-    private void OnPlayerMovePacketReceived(PlayerMovePacket packet)
-    {
-        /*if (packet.UserId == CurrentPlayer.Id)
-            return;*/ //commented out for sync checking
+       
         Console.WriteLine($"[Receive] Move packet from {packet.UserId} to ({packet.X}, {packet.Y})");
 
         var player = _turnManager.Players.FirstOrDefault(p => p.Id == packet.UserId);
@@ -123,10 +109,6 @@ public class GameState : MultiPlayerLayer
          {
              player.SetPosition(new Vector2(packet.X, packet.Y));
              Console.WriteLine($"[Update] Player {player.Id} position updated.");
-         }
-         else
-         {
-             Console.WriteLine($"[Warning] Player {packet.UserId} not found in local players.");
          }
     }
 

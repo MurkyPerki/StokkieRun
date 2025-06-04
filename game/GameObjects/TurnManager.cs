@@ -54,26 +54,7 @@ public class TurnManager
             var packet = new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, currentPlayer.Id);
             SocketClient.Instance.SendDataPacket(packet);
 
-        }*/ // I think I can remove this since it is never called
-
-        private void OnPlayerMovePacketReceived(PlayerMovePacket packet)
-        {
-            /*if (packet.UserId == CurrentPlayer.Id)
-                return;*/ //commented out for sync checking
-            Console.WriteLine($"[Receive] Move packet from {packet.UserId} to ({packet.X}, {packet.Y})");
-
-            var player = _players.FirstOrDefault(p => p.Id == packet.UserId);
-            if (player != null)
-            {
-                player.SetPosition(new Vector2(packet.X, packet.Y));
-                Console.WriteLine($"[Update] Player {player.Id} position updated.");
-            }
-            else
-            {
-                Console.WriteLine($"[Warning] Player {packet.UserId} not found in local players.");
-            }
-        }
-
+        }*/ //leaving this here for now, maybe it can be of use later
 
         public void StartFirstTurn()
         {
