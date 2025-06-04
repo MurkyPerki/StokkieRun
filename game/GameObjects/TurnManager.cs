@@ -13,9 +13,10 @@ public class TurnManager
     private readonly List<Player> _players = new();
     private int _currentPlayerIndex;
     private readonly int _startingAp;
+    public IReadOnlyList<Player> Players => _players;
 
     // using this when we swtich to a new player
-    public event Action<Player> OnTurnChanged;
+        public event Action<Player> OnTurnChanged;
 
 
 
@@ -30,6 +31,7 @@ public class TurnManager
             _players.Add(player);
             player.OnPlayerMoved += (newGridPos) =>
             {
+                Console.WriteLine($"[Send] Player {player.Id} moved to ({newGridPos.X}, {newGridPos.Y})");
                 var packet = new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, player.Id);
                 SocketClient.Instance.SendDataPacket(packet);
             };
@@ -45,24 +47,29 @@ public class TurnManager
            }
         }
 
-        private void HandlePlayerMoved(Vector2 newGridPos)
+        /*private void HandlePlayerMoved(Vector2 newGridPos)
         {
             var currentPlayer = CurrentPlayer;
             var packet = new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, currentPlayer.Id);
             SocketClient.Instance.SendDataPacket(packet);
 
-        }
+        }*/ // I think I can remove this since it is never called
 
         private void OnPlayerMovePacketReceived(PlayerMovePacket packet)
         {
             /*if (packet.UserId == CurrentPlayer.Id)
                 return;*/ //commented out for sync checking
-                
+            Console.WriteLine($"[Receive] Move packet from {packet.UserId} to ({packet.X}, {packet.Y})");
 
             var player = _players.FirstOrDefault(p => p.Id == packet.UserId);
             if (player != null)
             {
                 player.SetPosition(new Vector2(packet.X, packet.Y));
+                Console.WriteLine($"[Update] Player {player.Id} position updated.");
+            }
+            else
+            {
+                Console.WriteLine($"[Warning] Player {packet.UserId} not found in local players.");
             }
         }
 

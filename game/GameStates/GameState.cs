@@ -9,6 +9,7 @@ using System;
 using Blok3Game.Engine.AssetHandler;
 using Blok3Game.Engine.SocketIOClient;
 using Blok3Game.Engine.JSON;
+using System.Linq;
 
 
 
@@ -53,6 +54,9 @@ public class GameState : MultiPlayerLayer
 
         _player1.Name = NameInputInscreen.playerName;
         _player2.Name = "PLAYER 2";
+
+        _turnManager.RegisterPlayer(_player1);
+        _turnManager.RegisterPlayer(_player2); 
         
         _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
         _playerInterface.ExitGame += () => BaseProject.Game.Instance.Exit();
@@ -80,6 +84,7 @@ public class GameState : MultiPlayerLayer
     {
         base.HandleIncomingMessages();
         SocketClient.Instance.SubscribeToDataPacket<WallDataPacket>(ProcessIncomingWallData);
+        SocketClient.Instance.SubscribeToDataPacket<PlayerMovePacket>(ProcessIncomingPlayerMoveData);
     }
 
 
@@ -92,6 +97,19 @@ public class GameState : MultiPlayerLayer
             _gridManager.WallDataManager.ProcessIncomingWallData(wallData);
         }
         
+    }
+
+    private void ProcessIncomingPlayerMoveData(PlayerMovePacket moveData)
+    {
+    if (moveData.UserId != SocketClient.Instance.UserId)
+    {
+        // Find the player who moved and update their position
+        var player = _turnManager.Players.FirstOrDefault(p => p.Id == moveData.UserId);
+        if (player != null)
+            {
+            player.SetPosition(new Vector2(moveData.X, moveData.Y));
+            }
+        }
     }
   
 

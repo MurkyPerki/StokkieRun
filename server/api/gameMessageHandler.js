@@ -39,8 +39,8 @@ class GameMessageHandler extends MessageHandler {
 	socket.on('move data', (data) => {
 		const x = data.x;
 		const y = data.y;
-		const userId = socket.userId;
-		const roomId = socket.roomId;
+		const userId = data.userId;
+		const roomId = data.roomId;
 
 	
 
