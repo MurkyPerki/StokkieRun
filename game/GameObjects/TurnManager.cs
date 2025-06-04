@@ -23,7 +23,7 @@ public class TurnManager
         public TurnManager(int startingAp)
         {
             _startingAp = startingAp;
-            SocketClient.Instance.SubscribeToDataPacket<PlayerMovePacket>(OnPlayerMovePacketReceived);
+            
         }
 
         public void RegisterPlayer(Player player)
@@ -32,8 +32,8 @@ public class TurnManager
             player.OnPlayerMoved += (newGridPos) =>
             {
                 Console.WriteLine($"[Send] Player {player.Id} moved to ({newGridPos.X}, {newGridPos.Y})");
-                var packet = new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, player.Id);
-                SocketClient.Instance.SendDataPacket(packet);
+                //var packet = new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, player.Id);
+                //SocketClient.Instance.SendDataPacket(packet);
             };
         }
 

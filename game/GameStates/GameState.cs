@@ -24,11 +24,11 @@ public class GameState : MultiPlayerLayer
 
     // turn
     private TurnManager _turnManager;
-    
+
     private KeyboardState _keyboardState;
     private bool temp = true;
 
-   
+
     public GameState() : base()
     {
         //TODO: Start with your game here.
@@ -49,15 +49,15 @@ public class GameState : MultiPlayerLayer
         _player2 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
         new Point(11, 3),
-        _turnManager, 
+        _turnManager,
         layer: 1);
 
         _player1.Name = NameInputInscreen.playerName;
         _player2.Name = "PLAYER 2";
 
         _turnManager.RegisterPlayer(_player1);
-        _turnManager.RegisterPlayer(_player2); 
-        
+        _turnManager.RegisterPlayer(_player2);
+
         _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
         _playerInterface.ExitGame += () => BaseProject.Game.Instance.Exit();
 
@@ -70,9 +70,9 @@ public class GameState : MultiPlayerLayer
         _turnManager.StartFirstTurn();
 
 
-    
+
     }
-    
+
     public void EndGame(string winningPlayer)
     {
         var winScreen = new WinGameState(winningPlayer);
@@ -84,7 +84,7 @@ public class GameState : MultiPlayerLayer
     {
         base.HandleIncomingMessages();
         SocketClient.Instance.SubscribeToDataPacket<WallDataPacket>(ProcessIncomingWallData);
-        SocketClient.Instance.SubscribeToDataPacket<PlayerMovePacket>(ProcessIncomingPlayerMoveData);
+        SocketClient.Instance.SubscribeToDataPacket<PlayerMovePacket>(OnPlayerMovePacketReceived);
     }
 
 
@@ -96,10 +96,10 @@ public class GameState : MultiPlayerLayer
             //WallData wallData = new(new Vector2(data.X, data.Y), data.WallRotation);
             _gridManager.WallDataManager.ProcessIncomingWallData(wallData);
         }
-        
+
     }
 
-    private void ProcessIncomingPlayerMoveData(PlayerMovePacket moveData)
+    /*private void ProcessIncomingPlayerMoveData(PlayerMovePacket moveData)
     {
     if (moveData.UserId != SocketClient.Instance.UserId)
     {
@@ -110,13 +110,45 @@ public class GameState : MultiPlayerLayer
             player.SetPosition(new Vector2(moveData.X, moveData.Y));
             }
         }
+    }*/
+
+    private void OnPlayerMovePacketReceived(PlayerMovePacket packet)
+    {
+        /*if (packet.UserId == CurrentPlayer.Id)
+            return;*/ //commented out for sync checking
+        Console.WriteLine($"[Receive] Move packet from {packet.UserId} to ({packet.X}, {packet.Y})");
+
+        /* var player = _players.FirstOrDefault(p => p.Id == packet.UserId);
+         if (player != null)
+         {
+             player.SetPosition(new Vector2(packet.X, packet.Y));
+             Console.WriteLine($"[Update] Player {player.Id} position updated.");
+         }
+         else
+         {
+             Console.WriteLine($"[Warning] Player {packet.UserId} not found in local players.");
+         }*/
     }
-  
+
 
     public void ResetGame()
     {
         _player1.Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(new Vector2(11, 19)));
         _player2.Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(new Vector2(11, 3)));
+    }
+
+    public override void HandleInput(InputHelper inputHelper)
+    {
+        base.HandleInput(inputHelper);
+
+        _keyboardState = inputHelper.CurrentKeyboardState;
+
+        if (_keyboardState.IsKeyDown(Keys.P))
+        {
+            Console.WriteLine("keystrook detectet");
+            var packet = new PlayerMovePacket((int)5, (int)5, SocketClient.Instance.UserId, SocketClient.Instance.RoomId);
+                SocketClient.Instance.SendDataPacket(packet);
+        }
     }
 }
 
