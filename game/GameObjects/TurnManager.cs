@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Sockets;
 using System.Numerics;
 using Blok3Game.Engine.SocketIOClient;
 
@@ -32,8 +33,8 @@ public class TurnManager
             player.OnPlayerMoved += (newGridPos) =>
             {
                 Console.WriteLine($"[Send] Player {player.Id} moved to ({newGridPos.X}, {newGridPos.Y})");
-                //var packet = new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, player.Id);
-                //SocketClient.Instance.SendDataPacket(packet);
+                var packet = new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, player.Id, SocketClient.Instance.RoomId);
+                SocketClient.Instance.SendDataPacket(packet);
             };
         }
 

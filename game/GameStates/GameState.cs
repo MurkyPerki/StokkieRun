@@ -118,7 +118,7 @@ public class GameState : MultiPlayerLayer
             return;*/ //commented out for sync checking
         Console.WriteLine($"[Receive] Move packet from {packet.UserId} to ({packet.X}, {packet.Y})");
 
-        /* var player = _players.FirstOrDefault(p => p.Id == packet.UserId);
+        var player = _turnManager.Players.FirstOrDefault(p => p.Id == packet.UserId);
          if (player != null)
          {
              player.SetPosition(new Vector2(packet.X, packet.Y));
@@ -127,7 +127,7 @@ public class GameState : MultiPlayerLayer
          else
          {
              Console.WriteLine($"[Warning] Player {packet.UserId} not found in local players.");
-         }*/
+         }
     }
 
 
@@ -137,18 +137,6 @@ public class GameState : MultiPlayerLayer
         _player2.Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(new Vector2(11, 3)));
     }
 
-    public override void HandleInput(InputHelper inputHelper)
-    {
-        base.HandleInput(inputHelper);
-
-        _keyboardState = inputHelper.CurrentKeyboardState;
-
-        if (_keyboardState.IsKeyDown(Keys.P))
-        {
-            Console.WriteLine("keystrook detectet");
-            var packet = new PlayerMovePacket((int)5, (int)5, SocketClient.Instance.UserId, SocketClient.Instance.RoomId);
-                SocketClient.Instance.SendDataPacket(packet);
-        }
-    }
+    
 }
 
