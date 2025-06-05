@@ -12,6 +12,7 @@ namespace Blok3Game.GameStates
     public class LeaderboardEntry
     {
         public int user_id { get; set; }
+        public string username { get; set; }
         public int rating { get; set; }
         public int games_played { get; set; }
         public int wins { get; set; }
@@ -52,7 +53,7 @@ namespace Blok3Game.GameStates
             int y = 100;
             foreach (var entry in leaderboard)
             {
-                spriteBatch.DrawString(font, $"{entry.user_id} | {entry.rating} | {entry.wins}W/{entry.losses}L", new Vector2(100, y), Color.White);
+                spriteBatch.DrawString(font, $"{entry.user_id} | {entry.username} | {entry.rating} | {entry.wins}W/{entry.losses}L", new Vector2(100, y), Color.White);
                 y += 30;
             }
         }
