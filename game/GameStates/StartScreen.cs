@@ -24,14 +24,28 @@ public class StartScreen : MovableMenuItem
         button.Clicked += OnAccountButtonClicked;
 
         Add(button);
-        
+
         /*CreateButton(
             new Vector2((GameEnvironment.Screen.X / 2) - 200, (GameEnvironment.Screen.Y / 2) + 100),
             "Account",
             OnAccountButtonClicked
         );*/
+
+
+
+        CreateButton(
+            new Vector2(100, 400), 
+            "Leaderboard",
+            LeaderboardButton_Clicked
+        );
     }
-    
+
+
+    private void LeaderboardButton_Clicked(UIElement sender)
+    {
+        GameEnvironment.GameStateManager.SwitchTo(GameStateManager.LEADERBOARD_SCREEN);
+    }
+
     private void OnAccountButtonClicked(UIElement sender)
     {
         GameEnvironment.GameStateManager.SwitchTo(GameStateManager.LOGIN_SCREEN);
