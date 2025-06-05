@@ -89,13 +89,20 @@ class RoomMessageHandler extends MessageHandler {
 				}
 			}
 			socket.join(roomId);
-			this._rooms[roomId].players.push({ name: playerName, userId: socket.userId });
+
+			const role = players.length === 0 ? "player 1" : "player 2";
+
+			const player = {
+			name: playerName,
+			userId: socket.userId,
+			role: role
+			};
+			
+
+			this._rooms[roomId].players.push(player);
 
 			const enterRoomData = {
-				player: {
-					name: playerName,
-					userId: socket.userId
-				},
+				player: player,
 				roomId: roomId
 			};
 			//send a message to all players in the room that a new player has joined.

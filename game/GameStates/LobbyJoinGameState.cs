@@ -4,6 +4,7 @@ using Blok3Game.Engine.JSON;
 using Blok3Game.Engine.SocketIOClient;
 using Blok3Game.Engine.UI;
 using Microsoft.Xna.Framework;
+using System;
 
 namespace Blok3Game.GameStates
 {
@@ -68,6 +69,10 @@ namespace Blok3Game.GameStates
 		{
 			if (data.Player.UserId == SocketClient.Instance.UserId)
 			{
+				GameSession.Current.PlayerRole = data.Player.Role;
+
+				Console.WriteLine($"[DEBUG] PlayerRole: {GameSession.Current.PlayerRole}"); //to see which role got assigned
+				
 				nextScreenName = GameStateManager.LOBBY_WAIT_FOR_PLAYERS_STATE;
 				Animate(AnimationState.MovingOffscreenInactive);
 			}

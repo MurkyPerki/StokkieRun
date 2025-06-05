@@ -25,6 +25,7 @@ namespace Blok3Game
 		//To obtain setting from db
 		public dynamic DynamicUserSettings { get; set; }
 		public bool MusicOn { get; set; } = true;
+		public string PlayerRole { get; set; } //for player 1 and 2 assignment
    	 
     	private GameSession()
 		{
