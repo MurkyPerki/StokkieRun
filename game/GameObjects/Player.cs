@@ -20,7 +20,7 @@ namespace Blok3Game.GameObjects
         // this is for whenever the ap changes, you can use this for ui for example
         public event Action<int> OnApChanged;
         public event Action<Vector2> OnPlayerMoved;
-        public string Name { get; set; } = "PLAYER";
+        public string Name { get; set; } = "PLAYER"; //default name
 
         private readonly TurnManager _turnManager;
         private readonly GridManager _gridManager; 
