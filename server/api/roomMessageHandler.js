@@ -6,6 +6,7 @@ class RoomMessageHandler extends MessageHandler {
 	}
 
 	emitPlayerNamesUpdate(roomId) {
+		console.log(`emit PlayerNamesUpdate : ${roomId}`);
 		 const room = this._rooms[roomId];
     if (!room) return;
 
@@ -15,7 +16,9 @@ class RoomMessageHandler extends MessageHandler {
       Role: player.role,
     }));
 
+	console.log(`Emitting 'update names' to room ${roomId}`, playerDataArray);
     this._io.to(roomId).emit('update names', {
+		
       RoomId: roomId,
       Players: playerDataArray,
     });
