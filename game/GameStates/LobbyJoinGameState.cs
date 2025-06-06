@@ -71,7 +71,7 @@ namespace Blok3Game.GameStates
 			{
 				GameSession.Current.PlayerRole = data.Player.Role;
 
-				Console.WriteLine($"[DEBUG] PlayerRole: {GameSession.Current.PlayerRole}"); //to see which role got assigned
+				Console.WriteLine($"[DEBUG] PlayerRole: {GameSession.Current.PlayerRole}"); //to see which role got assigned (it works, but I can't find back how I did it)
 				
 				nextScreenName = GameStateManager.LOBBY_WAIT_FOR_PLAYERS_STATE;
 				Animate(AnimationState.MovingOffscreenInactive);
@@ -91,8 +91,10 @@ namespace Blok3Game.GameStates
             {
                 RoomId = SocketClient.Instance.RoomId,
                 Player = new PlayerData()
-                {
-                    Name = playerNameInput.Text
+				{
+					Name = playerNameInput.Text,
+					UserId = SocketClient.Instance.UserId,
+					Role = null
                 }
             });
         }

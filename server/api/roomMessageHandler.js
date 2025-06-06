@@ -5,6 +5,22 @@ class RoomMessageHandler extends MessageHandler {
 		super(io, databaseConnector, rooms);
 	}
 
+	emitPlayerNamesUpdate(roomId) {
+		 const room = this._rooms[roomId];
+    if (!room) return;
+
+    const playerDataArray = room.players.map(player => ({
+      UserId: player.userId,
+      Name: player.name,
+      Role: player.role,
+    }));
+
+    this._io.to(roomId).emit('update names', {
+      RoomId: roomId,
+      Players: playerDataArray,
+    });
+	}
+
 	handleIncomingMessages(socket) {
 		this.#handleIncomingCreateRoomMessages(socket);
 		this.#handleIncomingEnterRoomMessages(socket);
@@ -101,6 +117,8 @@ class RoomMessageHandler extends MessageHandler {
 
 			this._rooms[roomId].players.push(player);
 
+			this.emitPlayerNamesUpdate(roomId);
+
 			const enterRoomData = {
 				player: player,
 				roomId: roomId
@@ -127,6 +145,8 @@ class RoomMessageHandler extends MessageHandler {
 				//then remove the player from the room and 
 				players.splice(index, 1);
 				socket.leave(roomId);
+
+				this.emitPlayerNamesUpdate(roomId);
 			}
 
 			//if the room is empty, then remove it from the rooms object.
