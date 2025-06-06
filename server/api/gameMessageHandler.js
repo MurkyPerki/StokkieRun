@@ -8,6 +8,7 @@ class GameMessageHandler extends MessageHandler {
 	handleIncomingMessages(socket) {
 		this.#handleIncomingStartGameMessages(socket);
 		this.#handleWallDataPackets(socket);
+		this.#handlePlayerMovePackets(socket);
 	}
 
 	#handleIncomingStartGameMessages(socket) {
@@ -33,6 +34,27 @@ class GameMessageHandler extends MessageHandler {
 			this._io.to(RoomId).emit('wall data', { x: X, y: Y, wallRotation: WallRotation, userId: UserId});
 		});
 	}
+
+	#handlePlayerMovePackets(socket) {
+	socket.on('move data', (data) => {
+		const x = data.x;
+		const y = data.y;
+		const userId = data.userId;
+		const roomId = data.roomId;
+
+	
+
+		this._io.to(roomId).emit('move data', {
+			x: x,
+			y: y,
+			userId: userId
+		});
+	});
+}
+	 
+	
+
+	
 }
 
 module.exports = GameMessageHandler;

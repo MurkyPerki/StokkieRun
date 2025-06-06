@@ -9,6 +9,7 @@ using System;
 using Blok3Game.Engine.AssetHandler;
 using Blok3Game.Engine.SocketIOClient;
 using Blok3Game.Engine.JSON;
+using System.Linq;
 
 
 
@@ -23,11 +24,11 @@ public class GameState : MultiPlayerLayer
 
     // turn
     private TurnManager _turnManager;
-    
+
     private KeyboardState _keyboardState;
     private bool temp = true;
 
-   
+
     public GameState() : base()
     {
         //TODO: Start with your game here.
@@ -48,12 +49,15 @@ public class GameState : MultiPlayerLayer
         _player2 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
         new Point(11, 3),
-        _turnManager, 
+        _turnManager,
         layer: 1);
 
         _player1.Name = NameInputInscreen.playerName;
         _player2.Name = "PLAYER 2";
-        
+
+        _turnManager.RegisterPlayer(_player1);
+        _turnManager.RegisterPlayer(_player2);
+
         _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
         _playerInterface.ExitGame += () => BaseProject.Game.Instance.Exit();
 
@@ -66,9 +70,9 @@ public class GameState : MultiPlayerLayer
         _turnManager.StartFirstTurn();
 
 
-    
+
     }
-    
+
     public void EndGame(string winningPlayer)
     {
         var winScreen = new WinGameState(winningPlayer);
@@ -80,6 +84,7 @@ public class GameState : MultiPlayerLayer
     {
         base.HandleIncomingMessages();
         SocketClient.Instance.SubscribeToDataPacket<WallDataPacket>(ProcessIncomingWallData);
+        SocketClient.Instance.SubscribeToDataPacket<PlayerMovePacket>(OnPlayerMovePacketReceived);
     }
 
 
@@ -91,14 +96,29 @@ public class GameState : MultiPlayerLayer
             //WallData wallData = new(new Vector2(data.X, data.Y), data.WallRotation);
             _gridManager.WallDataManager.ProcessIncomingWallData(wallData);
         }
-        
+
     }
-  
+
+    private void OnPlayerMovePacketReceived(PlayerMovePacket packet) //this updates the position of the player
+    {
+       
+        Console.WriteLine($"[Receive] Move packet from {packet.UserId} to ({packet.X}, {packet.Y})");
+
+        var player = _turnManager.Players.FirstOrDefault(p => p.Id == packet.UserId);
+         if (player != null)
+         {
+             player.SetPosition(new Vector2(packet.X, packet.Y));
+             Console.WriteLine($"[Update] Player {player.Id} position updated.");
+         }
+    }
+
 
     public void ResetGame()
     {
         _player1.Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(new Vector2(11, 19)));
         _player2.Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(new Vector2(11, 3)));
     }
+
+    
 }
 

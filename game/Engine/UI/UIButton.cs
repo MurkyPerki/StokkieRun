@@ -33,7 +33,6 @@ public class UIButton : Button
             case UIElementMouseState.Hover:
             case UIElementMouseState.Pressed:
                 background.LoadSprite("Images/UI/" + hoverSpritePath);
-                Console.WriteLine("hover");
                 
 			break;
 		default:
