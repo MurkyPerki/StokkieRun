@@ -58,10 +58,6 @@ public class TurnManager
 
         public void StartFirstTurn()
         {
-            // randomize start player
-            Random random = new Random();
-            _currentPlayerIndex = random.Next(_players.Count);
-
             CurrentPlayer.StartTurn(_startingAp);
 
             // tells us which player is active on turn start.
@@ -73,6 +69,7 @@ public class TurnManager
             _currentPlayerIndex = (_currentPlayerIndex + 1) % _players.Count;
             CurrentPlayer.StartTurn(_startingAp);
             OnTurnChanged?.Invoke(CurrentPlayer);
+
         }
 
 
