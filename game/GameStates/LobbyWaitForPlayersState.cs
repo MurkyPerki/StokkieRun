@@ -11,10 +11,13 @@ namespace Blok3Game.GameStates
     public class LobbyWaitForPlayersState : MovableMenuItem
     {
         public override Color BackgroundColor => new Color(150, 25, 125);
+       
         private Dictionary<string, TextGameObject> players = new Dictionary<string, TextGameObject>();
+        private GameState _gameState;
 
-        public LobbyWaitForPlayersState() : base()
+        public LobbyWaitForPlayersState(GameState gameState) : base()
         {
+            _gameState = gameState;
             CreateButtons();
         }
 
@@ -120,12 +123,13 @@ namespace Blok3Game.GameStates
 
         private void OnButtonStartClicked(UIElement element)
         {
-			GameEnvironment.AssetManager.AudioManager.PlaySoundEffect("button_agree");
+            GameEnvironment.AssetManager.AudioManager.PlaySoundEffect("button_agree");
             SocketClient.Instance.SendDataPacket(new StartGameData()
             {
                 RoomId = SocketClient.Instance.RoomId,
                 UserId = SocketClient.Instance.UserId
             });
+            //would here be a good place to trigger the event to receive an update?
         }
 
         private void OnButtonCancelClicked(UIElement element)

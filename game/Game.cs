@@ -38,11 +38,13 @@ namespace BaseProject
             GameStateManager.AddGameState(GameStateManager.LOGIN_SCREEN, new LoginScreen());
             GameStateManager.AddGameState(GameStateManager.REGISTER_SCREEN, new RegisterScreen());
             GameStateManager.AddGameState(GameStateManager.NAME_INPUT_SCREEN, new NameInputInscreen(texture, titleFont, textFont));
-            GameStateManager.AddGameState(GameStateManager.GAME_STATE, new GameState());
+            //changed this around to have access to gamestate from LobbyStates
+            var gameState = new GameState(); 
+            GameStateManager.AddGameState(GameStateManager.GAME_STATE, gameState);
             GameStateManager.AddGameState(GameStateManager.LOBBY_JOIN_OR_CREATE_STATE, new LobbyJoinOrCreateState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_CREATE_GAME_STATE, new LobbyCreateGameState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_JOIN_GAME_STATE, new LobbyJoinGameState());
-            GameStateManager.AddGameState(GameStateManager.LOBBY_WAIT_FOR_PLAYERS_STATE, new LobbyWaitForPlayersState());
+            GameStateManager.AddGameState(GameStateManager.LOBBY_WAIT_FOR_PLAYERS_STATE, new LobbyWaitForPlayersState(gameState));
             GameStateManager.SwitchTo(GameStateManager.START_SCREEN);
         }
         

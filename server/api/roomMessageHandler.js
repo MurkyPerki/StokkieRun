@@ -108,6 +108,9 @@ class RoomMessageHandler extends MessageHandler {
 				}
 			}
 			socket.join(roomId);
+			
+			socket.emit('room joined', {roomId});
+			this.emitPlayerNamesUpdate(roomId);
 
 			const role = players.length === 0 ? "player 1" : "player 2";
 

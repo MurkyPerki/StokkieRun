@@ -59,6 +59,7 @@ public class GameState : MultiPlayerLayer
         _turnManager.RegisterPlayer(_player2);
 
         _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
+        SubscribeToNamePacket();
         _playerInterface.ExitGame += () => BaseProject.Game.Instance.Exit();
 
         // add everything to scene
@@ -101,15 +102,15 @@ public class GameState : MultiPlayerLayer
 
     private void OnPlayerMovePacketReceived(PlayerMovePacket packet) //this updates the position of the player
     {
-       
+
         Console.WriteLine($"[Receive] Move packet from {packet.UserId} to ({packet.X}, {packet.Y})");
 
         var player = _turnManager.Players.FirstOrDefault(p => p.Id == packet.UserId);
-         if (player != null)
-         {
-             player.SetPosition(new Vector2(packet.X, packet.Y));
-             Console.WriteLine($"[Update] Player {player.Id} position updated.");
-         }
+        if (player != null)
+        {
+            player.SetPosition(new Vector2(packet.X, packet.Y));
+            Console.WriteLine($"[Update] Player {player.Id} position updated.");
+        }
     }
 
 
@@ -117,6 +118,12 @@ public class GameState : MultiPlayerLayer
     {
         _player1.Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(new Vector2(11, 19)));
         _player2.Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(new Vector2(11, 3)));
+    }
+
+    public void SubscribeToNamePacket()
+    {
+        Console.WriteLine("method is called");
+        _playerInterface.SubscribeToNamePacket();
     }
 
     
