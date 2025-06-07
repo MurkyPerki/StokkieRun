@@ -8,5 +8,10 @@ namespace Blok3Game.Engine.JSON
         public string UserId { get; set; }
 
         public string Role { get; set; } //to asign who is player 1 and player 2
+
+        public PlayerData()
+        { 
+            
+        }
     }
 }
