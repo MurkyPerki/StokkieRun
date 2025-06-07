@@ -16,6 +16,7 @@ namespace Blok3Game.GameStates
         private TextInput passwordInput;
         private SpriteGameObject focusArrow;
         private HttpClient httpClient; // http client for sending requests
+        private string apiBaseUrl = "https://doogaacaazii36-pb4gdg2425.hbo-ict.cloud/api"; 
         public override Color BackgroundColor => new Color(100, 160, 210); 
 
 
@@ -92,7 +93,7 @@ namespace Blok3Game.GameStates
                 StringContent content = new StringContent(json, Encoding.UTF8, "application/json");
 
                 // send post request to server
-                HttpResponseMessage response = await httpClient.PostAsync("http://localhost:3000/api/register", content); // send to api endpoint
+                HttpResponseMessage response = await httpClient.PostAsync($"{apiBaseUrl}/register", content); // send to api endpoint
                 string responseBody = await response.Content.ReadAsStringAsync(); // read response
 
                 // check if response is success
