@@ -168,7 +168,7 @@ namespace Blok3Game.GameStates
                 StringContent content = new StringContent(json, Encoding.UTF8, "application/json");
 
                 //  send post request to the /login endpoint of server api
-                HttpResponseMessage response = await httpClient.PostAsync($"{apiBaseUrl}/login", content);
+                HttpResponseMessage response = await httpClient.PostAsync($"{apiBaseUrl}/api/login", content);
 
                 // read response frmm server
                 string responseBody = await response.Content.ReadAsStringAsync();
