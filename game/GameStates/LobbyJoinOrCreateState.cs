@@ -110,6 +110,7 @@ namespace Blok3Game.GameStates
 
         private void OnButtonCreateClicked(UIElement element)
         {
+            BaseProject.Game.RoomHost = true;
 			GameEnvironment.AssetManager.AudioManager.PlaySoundEffect("button_agree");
             nextScreenName = GameStateManager.LOBBY_CREATE_GAME_STATE;
             Animate(AnimationState.MovingOffscreenInactive);
