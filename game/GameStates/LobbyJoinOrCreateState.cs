@@ -5,6 +5,7 @@ using Blok3Game.Engine.UI;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using BaseProject;
+using System;
 
 namespace Blok3Game.GameStates
 {
@@ -20,10 +21,12 @@ namespace Blok3Game.GameStates
         private Queue<CreateRoomData> createRoomsDuringNextUICycle;
 
         public LobbyJoinOrCreateState() : base()
-        {   
+        {
             CreateButtons();
             createRoomsDuringNextUICycle = new Queue<CreateRoomData>();
             activeRooms = new Dictionary<string, Button>();
+
+            Console.WriteLine("RoomHost: " + BaseProject.Game.RoomHost);
 
 			//AudioManager.Instance.PlaySong("main_menu", true);
         }

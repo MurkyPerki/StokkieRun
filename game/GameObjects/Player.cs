@@ -37,16 +37,6 @@ namespace Blok3Game.GameObjects
             _turnManager = turnManager;
 
             //this.id = userId;
-
-            // assign this instance to the turn manager 
-            //_turnManager.RegisterPlayer(this);
-
-            // OnPlayerMoved += (newGridPos) =>
-            // {
-            //     var packet = new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, SocketClient.Instance.UserId, SocketClient.Instance.RoomId);
-            //     SocketClient.Instance.SendDataPacket(packet);
-            // };
-
             // start position and scaling etc.
             Origin = new Vector2(Sprite.Width, Sprite.Height) * 0.5f;
             Scale = (float)_gridManager.GridSettings.TileSize / Sprite.Width;
@@ -81,7 +71,7 @@ namespace Blok3Game.GameObjects
         public override void HandleInput(InputHelper inputHelper)
         {
 
-             if (_turnManager.CurrentPlayer != this)
+             if (_turnManager.LocalPlayer != this)
                 return;
                 
              base.HandleInput(inputHelper);
@@ -89,7 +79,7 @@ namespace Blok3Game.GameObjects
 
         public bool TryMoveTo(Vector2 gridCell)
         {
-            if (_turnManager.CurrentPlayer != this)
+            if (_turnManager.LocalPlayer!= this)
                 return false;
 
             if (_gridManager.OnTile(gridCell) != GridObject.Empty)
@@ -121,7 +111,7 @@ namespace Blok3Game.GameObjects
 
         public bool TryPlaceWall(Vector2 gridCell, WallRotation rotation)
         {
-            if (_turnManager.CurrentPlayer != this)
+            if (_turnManager.LocalPlayer != this)
                 return false;
 
             if (!TrySpendAp(1))

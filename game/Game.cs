@@ -14,7 +14,7 @@ namespace BaseProject
         private Texture2D texture;
         private SpriteFont titleFont;
         private SpriteFont textFont;
-        public static bool RoomHost;
+        public static bool RoomHost = false;
 
         public Game()
         {
@@ -53,7 +53,7 @@ namespace BaseProject
             inputHelper.Update();
 
             GameStateManager.CurrentGameState.HandleInput(inputHelper);
-            Console.WriteLine("[Game] HandleInput van current game state is aangeroepen");
+            //Console.WriteLine("[Game] HandleInput van current game state is aangeroepen");
 
 
             inputHelper.Update(); // Update de input status (toetsen, muis)

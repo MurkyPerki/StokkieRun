@@ -10,6 +10,7 @@ using Blok3Game.Engine.AssetHandler;
 using Blok3Game.Engine.SocketIOClient;
 using Blok3Game.Engine.JSON;
 using System.Linq;
+using System.Net.Sockets;
 
 
 
@@ -30,18 +31,18 @@ public class GameState : MultiPlayerLayer
     {
         //TODO: Start with your game here.
 
-
         // adjust int for amount of ap points
         _gridManager = new GridManager(this);
+        _turnManager = new TurnManager(startingAp: 2, _playerInterface);
 
-
-
+        //local player
         _player1 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
         new Point(11, 19),
         _turnManager,
         layer: 1);
-
+        
+        //supposed to be a ghost of opponent
         _player2 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
         new Point(11, 3),
@@ -55,16 +56,12 @@ public class GameState : MultiPlayerLayer
         _playerInterface.ExitGame += () => BaseProject.Game.Instance.Exit();
         _playerInterface.ActionButtonsEnabled(false);
 
+        _turnManager.RegisterPlayerAndInterface(_player1, _playerInterface);
         // add everything to scene
         Add(_gridManager);
         Add(_player1);
         Add(_player2);
         Add(_playerInterface);
-
-        _turnManager.StartFirstTurn();
-
-
-        _turnManager = new TurnManager(startingAp: 2, _player1);
     }
 
     public void EndGame(string winningPlayer)
@@ -74,20 +71,34 @@ public class GameState : MultiPlayerLayer
         GameEnvironment.GameStateManager.SwitchTo("win");
     }
 
+    public override void Reset()
+    {
+        base.Reset();
+        _turnManager.Startmatch();
+    }
+
     protected override void HandleIncomingMessages()
     {
         base.HandleIncomingMessages();
         SocketClient.Instance.SubscribeToDataPacket<WallDataPacket>(ProcessIncomingWallData);
         SocketClient.Instance.SubscribeToDataPacket<PlayerMovePacket>(OnPlayerMovePacketReceived);
         SocketClient.Instance.SubscribeToDataPacket<TurnSwitchData>(TurnSwitch);
-        if (BaseProject.Game.RoomHost == false)
-            SocketClient.Instance.SubscribeToDataPacket<StartGameData>(ProcessStartGameData);
-        
+        SocketClient.Instance.SubscribeToDataPacket<StartMatchData>(ProcessStartMatchData);
+        SocketClient.Instance.SubscribeToDataPacket<TurnSwitchData>(ProcessIncomingTurnSwitchData);
+
     }
 
-    private void ProcessStartGameData(StartGameData startGameData)
+    private void ProcessStartMatchData(StartMatchData startMatchData)
     {
-        Console.WriteLine(startGameData.YouStartGame);
+        if (startMatchData.UserId != SocketClient.Instance.UserId && startMatchData.YouStartGame)
+            _turnManager.StartTurn();
+    }
+
+    private void ProcessIncomingTurnSwitchData(TurnSwitchData turnSwitchData)
+    {
+        if (turnSwitchData.UserId != SocketClient.Instance.UserId)
+            Console.WriteLine("Method called");
+            _turnManager.StartTurn();
     }
     
 
@@ -95,8 +106,6 @@ public class GameState : MultiPlayerLayer
     {
         if (wallData.UserId != SocketClient.Instance.UserId)
         {
-            Console.WriteLine("Method called");
-            //WallData wallData = new(new Vector2(data.X, data.Y), data.WallRotation);
             _gridManager.WallDataManager.ProcessIncomingWallData(wallData);
         }
 

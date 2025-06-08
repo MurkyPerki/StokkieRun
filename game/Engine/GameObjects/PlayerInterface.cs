@@ -45,7 +45,8 @@ public class PlayerInterface : GameObjectList
         _gameObjectList = gameObjectList;
         _turnmanager = turnManager;
 
-        _turnmanager.OnTurnChanged += HandleTurnChanged;
+        //commented because of the changes in turnmanager
+        //_turnmanager.OnTurnChanged += HandleTurnChanged;
 
 
 
@@ -177,7 +178,7 @@ public class PlayerInterface : GameObjectList
         UIButton clickedButton = sender as UIButton;
         Vector2 movement = Vector2.Zero;
 
-        if (_currentPlayer == _turnmanager.CurrentPlayer)
+        if (_currentPlayer == _turnmanager.LocalPlayer)
         {
             if (clickedButton == upButton)
                 movement = new Vector2(0, -1);
@@ -290,9 +291,10 @@ public class PlayerInterface : GameObjectList
 
     private void UpdateCurrentPlayerText()
     {
-        var current = _turnmanager.CurrentPlayer;
+        //commented because of the changes in turnmanager
+        //var current = _turnmanager.CurrentPlayer;
 
-        currentName.Text = string.IsNullOrEmpty(current.Name) ? "PLAYER" : current.Name.ToUpper();
+        //currentName.Text = string.IsNullOrEmpty(current.Name) ? "PLAYER" : current.Name.ToUpper();
     }
 
     private void HandleTurnChanged(Player current)

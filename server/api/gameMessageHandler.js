@@ -9,6 +9,8 @@ class GameMessageHandler extends MessageHandler {
 		this.#handleIncomingStartGameMessages(socket);
 		this.#handleWallDataPackets(socket);
 		this.#handlePlayerMovePackets(socket);
+		this.#handleIncomingStartMatchData(socket);
+		this.#handleIncomingTurnSwitchData(socket);
 	}
 
 	#handleIncomingStartGameMessages(socket) {
@@ -30,19 +32,26 @@ class GameMessageHandler extends MessageHandler {
 			const UserId = data.userId
 			const RoomId = data.roomId
 
-			//this._io.emit('wall data', { x: X, y: Y, wallRotation: WallRotation, userId: UserId});
 			this._io.to(RoomId).emit('wall data', { x: X, y: Y, wallRotation: WallRotation, userId: UserId});
 		});
 	}
 
-	#handleStartGameData(socket) {
-		socket.on('game start', (data) => {
+	#handleIncomingStartMatchData(socket) {
+		socket.on('match start', (data) => {
 			const UserId = data.userId
 			const RoomId = data.roomId
 			const YouStartGame = data.youStartGame
 
-			//this._io.emit('wall data', { x: X, y: Y, wallRotation: WallRotation, userId: UserId});
-			this._io.to(RoomId).emit('wall data', {userId: UserId, youStartGame: YouStartGame});
+			this._io.to(RoomId).emit('match start', {userId: UserId, youStartGame: YouStartGame});
+		});
+	}
+
+	#handleIncomingTurnSwitchData(socket) {
+		socket.on('turn switch', (data) => {
+			const UserId = data.userId
+			const RoomId = data.roomId
+
+			this._io.to(RoomId).emit('turn switch', {userId: UserId});
 		});
 	}
 

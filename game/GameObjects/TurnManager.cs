@@ -10,76 +10,68 @@ using Blok3Game.Engine.JSON;
 
 namespace Blok3Game.GameObjects
 {
-public class TurnManager
-{
+    public class TurnManager
+    {
 
-    private readonly List<Player> _players = new();
-    //private Player _player;
-    private int _currentPlayerIndex;
-    private Player _player1;
-    private readonly int _startingAp;
-    public IReadOnlyList<Player> Players => _players;
+        private readonly List<Player> _players = new();
+        //private Player _player;
+        private int _currentPlayerIndex;
+        public Player LocalPlayer;
+        private readonly int _startingAp;
+        public IReadOnlyList<Player> Players => _players;
+        private bool _thisInstanceTurn = false;
+        private PlayerInterface _playerInterface;
 
-    // using this when we swtich to a new player
+        // using this when we swtich to a new player
         public event Action<Player> OnTurnChanged;
 
 
 
-        public TurnManager(int startingAp, Player player)
+        public TurnManager(int startingAp, PlayerInterface playerInterface) : base()
         {
             _startingAp = startingAp;
-            _player1 = player;
+            _playerInterface = playerInterface;
+        }
 
+        public void RegisterPlayerAndInterface(Player player, PlayerInterface playerInterface)
+        {
+            LocalPlayer = player;
+            _playerInterface = playerInterface;
+        }
+
+        // OnPlayerMoved += (newGridPos) =>
+            // {
+            //     var packet = new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, SocketClient.Instance.UserId, SocketClient.Instance.RoomId);
+            //     SocketClient.Instance.SendDataPacket(packet);
+            // };
+
+        public void Startmatch()
+        {
+            Console.WriteLine("RoomHost: " + BaseProject.Game.RoomHost);
             if (BaseProject.Game.RoomHost == true)
             {
                 Random random = new();
-                bool thisInstanceStarts = random.Next(2) == 0;
-                //bool youStartGame = ;
-                SocketClient.Instance.SendDataPacket(new StartGameData(!thisInstanceStarts, SocketClient.Instance.RoomId, SocketClient.Instance.UserId));
+                _thisInstanceTurn = random.Next(2) == 0;
+                SocketClient.Instance.SendDataPacket(new StartMatchData(!_thisInstanceTurn, SocketClient.Instance.RoomId, SocketClient.Instance.UserId));
             }
-            
-            
-        }
-
-        // public void RegisterPlayer(Player player)
-        // {
-        //     _players.Add(player);
-            
-            
-        // }
-
-
-        // getter to see which player is active right neow
-        public Player CurrentPlayer
-        {
-           get
-           {
-            return _players[_currentPlayerIndex];
-           }
-        }
-
-        /*private void HandlePlayerMoved(Vector2 newGridPos)
-        {
-            var currentPlayer = CurrentPlayer;
-            var packet = new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, currentPlayer.Id);
-            SocketClient.Instance.SendDataPacket(packet);
-
-        }*/ //leaving this here for now, maybe it can be of use later
-
-        public void StartFirstTurn()
-        {
-            _player1.StartTurn(_startingAp);
-
+            if (_thisInstanceTurn == true)
+                StartTurn();
             // tells us which player is active on turn start.
             //OnTurnChanged?.Invoke(CurrentPlayer);
         }
 
+        public void StartTurn()
+        {
+            _thisInstanceTurn = true;
+            LocalPlayer.StartTurn(_startingAp);
+            _playerInterface.ActionButtonsEnabled(true);
+        }
+
         public void EndTurn()
         {
-            //_currentPlayerIndex = (_currentPlayerIndex + 1) % _players.Count;
-            _player1.StartTurn(_startingAp);
-            //OnTurnChanged?.Invoke(CurrentPlayer);
-
+            _thisInstanceTurn = false;
+            _playerInterface.ActionButtonsEnabled(false);
+            SocketClient.Instance.SendDataPacket(new TurnSwitchData(SocketClient.Instance.RoomId, SocketClient.Instance.UserId));
         }
 
 
