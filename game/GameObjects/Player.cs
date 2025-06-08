@@ -35,6 +35,8 @@ namespace Blok3Game.GameObjects
             _gridManager  = gridManager;
             _turnManager = turnManager;
 
+            //this.id = userId;
+
             // assign this instance to the turn manager 
             _turnManager.RegisterPlayer(this);
 
@@ -90,6 +92,8 @@ namespace Blok3Game.GameObjects
             
             if (!TrySpendAp(1))
                 return false;
+
+            OnPlayerMoved?.Invoke(gridCell);
             
             int y = (int)gridCell.Y;
 

@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Sockets;
 using System.Numerics;
 using Blok3Game.Engine.SocketIOClient;
 
@@ -13,16 +14,17 @@ public class TurnManager
     private readonly List<Player> _players = new();
     private int _currentPlayerIndex;
     private readonly int _startingAp;
+    public IReadOnlyList<Player> Players => _players;
 
     // using this when we swtich to a new player
-    public event Action<Player> OnTurnChanged;
+        public event Action<Player> OnTurnChanged;
 
 
 
         public TurnManager(int startingAp)
         {
             _startingAp = startingAp;
-            SocketClient.Instance.SubscribeToDataPacket<PlayerMovePacket>(OnPlayerMovePacketReceived);
+            
         }
 
         public void RegisterPlayer(Player player)
@@ -30,7 +32,8 @@ public class TurnManager
             _players.Add(player);
             player.OnPlayerMoved += (newGridPos) =>
             {
-                var packet = new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, player.Id);
+                Console.WriteLine($"[Send] Player {player.Id} moved to ({newGridPos.X}, {newGridPos.Y})");
+                var packet = new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, player.Id, SocketClient.Instance.RoomId);
                 SocketClient.Instance.SendDataPacket(packet);
             };
         }
@@ -45,27 +48,13 @@ public class TurnManager
            }
         }
 
-        private void HandlePlayerMoved(Vector2 newGridPos)
+        /*private void HandlePlayerMoved(Vector2 newGridPos)
         {
             var currentPlayer = CurrentPlayer;
             var packet = new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, currentPlayer.Id);
             SocketClient.Instance.SendDataPacket(packet);
 
-        }
-
-        private void OnPlayerMovePacketReceived(PlayerMovePacket packet)
-        {
-            /*if (packet.UserId == CurrentPlayer.Id)
-                return;*/ //commented out for sync checking
-                
-
-            var player = _players.FirstOrDefault(p => p.Id == packet.UserId);
-            if (player != null)
-            {
-                player.SetPosition(new Vector2(packet.X, packet.Y));
-            }
-        }
-
+        }*/ //leaving this here for now, maybe it can be of use later
 
         public void StartFirstTurn()
         {
