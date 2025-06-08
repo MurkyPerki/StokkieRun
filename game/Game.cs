@@ -14,7 +14,7 @@ namespace BaseProject
         private Texture2D texture;
         private SpriteFont titleFont;
         private SpriteFont textFont;
-        public static bool RoomHost;
+        public static bool RoomHost = false;
 
         public Game()
         {
