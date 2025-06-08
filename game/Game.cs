@@ -14,6 +14,7 @@ namespace BaseProject
         private Texture2D texture;
         private SpriteFont titleFont;
         private SpriteFont textFont;
+        public static bool RoomHost;
 
         public Game()
         {
@@ -32,7 +33,7 @@ namespace BaseProject
 
 
 
-            AssetManager.AudioManager.PlaySong("startscherm 4", true);
+            //AssetManager.AudioManager.PlaySong("startscherm 4", true);
 
             GameStateManager.AddGameState(GameStateManager.START_SCREEN, new StartScreen(texture, titleFont));
             GameStateManager.AddGameState(GameStateManager.LOGIN_SCREEN, new LoginScreen());

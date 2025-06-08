@@ -5,6 +5,7 @@ using System.Linq;
 using System.Net.Sockets;
 using System.Numerics;
 using Blok3Game.Engine.SocketIOClient;
+using BaseProject;
 
 namespace Blok3Game.GameObjects
 {
@@ -12,7 +13,9 @@ public class TurnManager
 {
 
     private readonly List<Player> _players = new();
+    //private Player _player;
     private int _currentPlayerIndex;
+    private Player _player1;
     private readonly int _startingAp;
     public IReadOnlyList<Player> Players => _players;
 
@@ -21,22 +24,21 @@ public class TurnManager
 
 
 
-        public TurnManager(int startingAp)
+        public TurnManager(int startingAp, Player player)
         {
             _startingAp = startingAp;
+            _player1 = player;
+            Random random = new();
+            int temp = random.Next(1, 2);
             
         }
 
-        public void RegisterPlayer(Player player)
-        {
-            _players.Add(player);
-            player.OnPlayerMoved += (newGridPos) =>
-            {
-                Console.WriteLine($"[Send] Player {player.Id} moved to ({newGridPos.X}, {newGridPos.Y})");
-                var packet = new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, player.Id, SocketClient.Instance.RoomId);
-                SocketClient.Instance.SendDataPacket(packet);
-            };
-        }
+        // public void RegisterPlayer(Player player)
+        // {
+        //     _players.Add(player);
+            
+            
+        // }
 
 
         // getter to see which player is active right neow

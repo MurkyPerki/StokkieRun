@@ -5,6 +5,7 @@ using Blok3Game.Engine.GameObjects;
 using Blok3Game.Grid;
 using Blok3Game.playerAbilities.Walls;
 using Microsoft.Xna.Framework.Input;
+using Blok3Game.Engine.SocketIOClient;
 
 
 
@@ -38,7 +39,13 @@ namespace Blok3Game.GameObjects
             //this.id = userId;
 
             // assign this instance to the turn manager 
-            _turnManager.RegisterPlayer(this);
+            //_turnManager.RegisterPlayer(this);
+
+            // OnPlayerMoved += (newGridPos) =>
+            // {
+            //     var packet = new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, SocketClient.Instance.UserId, SocketClient.Instance.RoomId);
+            //     SocketClient.Instance.SendDataPacket(packet);
+            // };
 
             // start position and scaling etc.
             Origin = new Vector2(Sprite.Width, Sprite.Height) * 0.5f;

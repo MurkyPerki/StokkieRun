@@ -25,9 +25,6 @@ public class GameState : MultiPlayerLayer
     // turn
     private TurnManager _turnManager;
 
-    private KeyboardState _keyboardState;
-    private bool temp = true;
-
 
     public GameState() : base()
     {
@@ -35,7 +32,6 @@ public class GameState : MultiPlayerLayer
 
 
         // adjust int for amount of ap points
-        _turnManager = new TurnManager(startingAp: 2);
         _gridManager = new GridManager(this);
 
 
@@ -55,9 +51,6 @@ public class GameState : MultiPlayerLayer
         _player1.Name = NameInputInscreen.playerName;
         _player2.Name = "PLAYER 2";
 
-        _turnManager.RegisterPlayer(_player1);
-        _turnManager.RegisterPlayer(_player2);
-
         _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
         _playerInterface.ExitGame += () => BaseProject.Game.Instance.Exit();
 
@@ -70,7 +63,7 @@ public class GameState : MultiPlayerLayer
         _turnManager.StartFirstTurn();
 
 
-
+        _turnManager = new TurnManager(startingAp: 2, _player1);
     }
 
     public void EndGame(string winningPlayer)
@@ -85,8 +78,11 @@ public class GameState : MultiPlayerLayer
         base.HandleIncomingMessages();
         SocketClient.Instance.SubscribeToDataPacket<WallDataPacket>(ProcessIncomingWallData);
         SocketClient.Instance.SubscribeToDataPacket<PlayerMovePacket>(OnPlayerMovePacketReceived);
+        SocketClient.Instance.SubscribeToDataPacket<TurnSwitchData>(TurnSwitch);
+        
     }
 
+    
 
     private void ProcessIncomingWallData(WallDataPacket wallData)
     {
@@ -111,6 +107,13 @@ public class GameState : MultiPlayerLayer
              Console.WriteLine($"[Update] Player {player.Id} position updated.");
          }
     }
+
+    private void TurnSwitch(TurnSwitchData data)
+    {
+        
+    }
+
+    
 
 
     public void ResetGame()
