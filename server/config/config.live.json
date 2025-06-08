@@ -3,9 +3,9 @@
     "host": "db.hbo-ict.cloud",
     "port": 3366,
     "timeout": 30000,
-    "username": "pb4gdg2425_doogaacaazii36",
-    "password": "gYgLjdG6xOHYo1Dh",
-    "database": "pb4gdg2425_doogaacaazii36_live",
+    "username": "",
+    "password": "",
+    "database": "",
     "connectionLimit": 10
   }
 }
