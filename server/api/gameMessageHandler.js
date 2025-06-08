@@ -35,6 +35,17 @@ class GameMessageHandler extends MessageHandler {
 		});
 	}
 
+	#handleStartGameData(socket) {
+		socket.on('game start', (data) => {
+			const UserId = data.userId
+			const RoomId = data.roomId
+			const YouStartGame = data.youStartGame
+
+			//this._io.emit('wall data', { x: X, y: Y, wallRotation: WallRotation, userId: UserId});
+			this._io.to(RoomId).emit('wall data', {userId: UserId, youStartGame: YouStartGame});
+		});
+	}
+
 	#handlePlayerMovePackets(socket) {
 	socket.on('move data', (data) => {
 		const x = data.x;

@@ -6,6 +6,7 @@ using System.Net.Sockets;
 using System.Numerics;
 using Blok3Game.Engine.SocketIOClient;
 using BaseProject;
+using Blok3Game.Engine.JSON;
 
 namespace Blok3Game.GameObjects
 {
@@ -28,8 +29,15 @@ public class TurnManager
         {
             _startingAp = startingAp;
             _player1 = player;
-            Random random = new();
-            int temp = random.Next(1, 2);
+
+            if (BaseProject.Game.RoomHost == true)
+            {
+                Random random = new();
+                bool thisInstanceStarts = random.Next(2) == 0;
+                //bool youStartGame = ;
+                SocketClient.Instance.SendDataPacket(new StartGameData(!thisInstanceStarts, SocketClient.Instance.RoomId, SocketClient.Instance.UserId));
+            }
+            
             
         }
 
@@ -60,17 +68,17 @@ public class TurnManager
 
         public void StartFirstTurn()
         {
-            CurrentPlayer.StartTurn(_startingAp);
+            _player1.StartTurn(_startingAp);
 
             // tells us which player is active on turn start.
-            OnTurnChanged?.Invoke(CurrentPlayer);
+            //OnTurnChanged?.Invoke(CurrentPlayer);
         }
 
         public void EndTurn()
         {
-            _currentPlayerIndex = (_currentPlayerIndex + 1) % _players.Count;
-            CurrentPlayer.StartTurn(_startingAp);
-            OnTurnChanged?.Invoke(CurrentPlayer);
+            //_currentPlayerIndex = (_currentPlayerIndex + 1) % _players.Count;
+            _player1.StartTurn(_startingAp);
+            //OnTurnChanged?.Invoke(CurrentPlayer);
 
         }
 

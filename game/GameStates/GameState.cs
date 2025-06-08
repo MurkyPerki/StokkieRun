@@ -79,9 +79,15 @@ public class GameState : MultiPlayerLayer
         SocketClient.Instance.SubscribeToDataPacket<WallDataPacket>(ProcessIncomingWallData);
         SocketClient.Instance.SubscribeToDataPacket<PlayerMovePacket>(OnPlayerMovePacketReceived);
         SocketClient.Instance.SubscribeToDataPacket<TurnSwitchData>(TurnSwitch);
+        if (BaseProject.Game.RoomHost == false)
+            SocketClient.Instance.SubscribeToDataPacket<StartGameData>(ProcessStartGameData);
         
     }
 
+    private void ProcessStartGameData(StartGameData startGameData)
+    {
+        Console.WriteLine(startGameData.YouStartGame);
+    }
     
 
     private void ProcessIncomingWallData(WallDataPacket wallData)
