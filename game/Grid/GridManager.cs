@@ -69,6 +69,16 @@ public class GridManager : GameObject
         return gridCoords;
     }
 
+    public Vector2 MirrorView(Vector2 actualGridCoords)
+    {
+        //TODO: return the actualGrid as a Vector
+        
+    }
+    public Vector2 UnMirrorView(Vector2 viewGridCoords)
+    {
+        return MirrorView(viewGridCoords);
+    }
+    
     // Returns the screenCoordinates of the closest intersection node (a node in the center of 4 tiles)
     public Vector2 ClosestIntersection(Vector2 screenCoords)
     {
