@@ -71,9 +71,13 @@ public class GridManager : GameObject
 
     public Vector2 MirrorView(Vector2 actualGridCoords)
     {
-        //TODO: return the actualGrid as a Vector
-        
+
+        int max = GridSettings.GridSize * 2;
+        return new Vector2(max - actualGridCoords.X, max - actualGridCoords.Y);
     }
+
+
+    // convert a 
     public Vector2 UnMirrorView(Vector2 viewGridCoords)
     {
         return MirrorView(viewGridCoords);
