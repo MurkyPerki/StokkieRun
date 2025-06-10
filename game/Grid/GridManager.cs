@@ -69,20 +69,14 @@ public class GridManager : GameObject
         return gridCoords;
     }
 
-    public Vector2 MirrorView(Vector2 actualGridCoords)
+    // use twice to un mirror
+    public Vector2 MirrorTileCoordinates(Vector2 tileCoords)
     {
-
-        int max = GridSettings.GridSize * 2;
-        return new Vector2(max - actualGridCoords.X, max - actualGridCoords.Y);
+        //grid == 11 (9 playable tiles + 1 border on each side)
+        int max = GridSettings.GridSize - 1; //0 to 10 index
+        return new Vector2(max - tileCoords.X, max - tileCoords.Y);
     }
 
-
-    // convert a 
-    public Vector2 UnMirrorView(Vector2 viewGridCoords)
-    {
-        return MirrorView(viewGridCoords);
-    }
-    
     // Returns the screenCoordinates of the closest intersection node (a node in the center of 4 tiles)
     public Vector2 ClosestIntersection(Vector2 screenCoords)
     {
