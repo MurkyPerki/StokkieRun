@@ -75,6 +75,7 @@ namespace Blok3Game.GameStates
 
         private void OnButtonCancelClicked(UIElement element)
         {
+            BaseProject.Game.RoomHost = false;
             GameEnvironment.AssetManager.AudioManager.PlaySoundEffect("button_cancel");
             nextScreenName = GameStateManager.GO_TO_PREVIOUS_SCREEN;
             Animate(AnimationState.MovingOffscreenInactive);

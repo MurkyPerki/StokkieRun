@@ -45,7 +45,8 @@ public class PlayerInterface : GameObjectList
         _gameObjectList = gameObjectList;
         _turnmanager = turnManager;
 
-        _turnmanager.OnTurnChanged += HandleTurnChanged;
+        //commented because of the changes in turnmanager
+        //_turnmanager.OnTurnChanged += HandleTurnChanged;
 
 
 
@@ -177,7 +178,7 @@ public class PlayerInterface : GameObjectList
         UIButton clickedButton = sender as UIButton;
         Vector2 movement = Vector2.Zero;
 
-        if (_currentPlayer == _turnmanager.CurrentPlayer)
+        if (_currentPlayer == _turnmanager.LocalPlayer)
         {
             if (clickedButton == upButton)
                 movement = new Vector2(0, -1);
@@ -187,10 +188,10 @@ public class PlayerInterface : GameObjectList
                 movement = new Vector2(-1, 0);
             else if (clickedButton == rightButton)
                 movement = new Vector2(1, 0);
-            
+
             bool moveSuccessful = TryMovePlayer(movement);
-            
-            
+
+
             moveButton.Visible = true;
             actionButton.Visible = true;
             backButton.Visible = false;
@@ -198,7 +199,7 @@ public class PlayerInterface : GameObjectList
             downButton.Visible = false;
             leftButton.Visible = false;
             rightButton.Visible = false;
-            
+
         }
         else
         {
@@ -233,7 +234,7 @@ public class PlayerInterface : GameObjectList
         }
 
         AudioManager.ChangeMusicVolume();
-        
+
     }
     public void SetMusicOn(bool isOn)
     {
@@ -255,7 +256,7 @@ public class PlayerInterface : GameObjectList
     {
         if (musicStatus != null)
             musicStatus.Text = "Music setting: " + (isOn ? "ON" : "OFF");
-        
+
     }
 
     private void ExitClick(object sender, EventArgs e)
@@ -290,9 +291,10 @@ public class PlayerInterface : GameObjectList
 
     private void UpdateCurrentPlayerText()
     {
-        var current = _turnmanager.CurrentPlayer;
+        //commented because of the changes in turnmanager
+        //var current = _turnmanager.CurrentPlayer;
 
-        currentName.Text = string.IsNullOrEmpty(current.Name) ? "PLAYER" : current.Name.ToUpper();
+        //currentName.Text = string.IsNullOrEmpty(current.Name) ? "PLAYER" : current.Name.ToUpper();
     }
 
     private void HandleTurnChanged(Player current)
@@ -313,13 +315,22 @@ public class PlayerInterface : GameObjectList
         rightButton.Visible = false;
 
     }
-    
+
     private bool IsWithinGridBounds(Vector2 gridCoord)
     {
         int x = (int)gridCoord.X;
         int y = (int)gridCoord.Y;
-        
+
         return x >= 3 && x <= 20 &&
             y >= 3 && y <= 20;
+    }
+
+    public void ActionButtonsEnabled(bool enabled)
+    {
+        moveButton.Visible = enabled;
+        moveButton.Enabled = enabled;
+
+        actionButton.Visible = enabled;
+        actionButton.Enabled = enabled;
     }
 }
