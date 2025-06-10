@@ -16,7 +16,11 @@ Ik moet testen hoelang een potje gemiddeld duurt in ons huidige 9x9 grid. Daarna
 
 Om de duur van een potje te verkleinen zou de grid kleiner gemaakt moeten worden. Voor een oneven aantal tiles (horizontaal en verticaal) zijn de enige opties 7x7, 5x5 en 3x3. We weten zeker dat 3x3 te klein is, dus de enige realistische opties zijn 7x7 en 5x5. 
 
-Om de gemiddelde duur van een potje op een grid van 9x9 te vinden, voer ik een steekproef uit waarin ik 10 potjes speel tegen vrienden, klasgenoten of familie en houd ik de tijd bij. De totale tijd deel ik door 10 en dan heb ik de gemiddelde duur van 10 potjes. Om het kort te houden houd ik het bij 10 potjes. Na elk potje vraag ik aan de persoon of ze het te lang vonden duren
+Om de gemiddelde duur van een potje op een grid van 9x9 te vinden, voer ik een steekproef uit waarin ik 10 potjes speel tegen vrienden, klasgenoten of familie en houd ik de tijd bij. De totale tijd deel ik door 10 en dan heb ik de gemiddelde duur van 10 potjes. Om het kort te houden houd ik het bij 10 potjes. Na elk potje vraag ik aan de persoon of ze het te lang vonden duren.
+
+Wij willen er zelf voor zorgen dat een potje maximaal vijf minuten duurt.
 
 ### Check
+Om alles te kunnen testen moeten we natuurlijk ons spel af hebben. De online multiplayer hoeft er nog niet te zijn aangezien de duur van een potje lokaal gemeten kan worden.
+
 
