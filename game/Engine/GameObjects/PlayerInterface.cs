@@ -36,6 +36,8 @@ public class PlayerInterface : GameObjectList
 
     private UIButton muteButton;
     private UIButton exitButton;
+    private UIButton explainButton;
+    private TextGameObject instructions;
 
 
     public PlayerInterface(GridManager gridManager, GameObjectList gameObjectList, TurnManager turnManager, Player currentPlayer) : base()
@@ -105,6 +107,20 @@ public class PlayerInterface : GameObjectList
         exitButton.Text = "EXIT";
         exitButton.Clicked += ExitClick;
         Add(exitButton);
+
+        explainButton = new UIButton(new Vector2(1300, 700), 1.5f);
+        explainButton.Text = "HELP";
+        explainButton.Clicked += ExplainClick;
+        Add(explainButton);
+
+        instructions = new TextGameObject("Fonts/SpriteFont", 1, "instructions");
+        instructions.Text = @"
+                        The goal of the game is to reach the other side of the field.
+                        You can place walls to tactically block your opponent.
+                        The player who reaches the other side first wins!";
+        instructions.Position = new Vector2(800, 685);
+        instructions.Visible = false;
+        Add(instructions);
 
         //Commented out, this was only for testing purposes but might need it later
         /*musicStatus = new TextGameObject("Fonts/TitleFont", 1, "musicStatus");
@@ -265,6 +281,11 @@ public class PlayerInterface : GameObjectList
         ExitGame?.Invoke();
     }
 
+    private void ExplainClick(object sender, EventArgs e)
+    {
+        instructions.Visible = !instructions.Visible;
+    }
+
     private bool TryMovePlayer(Vector2 movement)
     {
         Vector2 currentGridPos = _gridManager.ScreenToGridCoordinates(_currentPlayer.Position);
@@ -315,6 +336,7 @@ public class PlayerInterface : GameObjectList
         downButton.Visible = false;
         leftButton.Visible = false;
         rightButton.Visible = false;
+        instructions.Visible = false;
 
     }
 
