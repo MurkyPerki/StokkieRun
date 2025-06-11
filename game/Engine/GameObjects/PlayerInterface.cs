@@ -54,7 +54,7 @@ public class PlayerInterface : GameObjectList
 
 
         currentName = new TextGameObject("Fonts/TitleFont", 0, "turn");
-        currentName.Text = player1Turn ? NameInputInscreen.playerName : "PLAYER 2";
+        currentName.Text = GameSession.Current.Username ?? "PLAYER";
         currentName.Position = new Vector2(1000, 50);
         Add(currentName);
 
@@ -131,6 +131,11 @@ public class PlayerInterface : GameObjectList
 
         UpdateCurrentPlayerText();
 
+    }
+
+    public void UpdateName()
+    {
+        currentName.Text = GameSession.Current.Username ?? "PLAYER";
     }
 
     private void MainClick(object sender, EventArgs e) //When one of the action buttons is clicked
@@ -337,6 +342,7 @@ public class PlayerInterface : GameObjectList
         leftButton.Visible = false;
         rightButton.Visible = false;
         instructions.Visible = false;
+        UpdateName();
 
     }
 
