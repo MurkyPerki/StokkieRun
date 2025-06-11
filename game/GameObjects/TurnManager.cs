@@ -64,7 +64,7 @@ namespace Blok3Game.GameObjects
         {
             _thisInstanceTurn = true;
             LocalPlayer.StartTurn(_startingAp);
-            _playerInterface.ActionButtonsEnabled(true);
+           _playerInterface.ActionButtonsEnabled(true);
         }
 
         public void EndTurn()

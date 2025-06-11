@@ -113,9 +113,7 @@ public class GameState : MultiPlayerLayer
     private void OnPlayerMovePacketReceived(PlayerMovePacket packet) //this updates the position of the player
     {
         if (packet.UserId != SocketClient.Instance.UserId)
-        {
             _player2.SetPosition(_gridManager.MirrorTileCoordinates(new Vector2(packet.X, packet.Y)));
-        }
     }
 
     
