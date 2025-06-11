@@ -82,7 +82,6 @@ public class GameState : MultiPlayerLayer
         base.HandleIncomingMessages();
         SocketClient.Instance.SubscribeToDataPacket<WallDataPacket>(ProcessIncomingWallData);
         SocketClient.Instance.SubscribeToDataPacket<PlayerMovePacket>(OnPlayerMovePacketReceived);
-        SocketClient.Instance.SubscribeToDataPacket<TurnSwitchData>(TurnSwitch);
         SocketClient.Instance.SubscribeToDataPacket<StartMatchData>(ProcessStartMatchData);
         SocketClient.Instance.SubscribeToDataPacket<TurnSwitchData>(ProcessIncomingTurnSwitchData);
 
@@ -97,8 +96,10 @@ public class GameState : MultiPlayerLayer
     private void ProcessIncomingTurnSwitchData(TurnSwitchData turnSwitchData)
     {
         if (turnSwitchData.UserId != SocketClient.Instance.UserId)
+        {
             Console.WriteLine("Method called");
             _turnManager.StartTurn();
+        }
     }
     
 
@@ -113,20 +114,14 @@ public class GameState : MultiPlayerLayer
 
     private void OnPlayerMovePacketReceived(PlayerMovePacket packet) //this updates the position of the player
     {
-       
-        Console.WriteLine($"[Receive] Move packet from {packet.UserId} to ({packet.X}, {packet.Y})");
 
-        var player = _turnManager.Players.FirstOrDefault(p => p.Id == packet.UserId);
-         if (player != null)
-         {
-             player.SetPosition(new Vector2(packet.X, packet.Y));
-             Console.WriteLine($"[Update] Player {player.Id} position updated.");
-         }
-    }
-
-    private void TurnSwitch(TurnSwitchData data)
-    {
-        
+        if (packet.UserId != SocketClient.Instance.UserId)
+        {
+            Console.WriteLine("original coords: "+ packet.X, packet.Y);
+            Console.WriteLine("mirrored coords: " + _gridManager.MirrorTileCoordinates(new Vector2(packet.X, packet.Y)));
+            _player2.SetPosition(_gridManager.MirrorTileCoordinates(new Vector2(packet.X, packet.Y)));
+            
+        }
     }
 
     
