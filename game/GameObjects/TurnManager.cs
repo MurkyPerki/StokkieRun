@@ -64,13 +64,13 @@ namespace Blok3Game.GameObjects
         {
             _thisInstanceTurn = true;
             LocalPlayer.StartTurn(_startingAp);
-            _playerInterface.ActionButtonsEnabled(true);
+           // _playerInterface.ActionButtonsEnabled(true);
         }
 
         public void EndTurn()
         {
             _thisInstanceTurn = false;
-            _playerInterface.ActionButtonsEnabled(false);
+            //_playerInterface.ActionButtonsEnabled(false);
             SocketClient.Instance.SendDataPacket(new TurnSwitchData(SocketClient.Instance.RoomId, SocketClient.Instance.UserId));
         }
 

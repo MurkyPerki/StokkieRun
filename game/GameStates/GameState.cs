@@ -54,7 +54,7 @@ public class GameState : MultiPlayerLayer
 
         _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
         _playerInterface.ExitGame += () => BaseProject.Game.Instance.Exit();
-        _playerInterface.ActionButtonsEnabled(false);
+        
 
         _turnManager.RegisterPlayerAndInterface(_player1, _playerInterface);
         // add everything to scene
@@ -116,12 +116,8 @@ public class GameState : MultiPlayerLayer
     {
 
         if (packet.UserId != SocketClient.Instance.UserId)
-        {
-            Console.WriteLine("original coords: "+ packet.X, packet.Y);
-            Console.WriteLine("mirrored coords: " + _gridManager.MirrorTileCoordinates(new Vector2(packet.X, packet.Y)));
             _player2.SetPosition(_gridManager.MirrorTileCoordinates(new Vector2(packet.X, packet.Y)));
-            
-        }
+        
     }
 
     
