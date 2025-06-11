@@ -41,7 +41,7 @@ public class GameState : MultiPlayerLayer
         new Point(11, 19),
         _turnManager,
         layer: 1);
-        
+
         //supposed to be a ghost of opponent
         _player2 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
@@ -54,7 +54,6 @@ public class GameState : MultiPlayerLayer
 
         _playerInterface = new PlayerInterface(_gridManager, this, _turnManager, _player1);
         _playerInterface.ExitGame += () => BaseProject.Game.Instance.Exit();
-        _playerInterface.ActionButtonsEnabled(false);
 
         _turnManager.RegisterPlayerAndInterface(_player1, _playerInterface);
         // add everything to scene
@@ -62,6 +61,8 @@ public class GameState : MultiPlayerLayer
         Add(_player1);
         Add(_player2);
         Add(_playerInterface);
+        
+        _playerInterface.ActionButtonsEnabled(false);
     }
 
     public void EndGame(string winningPlayer)
@@ -82,7 +83,6 @@ public class GameState : MultiPlayerLayer
         base.HandleIncomingMessages();
         SocketClient.Instance.SubscribeToDataPacket<WallDataPacket>(ProcessIncomingWallData);
         SocketClient.Instance.SubscribeToDataPacket<PlayerMovePacket>(OnPlayerMovePacketReceived);
-        SocketClient.Instance.SubscribeToDataPacket<TurnSwitchData>(TurnSwitch);
         SocketClient.Instance.SubscribeToDataPacket<StartMatchData>(ProcessStartMatchData);
         SocketClient.Instance.SubscribeToDataPacket<TurnSwitchData>(ProcessIncomingTurnSwitchData);
 
@@ -97,8 +97,9 @@ public class GameState : MultiPlayerLayer
     private void ProcessIncomingTurnSwitchData(TurnSwitchData turnSwitchData)
     {
         if (turnSwitchData.UserId != SocketClient.Instance.UserId)
-            Console.WriteLine("Method called");
+        {
             _turnManager.StartTurn();
+        }
     }
     
 
@@ -113,20 +114,8 @@ public class GameState : MultiPlayerLayer
 
     private void OnPlayerMovePacketReceived(PlayerMovePacket packet) //this updates the position of the player
     {
-       
-        Console.WriteLine($"[Receive] Move packet from {packet.UserId} to ({packet.X}, {packet.Y})");
-
-        var player = _turnManager.Players.FirstOrDefault(p => p.Id == packet.UserId);
-         if (player != null)
-         {
-             player.SetPosition(new Vector2(packet.X, packet.Y));
-             Console.WriteLine($"[Update] Player {player.Id} position updated.");
-         }
-    }
-
-    private void TurnSwitch(TurnSwitchData data)
-    {
-        
+        if (packet.UserId != SocketClient.Instance.UserId)
+            _player2.SetPosition(_gridManager.MirrorTileCoordinates(new Vector2(packet.X, packet.Y)));
     }
 
     

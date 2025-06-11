@@ -9,6 +9,7 @@ using Blok3Game.playerAbilities.Walls;
 using Blok3Game.GameObjects;
 using Blok3Game.Engine.AssetHandler;
 using Blok3Game;
+using Blok3Game.Engine.SocketIOClient;
 
 
 public class PlayerInterface : GameObjectList
@@ -279,6 +280,7 @@ public class PlayerInterface : GameObjectList
         if (_currentPlayer.TryMoveTo(newGridPos))
         {
             _gridManager.MoveTo(currentGridPos, newGridPos/*, _currentPlayer*/);
+            SocketClient.Instance.SendDataPacket(new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, SocketClient.Instance.UserId, SocketClient.Instance.RoomId));
         }
 
         return moveSuccessful;
