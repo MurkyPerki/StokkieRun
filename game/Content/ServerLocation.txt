@@ -1,8 +1,8 @@
 {
 	"debug":
 	{
-		"location": "https://doogaacaazii36-pb4gdg2425.hbo-ict.cloud",
-		"path": "/api/socket.io"
+		"location": "http://localhost:3000",
+		"path": ""
 	},
 	"release":
 	{

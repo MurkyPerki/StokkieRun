@@ -10,11 +10,12 @@ public class UIButton : Button
 {
     private string normalSpritePath = "demo button 2";
     private string hoverSpritePath = "demo button 2b";
+    private string disableSpritePath = "demo button 2c";
     public event EventHandler Clicked;
 
-    public UIButton(Vector2 position, float scale) : base( position, scale, "demo button 2")
+    public UIButton(Vector2 position, float scale) : base(position, scale, "demo button 2")
     {
-        
+
     }
     public float Width => background.Width;
     public float Height => background.Height;
@@ -25,36 +26,46 @@ public class UIButton : Button
 
         base.HandleInput(inputHelper);
 
-        
-        
+        if (Disabled)
+        {
+            background.LoadSprite("Images/UI/" + disableSpritePath); 
+            return;
+        }
+
+
+
 
         switch (UIElementState)
         {
             case UIElementMouseState.Hover:
             case UIElementMouseState.Pressed:
                 background.LoadSprite("Images/UI/" + hoverSpritePath);
-                Console.WriteLine("hover");
-                
-			break;
-		default:
-			background.LoadSprite("Images/UI/" + normalSpritePath);
-			break;
+
+                break;
+            default:
+                background.LoadSprite("Images/UI/" + normalSpritePath);
+                break;
         }
 
-        if( UIElementState == UIElementMouseState.Pressed && inputHelper.MouseLeftButtonPressed)
+        if (UIElementState == UIElementMouseState.Pressed && inputHelper.MouseLeftButtonPressed)
         {
-            
+
             GameEnvironment.AssetManager.AudioManager.PlaySoundEffect("button_agree");
             Clicked?.Invoke(this, EventArgs.Empty);
-           
+
         }
     }
     public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
     {
-        if (!Visible) 
+        if (!Visible)
         {
             return;
         }
         base.Draw(gameTime, spriteBatch);
+    }
+    public bool Enabled
+    {
+        get => !Disabled;
+        set => Disabled = !value;
     }
 }

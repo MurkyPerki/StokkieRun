@@ -14,6 +14,7 @@ namespace BaseProject
         private Texture2D texture;
         private SpriteFont titleFont;
         private SpriteFont textFont;
+        public static bool RoomHost = false;
 
         public Game()
         {
@@ -32,7 +33,7 @@ namespace BaseProject
 
 
 
-            AssetManager.AudioManager.PlaySong("startscherm 4", true);
+            //AssetManager.AudioManager.PlaySong("startscherm 4", true);
 
             GameStateManager.AddGameState(GameStateManager.START_SCREEN, new StartScreen(texture, titleFont));
             GameStateManager.AddGameState(GameStateManager.LOGIN_SCREEN, new LoginScreen());
@@ -52,7 +53,7 @@ namespace BaseProject
             inputHelper.Update();
 
             GameStateManager.CurrentGameState.HandleInput(inputHelper);
-            Console.WriteLine("[Game] HandleInput van current game state is aangeroepen");
+            //Console.WriteLine("[Game] HandleInput van current game state is aangeroepen");
 
 
             inputHelper.Update(); // Update de input status (toetsen, muis)
