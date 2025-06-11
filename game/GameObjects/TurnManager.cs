@@ -68,10 +68,10 @@ namespace Blok3Game.GameObjects
         }
 
         public void EndTurn()
-        {
+        {   
             _thisInstanceTurn = false;
             _playerInterface.ActionButtonsEnabled(false);
-            SocketClient.Instance.SendDataPacket(new TurnSwitchData(SocketClient.Instance.RoomId, SocketClient.Instance.UserId));
+            SocketClient.Instance.SendDataPacket(new TurnSwitchData(SocketClient.Instance.UserId, SocketClient.Instance.RoomId));
         }
 
 
