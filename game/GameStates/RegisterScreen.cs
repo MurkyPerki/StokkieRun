@@ -16,6 +16,7 @@ namespace Blok3Game.GameStates
         private TextInput passwordInput;
         private SpriteGameObject focusArrow;
         private HttpClient httpClient; // http client for sending requests
+        private string apiBaseUrl = "https://doogaacaazii36-pb4gdg2425.hbo-ict.cloud/api"; 
         public override Color BackgroundColor => new Color(100, 160, 210); 
 
 
@@ -92,24 +93,40 @@ namespace Blok3Game.GameStates
                 StringContent content = new StringContent(json, Encoding.UTF8, "application/json");
 
                 // send post request to server
-                HttpResponseMessage response = await httpClient.PostAsync("http://localhost:3000/api/register", content); // send to api endpoint
+                HttpResponseMessage response = await httpClient.PostAsync($"{apiBaseUrl}/api/register", content); // send to api endpoint
                 string responseBody = await response.Content.ReadAsStringAsync(); // read response
 
                 // check if response is success
                 // if success, go to login screen
                 if (response.IsSuccessStatusCode)
+                {
                     DisplayErrorMessage("Account created! Go back to log in.");
+                }
                 else
                 {
-                    // hte registration failed 
-                    // Try to extract a mesage from the response
-                    dynamic error = JsonConvert.DeserializeObject(responseBody);
-                    DisplayErrorMessage(error.message ?? "Registration failed.");
+                    // check if the response contains valid JSON
+                    if (!string.IsNullOrEmpty(responseBody) && responseBody.StartsWith("{"))
+                    {
+                        try
+                        {
+                            dynamic error = JsonConvert.DeserializeObject(responseBody);
+                            DisplayErrorMessage(error.message ?? "Registration failed.");
+                        }
+                        catch
+                        {
+                            DisplayErrorMessage($"Registration failed. Status: {(int)response.StatusCode}");
+                        }
+                    }
+                    else
+                    {
+                        // if not json, display the status code and raw response for debugging
+                        DisplayErrorMessage($"Error: {(int)response.StatusCode} - {responseBody.Substring(0, Math.Min(responseBody.Length, 100))}");
+                    }
                 }
             }
             catch (Exception ex)
             {
-                // caatch unexpected errors (invalid response)
+                // catch unexpected errors (invalid response)
                 DisplayErrorMessage("Error: " + ex.Message);
             }
         }
