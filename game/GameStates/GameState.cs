@@ -41,7 +41,7 @@ public class GameState : MultiPlayerLayer
         new Point(11, 19),
         _turnManager,
         layer: 1);
-        
+
         //supposed to be a ghost of opponent
         _player2 = new Player(assetName: "Images/Sprites/TestSpeler",
         _gridManager,
@@ -61,6 +61,8 @@ public class GameState : MultiPlayerLayer
         Add(_player1);
         Add(_player2);
         Add(_playerInterface);
+        
+        _playerInterface.ActionButtonsEnabled(false);
     }
 
     public void EndGame(string winningPlayer)
