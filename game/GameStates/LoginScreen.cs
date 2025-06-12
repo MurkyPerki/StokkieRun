@@ -28,6 +28,9 @@ namespace Blok3Game.GameStates
         private bool isLoggingIn = false;
         public override Color BackgroundColor => new Color(100, 160, 210);
 
+
+
+
         public LoginScreen() : base()
         {
             httpClient = new HttpClient(); //used to send login requests
@@ -47,6 +50,11 @@ namespace Blok3Game.GameStates
             );
             titleText.Color = Color.Black;
             AddText(titleText);
+
+            TextGameObject pressTab = new TextGameObject("Fonts/SpriteFont", 1, "pressTab");
+            pressTab.Text = "press tab to switch between input fields";
+            pressTab.Position = new Vector2((GameEnvironment.Screen.X/2) +275, 160);
+            AddText(pressTab);
 
             focusArrow = new SpriteGameObject("Images/UI/focusarrow", 1, "focusArrow");
             Add(focusArrow);
@@ -289,5 +297,7 @@ namespace Blok3Game.GameStates
                 Console.WriteLine("Error obtaining user settngs" + ex.Message);
             }
         }
+
+        
 	}
 }
