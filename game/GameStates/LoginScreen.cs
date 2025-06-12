@@ -24,9 +24,12 @@ namespace Blok3Game.GameStates
 
         // communication with http
         private HttpClient httpClient;
-        private string apiBaseUrl = "http://localhost:3000/api"; //api endpoint
+        private string apiBaseUrl = "https://doogaacaazii36-pb4gdg2425.hbo-ict.cloud/api"; //api endpoint
         private bool isLoggingIn = false;
         public override Color BackgroundColor => new Color(100, 160, 210);
+
+
+
 
         public LoginScreen() : base()
         {
@@ -47,6 +50,11 @@ namespace Blok3Game.GameStates
             );
             titleText.Color = Color.Black;
             AddText(titleText);
+
+            TextGameObject pressTab = new TextGameObject("Fonts/SpriteFont", 1, "pressTab");
+            pressTab.Text = "press tab to switch between input fields";
+            pressTab.Position = new Vector2((GameEnvironment.Screen.X/2) +275, 160);
+            AddText(pressTab);
 
             focusArrow = new SpriteGameObject("Images/UI/focusarrow", 1, "focusArrow");
             Add(focusArrow);
@@ -168,7 +176,7 @@ namespace Blok3Game.GameStates
                 StringContent content = new StringContent(json, Encoding.UTF8, "application/json");
 
                 //  send post request to the /login endpoint of server api
-                HttpResponseMessage response = await httpClient.PostAsync($"{apiBaseUrl}/login", content);
+                HttpResponseMessage response = await httpClient.PostAsync($"{apiBaseUrl}/api/login", content);
 
                 // read response frmm server
                 string responseBody = await response.Content.ReadAsStringAsync();
@@ -289,5 +297,7 @@ namespace Blok3Game.GameStates
                 Console.WriteLine("Error obtaining user settngs" + ex.Message);
             }
         }
+
+        
 	}
 }

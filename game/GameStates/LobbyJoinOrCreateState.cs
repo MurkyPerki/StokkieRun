@@ -4,6 +4,8 @@ using Blok3Game.Engine.SocketIOClient;
 using Blok3Game.Engine.UI;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
+using BaseProject;
+using System;
 
 namespace Blok3Game.GameStates
 {
@@ -19,10 +21,12 @@ namespace Blok3Game.GameStates
         private Queue<CreateRoomData> createRoomsDuringNextUICycle;
 
         public LobbyJoinOrCreateState() : base()
-        {   
+        {
             CreateButtons();
             createRoomsDuringNextUICycle = new Queue<CreateRoomData>();
             activeRooms = new Dictionary<string, Button>();
+
+            Console.WriteLine("RoomHost: " + BaseProject.Game.RoomHost);
 
 			//AudioManager.Instance.PlaySong("main_menu", true);
         }
@@ -110,7 +114,8 @@ namespace Blok3Game.GameStates
 
         private void OnButtonCreateClicked(UIElement element)
         {
-			GameEnvironment.AssetManager.AudioManager.PlaySoundEffect("button_agree");
+            BaseProject.Game.RoomHost = true;
+            GameEnvironment.AssetManager.AudioManager.PlaySoundEffect("button_agree");
             nextScreenName = GameStateManager.LOBBY_CREATE_GAME_STATE;
             Animate(AnimationState.MovingOffscreenInactive);
         }

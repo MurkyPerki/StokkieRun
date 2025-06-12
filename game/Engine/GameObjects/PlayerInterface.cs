@@ -9,6 +9,7 @@ using Blok3Game.playerAbilities.Walls;
 using Blok3Game.GameObjects;
 using Blok3Game.Engine.AssetHandler;
 using Blok3Game;
+using Blok3Game.Engine.SocketIOClient;
 
 
 public class PlayerInterface : GameObjectList
@@ -35,6 +36,8 @@ public class PlayerInterface : GameObjectList
 
     private UIButton muteButton;
     private UIButton exitButton;
+    private UIButton explainButton;
+    private TextGameObject instructions;
 
 
     public PlayerInterface(GridManager gridManager, GameObjectList gameObjectList, TurnManager turnManager, Player currentPlayer) : base()
@@ -45,12 +48,13 @@ public class PlayerInterface : GameObjectList
         _gameObjectList = gameObjectList;
         _turnmanager = turnManager;
 
-        _turnmanager.OnTurnChanged += HandleTurnChanged;
+        //commented because of the changes in turnmanager
+        //_turnmanager.OnTurnChanged += HandleTurnChanged;
 
 
 
         currentName = new TextGameObject("Fonts/TitleFont", 0, "turn");
-        currentName.Text = player1Turn ? NameInputInscreen.playerName : "PLAYER 2";
+        currentName.Text = GameSession.Current.Username ?? "PLAYER";
         currentName.Position = new Vector2(1000, 50);
         Add(currentName);
 
@@ -104,6 +108,20 @@ public class PlayerInterface : GameObjectList
         exitButton.Clicked += ExitClick;
         Add(exitButton);
 
+        explainButton = new UIButton(new Vector2(1300, 700), 1.5f);
+        explainButton.Text = "HELP";
+        explainButton.Clicked += ExplainClick;
+        Add(explainButton);
+
+        instructions = new TextGameObject("Fonts/SpriteFont", 1, "instructions");
+        instructions.Text = @"
+                        The goal of the game is to reach the other side of the field.
+                        You can place walls to tactically block your opponent.
+                        The player who reaches the other side first wins!";
+        instructions.Position = new Vector2(800, 685);
+        instructions.Visible = false;
+        Add(instructions);
+
         //Commented out, this was only for testing purposes but might need it later
         /*musicStatus = new TextGameObject("Fonts/TitleFont", 1, "musicStatus");
         musicStatus.Position = new Vector2(650, 650);
@@ -113,6 +131,11 @@ public class PlayerInterface : GameObjectList
 
         UpdateCurrentPlayerText();
 
+    }
+
+    public void UpdateName()
+    {
+        currentName.Text = GameSession.Current.Username ?? "PLAYER";
     }
 
     private void MainClick(object sender, EventArgs e) //When one of the action buttons is clicked
@@ -177,7 +200,7 @@ public class PlayerInterface : GameObjectList
         UIButton clickedButton = sender as UIButton;
         Vector2 movement = Vector2.Zero;
 
-        if (_currentPlayer == _turnmanager.CurrentPlayer)
+        if (_currentPlayer == _turnmanager.LocalPlayer)
         {
             if (clickedButton == upButton)
                 movement = new Vector2(0, -1);
@@ -187,10 +210,10 @@ public class PlayerInterface : GameObjectList
                 movement = new Vector2(-1, 0);
             else if (clickedButton == rightButton)
                 movement = new Vector2(1, 0);
-            
+
             bool moveSuccessful = TryMovePlayer(movement);
-            
-            
+
+
             moveButton.Visible = true;
             actionButton.Visible = true;
             backButton.Visible = false;
@@ -198,7 +221,7 @@ public class PlayerInterface : GameObjectList
             downButton.Visible = false;
             leftButton.Visible = false;
             rightButton.Visible = false;
-            
+
         }
         else
         {
@@ -233,7 +256,7 @@ public class PlayerInterface : GameObjectList
         }
 
         AudioManager.ChangeMusicVolume();
-        
+
     }
     public void SetMusicOn(bool isOn)
     {
@@ -255,12 +278,17 @@ public class PlayerInterface : GameObjectList
     {
         if (musicStatus != null)
             musicStatus.Text = "Music setting: " + (isOn ? "ON" : "OFF");
-        
+
     }
 
     private void ExitClick(object sender, EventArgs e)
     {
         ExitGame?.Invoke();
+    }
+
+    private void ExplainClick(object sender, EventArgs e)
+    {
+        instructions.Visible = !instructions.Visible;
     }
 
     private bool TryMovePlayer(Vector2 movement)
@@ -278,6 +306,7 @@ public class PlayerInterface : GameObjectList
         if (_currentPlayer.TryMoveTo(newGridPos))
         {
             _gridManager.MoveTo(currentGridPos, newGridPos/*, _currentPlayer*/);
+            SocketClient.Instance.SendDataPacket(new PlayerMovePacket((int)newGridPos.X, (int)newGridPos.Y, SocketClient.Instance.UserId, SocketClient.Instance.RoomId));
         }
 
         return moveSuccessful;
@@ -290,9 +319,10 @@ public class PlayerInterface : GameObjectList
 
     private void UpdateCurrentPlayerText()
     {
-        var current = _turnmanager.CurrentPlayer;
+        //commented because of the changes in turnmanager
+        //var current = _turnmanager.CurrentPlayer;
 
-        currentName.Text = string.IsNullOrEmpty(current.Name) ? "PLAYER" : current.Name.ToUpper();
+        //currentName.Text = string.IsNullOrEmpty(current.Name) ? "PLAYER" : current.Name.ToUpper();
     }
 
     private void HandleTurnChanged(Player current)
@@ -311,15 +341,26 @@ public class PlayerInterface : GameObjectList
         downButton.Visible = false;
         leftButton.Visible = false;
         rightButton.Visible = false;
+        instructions.Visible = false;
+        UpdateName();
 
     }
-    
+
     private bool IsWithinGridBounds(Vector2 gridCoord)
     {
         int x = (int)gridCoord.X;
         int y = (int)gridCoord.Y;
-        
+
         return x >= 3 && x <= 20 &&
             y >= 3 && y <= 20;
+    }
+
+    public void ActionButtonsEnabled(bool enabled)
+    {
+        moveButton.Visible = enabled;
+        moveButton.Enabled = enabled;
+
+        actionButton.Visible = enabled;
+        actionButton.Enabled = enabled;
     }
 }
