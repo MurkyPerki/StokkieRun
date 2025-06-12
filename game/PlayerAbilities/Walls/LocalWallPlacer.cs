@@ -60,7 +60,7 @@ public class WallPlacer : GameObject
     {
         if (_gridManager.IsOnGrid(_mousePosition))
             _borderParameters = _rotation == WallRotation.Horizontal ? _horizontalWallBorder : _verticalWallBorder;
-            
+
         _position = _gridManager.ScreenCoordinateCorrection(_mousePosition, _borderParameters);
         _position = _gridManager.ClosestIntersection(_position);
         _gridPosition = _gridManager.ScreenToGridCoordinates(_position);

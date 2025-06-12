@@ -28,7 +28,7 @@ public class WallDataManager
 
     public void ProcessIncomingWallData(WallDataPacket wallData)
     {
-        Vector2 GridPosition = _gridManager.MirrorTileCoordinates(new(wallData.X, wallData.Y));
+        Vector2 GridPosition = _gridManager.MirrorTileCoordinates(new(wallData.X + 1, wallData.Y + 1));
         if (PlaceWallFunctions.CheckIfValidWallLocation(GridPosition, wallData.WallRotation, _gridManager))
         {
             PlaceWallFunctions.PlaceWall(
