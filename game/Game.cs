@@ -27,13 +27,13 @@ namespace BaseProject
 
             screen = new Point(1600, 900);
             ApplyResolutionSettings(false);
-            texture = Content.Load<Texture2D>("Images/StartScreen/BackgroundImage");
+            texture = Content.Load<Texture2D>("Images/StartScreen/landscapeGame2");
             textFont = Content.Load<SpriteFont>("Fonts/SpriteFont");
             titleFont = Content.Load<SpriteFont>("Fonts/TitleFont");
 
 
 
-            //AssetManager.AudioManager.PlaySong("startscherm 4", true);
+            AssetManager.AudioManager.PlaySong("startscherm 4", true);
 
             GameStateManager.AddGameState(GameStateManager.START_SCREEN, new StartScreen(texture, titleFont));
             GameStateManager.AddGameState(GameStateManager.LOGIN_SCREEN, new LoginScreen());
@@ -44,6 +44,7 @@ namespace BaseProject
             GameStateManager.AddGameState(GameStateManager.LOBBY_CREATE_GAME_STATE, new LobbyCreateGameState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_JOIN_GAME_STATE, new LobbyJoinGameState());
             GameStateManager.AddGameState(GameStateManager.LOBBY_WAIT_FOR_PLAYERS_STATE, new LobbyWaitForPlayersState());
+            GameStateManager.AddGameState(GameStateManager.LEADERBOARD_SCREEN, new LeaderboardScreen());
             GameStateManager.SwitchTo(GameStateManager.START_SCREEN);
         }
         

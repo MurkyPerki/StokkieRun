@@ -30,6 +30,9 @@ app.use("/api", registerRoutes);
 const loginRoutes = require("./routes/login");
 app.use("/api", loginRoutes);
 
+const leaderboardRoutes = require('./routes/leaderboard');
+app.use('/api/leaderboard', leaderboardRoutes);
+
 //------- END ROUTES -------
 
 async function listen(port, callback) {
