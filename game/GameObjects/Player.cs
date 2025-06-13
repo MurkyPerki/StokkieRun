@@ -6,6 +6,7 @@ using Blok3Game.Grid;
 using Blok3Game.playerAbilities.Walls;
 using Microsoft.Xna.Framework.Input;
 using Blok3Game.Engine.SocketIOClient;
+using Blok3Game.Engine.JSON;
 
 
 
@@ -94,11 +95,19 @@ namespace Blok3Game.GameObjects
             
             int y = (int)gridCell.Y;
 
+            // Check win condition
             if ((Name == "PLAYER 1" && y == 3) || (Name == "PLAYER 2" && y == 19))
             {
+                string winnerName = Name == "PLAYER 1" ? "Player 1" : "Player 2";
+                
+                SocketClient.Instance.SendDataPacket(new GameEndData(
+                    winnerName,
+                    SocketClient.Instance.RoomId
+                ));
+                
                 if (GameEnvironment.GameStateManager.CurrentGameState is GameStates.GameState gameState)
                 {
-                    gameState.EndGame(Name == "PLAYER 1" ? "Player 1" : "Player 2");
+                    gameState.EndGame(winnerName);
                 }
             }
 
