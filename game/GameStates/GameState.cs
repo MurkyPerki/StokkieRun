@@ -85,7 +85,7 @@ public class GameState : MultiPlayerLayer
         SocketClient.Instance.SubscribeToDataPacket<PlayerMovePacket>(OnPlayerMovePacketReceived);
         SocketClient.Instance.SubscribeToDataPacket<StartMatchData>(ProcessStartMatchData);
         SocketClient.Instance.SubscribeToDataPacket<TurnSwitchData>(ProcessIncomingTurnSwitchData);
-
+        SocketClient.Instance.SubscribeToDataPacket<GameEndData>(ProcessIncomingGameEndData);
     }
 
     private void ProcessStartMatchData(StartMatchData startMatchData)
@@ -116,9 +116,11 @@ public class GameState : MultiPlayerLayer
     {
         if (packet.UserId != SocketClient.Instance.UserId)
             _player2.SetPosition(_gridManager.MirrorTileCoordinates(new Vector2(packet.X, packet.Y)));
+    }    private void ProcessIncomingGameEndData(GameEndData gameEndData)
+    {
+        EndGame(gameEndData.WinnerName);
     }
 
-    
 
 
     public void ResetGame()

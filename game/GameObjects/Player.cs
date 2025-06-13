@@ -97,18 +97,13 @@ namespace Blok3Game.GameObjects
 
             // Check win condition
             if ((Name == "PLAYER 1" && y == 3) || (Name == "PLAYER 2" && y == 19))
-            {
-                string winnerName = Name == "PLAYER 1" ? "Player 1" : "Player 2";
+            {                string winnerName = Name == "PLAYER 1" ? "Player 1" : "Player 2";
                 
                 SocketClient.Instance.SendDataPacket(new GameEndData(
                     winnerName,
-                    SocketClient.Instance.RoomId
+                    SocketClient.Instance.RoomId,
+                    SocketClient.Instance.UserId  
                 ));
-                
-                if (GameEnvironment.GameStateManager.CurrentGameState is GameStates.GameState gameState)
-                {
-                    gameState.EndGame(winnerName);
-                }
             }
 
             return true;
