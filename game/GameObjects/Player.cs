@@ -26,22 +26,27 @@ namespace Blok3Game.GameObjects
         private readonly TurnManager _turnManager;
         private readonly GridManager _gridManager; 
         private KeyboardState previousKeyboardState;
+        
+        private readonly Vector2 _tileOffset = new Vector2(0, 25f);
 
         
         
 
-        public Player(string assetName, GridManager gridManager,  Point startCell, TurnManager turnManager, int layer = 1) : base(assetName, layer)
+        public Player(string assetName, GridManager gridManager, Point startCell, TurnManager turnManager, int layer = 1) : base(assetName, layer)
         {
-           
-            _gridManager  = gridManager;
+
+            _gridManager = gridManager;
             _turnManager = turnManager;
 
-            //this.id = userId;
-            // start position and scaling etc.
-            Origin = new Vector2(Sprite.Width, Sprite.Height) * 0.5f;
-            Scale = (float)_gridManager.GridSettings.TileSize / Sprite.Width;
 
-            Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(startCell.ToVector2()));
+            // start position and scaling etc.
+            Origin = new Vector2(Sprite.Width * 0.5f, Sprite.Height);
+            // Scale = (float)_gridManager.GridSettings.TileSize / Sprite.Width;
+
+            Scale = 0.2f;
+
+            SetPosition(startCell.ToVector2());
+
             previousKeyboardState = Keyboard.GetState();
         }
 
@@ -85,7 +90,9 @@ namespace Blok3Game.GameObjects
             if (_gridManager.OnTile(gridCell) != GridObject.Empty)
                 return false;
             
-            Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(gridCell));
+            var center = _gridManager.ClosestTileCenter(
+            _gridManager.GridToScreenCoordinates(gridCell));
+            Position = center + _tileOffset;
             
             if (!TrySpendAp(1))
                 return false;
@@ -106,7 +113,9 @@ namespace Blok3Game.GameObjects
         }
         public void SetPosition(Vector2 gridpos)
         {
-            Position = _gridManager.ClosestTileCenter(_gridManager.GridToScreenCoordinates(gridpos));
+             var center = _gridManager.ClosestTileCenter(
+            _gridManager.GridToScreenCoordinates(gridpos));
+            Position = center + _tileOffset;
         }
 
         public bool TryPlaceWall(Vector2 gridCell, WallRotation rotation)

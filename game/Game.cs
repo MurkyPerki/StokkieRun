@@ -27,13 +27,13 @@ namespace BaseProject
 
             screen = new Point(1600, 900);
             ApplyResolutionSettings(false);
-            texture = Content.Load<Texture2D>("Images/StartScreen/BackgroundImage");
+            texture = Content.Load<Texture2D>("Images/StartScreen/landscapeGame2");
             textFont = Content.Load<SpriteFont>("Fonts/SpriteFont");
             titleFont = Content.Load<SpriteFont>("Fonts/TitleFont");
 
 
 
-            //AssetManager.AudioManager.PlaySong("startscherm 4", true);
+            AssetManager.AudioManager.PlaySong("startscherm 4", true);
 
             GameStateManager.AddGameState(GameStateManager.START_SCREEN, new StartScreen(texture, titleFont));
             GameStateManager.AddGameState(GameStateManager.LOGIN_SCREEN, new LoginScreen());

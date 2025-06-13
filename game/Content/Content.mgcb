@@ -154,6 +154,30 @@
 /processorParam:TextureFormat=Color
 /build:Images/PlayerAbilities/Walls/VerticalWallHoloInvalid.png
 
+#begin Images/Sprites/bluewiz_correct.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/Sprites/bluewiz_correct.png
+
+#begin Images/Sprites/redwiz_correct.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/Sprites/redwiz_correct.png
+
 #begin Images/Sprites/TestSpeler.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -177,6 +201,18 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:Images/StartScreen/BackgroundImage.png
+
+#begin Images/StartScreen/landscapeGame2.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/StartScreen/landscapeGame2.png
 
 #begin Images/TestCube.png
 /importer:TextureImporter

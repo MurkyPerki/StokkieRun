@@ -36,14 +36,14 @@ public class GameState : MultiPlayerLayer
         _turnManager = new TurnManager(startingAp: 2, _playerInterface);
 
         //local player
-        _player1 = new Player(assetName: "Images/Sprites/TestSpeler",
+        _player1 = new Player(assetName: "Images/Sprites/bluewiz_correct",
         _gridManager,
         new Point(11, 19),
         _turnManager,
         layer: 1);
 
         //supposed to be a ghost of opponent
-        _player2 = new Player(assetName: "Images/Sprites/TestSpeler",
+        _player2 = new Player(assetName: "Images/Sprites/redwiz_correct",
         _gridManager,
         new Point(11, 3),
         _turnManager,
