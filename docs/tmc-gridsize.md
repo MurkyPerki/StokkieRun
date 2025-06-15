@@ -23,4 +23,24 @@ Wij willen er zelf voor zorgen dat een potje maximaal vijf minuten duurt.
 ### Check
 Om alles te kunnen testen moeten we natuurlijk ons spel af hebben. De online multiplayer hoeft er nog niet te zijn aangezien de duur van een potje lokaal gemeten kan worden.
 
+| Testpersoon | Duur potje (min) | Te lang? (ja/nee) | Toelichting                                                    |
+|-------------|------------------|-------------------|-----------------------------------------------------------------|
+| 1           | 6:00             | Nee               | Duurde wat langer, maar voelde niet als te lang                |
+| 2           | 5:40             | Nee               | Spanning bleef goed, lengte was prima                          |
+| 3           | 4:50             | Nee               | Prima lengte, wel wat herhaling in gameplay                    |
+| 4           | 6:10             | Ja                | Iets te lang, zou leuker zijn met extra elementen              |
+| 5           | 5:00             | Nee               | Net op het randje, maar niet storend                           |
+| 6           | 4:30             | Nee               | Snel potje, vond het tempo juist prettig                       |
+| 7           | 6:20             | Ja                | Duurt te lang zonder power-ups of variatie                     |
+| 8           | 5:15             | Nee               | Potje voelde vlot aan, lengte was goed                         |
+| 9           | 4:45             | Nee               | Tempo was goed, maar een beetje meer afwisseling zou fijn zijn |
+
+
+### Conclusie
+Uit de tests met 9 verschillende spelers blijkt dat een potje op het huidige 9x9 grid gemiddeld rond de 5 tot 6 minuten duurt. De meerderheid van de spelers (7 van de 9) ervaart deze duur als acceptabel en niet te lang. Hoewel sommige spelers aangeven dat de gameplay na meerdere potjes wat repetitief kan worden en ze variatie missen, vonden zij de lengte van een potje op zich niet storend.
+
+Vanwege tijdsdruk is het testen van kleinere grids (zoals 7x7 of 5x5) niet meer uitgevoerd. Omdat de meeste testers het 9x9 grid niet te lang vonden, hebben we besloten het huidige formaat te behouden voor de verdere ontwikkeling. In toekomstige iteraties zou het toevoegen van unieke features zoals power-ups of onbereikbare tiles de speelervaring kunnen verrijken en mogelijk de herhaalbaarheid verhogen.
+
+Kortom, het 9x9 grid werkt goed binnen de huidige scope, maar er is ruimte voor verbetering qua variatie en herhalingswaarde.
+
 
